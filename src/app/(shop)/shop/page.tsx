@@ -39,14 +39,12 @@ async function CategoryCards() {
                 <Image src={c.banner_image_url} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" priority />
               </span>
             ) : null}
-            <span className="flex flex-1 flex-col justify-between gap-6 p-6">
-              <Icon className="size-7" aria-hidden />
-              <span>
-                <span className="block font-heading text-3xl md:text-4xl">{c.name}</span>
-                <span className={cn("mt-2 block", dark ? "text-paper/75" : "text-ink-soft")}>{c.description}</span>
-                <span className="mt-5 inline-flex items-center gap-2 font-medium underline-offset-4 group-hover:underline">
-                  Browse {c.name} <ArrowRight className="size-4" aria-hidden />
-                </span>
+            <span className="flex flex-1 flex-col gap-4 p-6">
+              <Icon className="mb-6 size-7" aria-hidden />
+              <span className="block font-heading text-3xl md:text-4xl">{c.name}</span>
+              <span className={cn("block", dark ? "text-paper/75" : "text-ink-soft")}>{c.description}</span>
+              <span className="mt-auto inline-flex items-center gap-2 pt-2 font-medium underline-offset-4 group-hover:underline">
+                Browse {c.name} <ArrowRight className="size-4" aria-hidden />
               </span>
             </span>
           </Link>

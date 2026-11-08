@@ -12,10 +12,19 @@ import { cartTotals } from "@/features/cart/types";
 import { CheckoutForm } from "@/features/orders/checkout-form";
 import { AVAILABLE_PAYMENT_METHODS } from "@/lib/payments";
 import { formatBDT } from "@/lib/format";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { Eye } from "lucide-react";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
 async function Checkout() {
+  if (!hasSupabaseEnv()) {
+    return (
+      <EmptyState icon={Eye} title="Checkout is off in preview mode"
+        description="Placing a real order needs accounts and the database. Once Supabase is connected, this page shows your delivery form and Cash on Delivery summary."
+        action={<Button asChild variant="outline"><Link href="/cart">Back to cart</Link></Button>} />
+    );
+  }
   const session = await requireUser("/checkout");
   const lines = await getCartLines(session.userId);
   const totals = cartTotals(lines);

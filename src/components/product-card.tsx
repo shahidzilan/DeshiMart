@@ -64,18 +64,17 @@ export function ProductCard({ product, category, now, tone = "auto", className }
             className="object-cover"
           />
         ) : (
-          <div
-            className={cn(
-              "flex h-full w-full items-center justify-center",
-              onInk ? "text-paper/40" : "text-ink/25"
-            )}
-          >
-            <ImageIcon className="size-8" aria-hidden />
+          // Typographic placeholder until the vendor uploads a photo.
+          <div className={cn("relative flex h-full w-full items-end p-4", onInk ? "text-paper/25" : "text-ink/15")}>
+            <span aria-hidden className="font-heading text-[7rem] leading-none md:text-[9rem]">
+              {product.name.charAt(0)}
+            </span>
+            <ImageIcon className="absolute right-3 bottom-3 size-4" aria-hidden />
             <span className="sr-only">No photo yet</span>
           </div>
         )}
         {category === "fresh_farm" && product.harvestDate && (
-          <Badge className="absolute top-2 left-2">
+          <Badge className="absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate">
             <Leaf aria-hidden />
             {harvestLabel(product.harvestDate, now)}
           </Badge>

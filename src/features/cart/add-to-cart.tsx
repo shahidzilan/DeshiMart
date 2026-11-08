@@ -5,7 +5,7 @@ import { Loader2, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuantityStepper } from "@/components/quantity-stepper";
 import { formatBDT } from "@/lib/format";
-import { useCart } from "./cart-context";
+import { useCart, type AddMeta } from "./cart-context";
 
 export function AddToCart({
   productId,
@@ -14,7 +14,9 @@ export function AddToCart({
   stock,
   minQuantity,
   dark,
+  meta,
 }: {
+  meta: AddMeta;
   productId: string;
   name: string;
   price: number;
@@ -49,7 +51,7 @@ export function AddToCart({
         variant={dark ? "inverse" : "default"}
         className="w-full sm:w-auto"
         disabled={pending}
-        onClick={() => start(async () => void (await add(productId, qty, name)))}
+        onClick={() => start(async () => void (await add(productId, qty, name, meta)))}
       >
         {pending ? <Loader2 className="animate-spin" aria-hidden /> : <ShoppingBag aria-hidden />}
         Add to cart &middot; {formatBDT(price * qty)}

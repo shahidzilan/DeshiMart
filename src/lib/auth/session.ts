@@ -1,7 +1,9 @@
 import "server-only";
 import { cache } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { homeFor } from "@/lib/supabase/proxy";
 import type { Profile, Store, UserRole } from "@/types/db";
 
@@ -13,6 +15,10 @@ export type Session = {
 
 /** Current user + profile, or null. Cached per request. */
 export const getSession = cache(async (): Promise<Session | null> => {
+  if (!hasSupabaseEnv()) {
+    await connection(); // preview mode: nobody is logged in
+    return null;
+  }
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;

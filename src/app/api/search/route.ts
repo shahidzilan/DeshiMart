@@ -1,11 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { cleanSearchTerm, type SearchHit } from "@/features/catalog/search";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { listProducts } from "@/features/catalog/queries";
 
 // Instant search for the header. RLS ensures only publicly visible products are returned.
 export async function GET(request: NextRequest) {
   const q = cleanSearchTerm(request.nextUrl.searchParams.get("q"));
   if (q.length < 2) return NextResponse.json({ results: [] });
+
+  if (!hasSupabaseEnv()) {
+    // Preview mode: search the sample catalog.
+    const items = await listProducts({ q, limit: 8 });
+    const results: SearchHit[] = items.map((i) => ({
+      id: i.id, name: i.name, slug: i.href.replace("/product/", ""), price: i.price, unit: i.unit,
+      image: i.imageUrl ?? null, storeName: i.storeName, category: i.category,
+    }));
+    return NextResponse.json({ results });
+  }
 
   const supabase = await createClient();
   const { data, error } = await supabase

@@ -11,8 +11,9 @@ export function ProductGallery({ images, name, dark }: { images: string[]; name:
 
   if (images.length === 0) {
     return (
-      <div className={cn("flex aspect-square items-center justify-center rounded-md border", border)}>
-        <ImageIcon className="size-10 opacity-30" aria-hidden />
+      <div className={cn("relative flex aspect-square items-end rounded-md border p-6", border, dark ? "text-paper/25" : "text-ink/15")}>
+        <span aria-hidden className="font-heading text-[12rem] leading-none md:text-[16rem]">{name.charAt(0)}</span>
+        <ImageIcon className="absolute top-4 right-4 size-5" aria-hidden />
         <span className="sr-only">No photos yet</span>
       </div>
     );

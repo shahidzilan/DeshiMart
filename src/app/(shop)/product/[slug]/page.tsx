@@ -99,7 +99,18 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
               </div>
             </div>
 
-            <AddToCart productId={p.id} name={p.name} price={p.price} stock={p.stock} minQuantity={p.min_quantity} dark={dark} />
+            <AddToCart
+              productId={p.id}
+              name={p.name}
+              price={p.price}
+              stock={p.stock}
+              minQuantity={p.min_quantity}
+              dark={dark}
+              meta={{
+                slug: p.slug, price: p.price, unit: p.unit, image: p.images[0] ?? null, stock: p.stock,
+                minQuantity: p.min_quantity, storeId: store.id, storeName: store.name, storeSlug: store.slug,
+              }}
+            />
 
             <p className="flex items-center gap-2 text-sm opacity-75">
               <Truck className="size-4" aria-hidden /> Cash on delivery. Shipped by the vendor from {store.district}.

@@ -14,7 +14,7 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line-strong bg-paper">
+    <header className="z-40 border-b border-line-strong bg-paper md:sticky md:top-0">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 md:px-8">
         <Logo />
         <nav aria-label="Categories" className="hidden items-center gap-5 text-sm lg:flex">
