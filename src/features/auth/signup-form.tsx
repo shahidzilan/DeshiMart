@@ -9,13 +9,14 @@ import { initialActionState } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 import { signUpAction } from "./actions";
 
-export function SignupForm({ defaultRole }: { defaultRole: "customer" | "vendor" }) {
+export function SignupForm({ defaultRole, next }: { defaultRole: "customer" | "vendor"; next?: string }) {
   const [state, action] = useActionState(signUpAction, initialActionState);
   const [role, setRole] = useState(defaultRole);
   const fe = state.ok ? undefined : state.fieldErrors;
 
   return (
     <form action={action} className="space-y-5" noValidate>
+      {next && <input type="hidden" name="next" value={next} />}
       <fieldset>
         <legend className="mb-2 text-sm font-medium">I want to</legend>
         <div className="grid grid-cols-2 gap-2">
@@ -85,7 +86,7 @@ export function SignupForm({ defaultRole }: { defaultRole: "customer" | "vendor"
 
       <p className="text-sm text-ink-soft">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-forest underline underline-offset-4">
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-medium text-forest underline underline-offset-4">
           Log in
         </Link>
       </p>

@@ -38,7 +38,10 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
       </SubmitButton>
       <p className="text-sm text-ink-soft">
         New here?{" "}
-        <Link href="/" className="font-medium text-forest underline underline-offset-4">
+        <Link
+          href={`/signup?role=customer${next ? `&next=${encodeURIComponent(next)}` : ""}`}
+          className="font-medium text-forest underline underline-offset-4"
+        >
           Create an account
         </Link>
       </p>

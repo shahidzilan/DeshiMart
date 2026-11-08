@@ -93,3 +93,54 @@ export async function removeCartItemAction(itemId: string): Promise<ActionResult
     return failure(e);
   }
 }
+
+const guestItemsSchema = z
+  .array(z.object({ productId: z.uuid(), quantity: qtySchema }))
+  .max(50);
+
+/**
+ * Moves a guest's browser cart into their account after they log in.
+ * Unavailable products are skipped; quantities are capped at the stock left.
+ */
+export async function mergeGuestCartAction(
+  items: { productId: string; quantity: number }[]
+): Promise<ActionResult<CartLine[]>> {
+  try {
+    const session = await assertUser();
+    const parsed = guestItemsSchema.safeParse(items);
+    if (!parsed.success) return { ok: false, error: "Some items in your cart could not be saved." };
+    if (parsed.data.length === 0) return { ok: true, data: await getCartLines(session.userId) };
+
+    const supabase = await createClient();
+    const ids = parsed.data.map((i) => i.productId);
+    // RLS only returns products that are publicly visible.
+    const [{ data: products }, { data: existing }] = await Promise.all([
+      supabase.from("products").select("id, stock, min_quantity").in("id", ids),
+      supabase.from("cart_items").select("id, product_id, quantity").eq("customer_id", session.userId).in("product_id", ids),
+    ]);
+
+    let skipped = 0;
+    for (const item of parsed.data) {
+      const p = products?.find((x) => x.id === item.productId);
+      if (!p || p.stock < p.min_quantity) {
+        skipped++;
+        continue;
+      }
+      const current = existing?.find((e) => e.product_id === item.productId);
+      const qty = Math.min(p.stock, Math.max(p.min_quantity, Math.max(item.quantity, current?.quantity ?? 0)));
+      const { error } = current
+        ? await supabase.from("cart_items").update({ quantity: qty }).eq("id", current.id)
+        : await supabase.from("cart_items").insert({ customer_id: session.userId, product_id: item.productId, quantity: qty });
+      if (error) throw error;
+    }
+
+    revalidatePath("/cart");
+    return {
+      ok: true,
+      data: await getCartLines(session.userId),
+      message: skipped ? `${skipped} item${skipped === 1 ? " is" : "s are"} no longer available and was removed.` : undefined,
+    };
+  } catch (e) {
+    return failure(e);
+  }
+}

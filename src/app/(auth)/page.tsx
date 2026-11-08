@@ -4,11 +4,11 @@ import { siteConfig } from "@/config/site";
 
 const choices = [
   {
-    href: "/signup?role=customer",
+    href: "/shop",
     icon: ShoppingBasket,
     kicker: "For shoppers",
     title: "Join as a Customer",
-    body: "Buy nakshi kantha, jamdani, Rajshahi mangoes and more, straight from the people who make and grow them. Pay cash on delivery.",
+    body: "Browse nakshi kantha, jamdani, Rajshahi mangoes and more, straight from the people who make and grow them. No account needed until you place an order.",
     cta: "Start shopping",
   },
   {
@@ -63,12 +63,6 @@ export default function EntryPage() {
         Already have an account?{" "}
         <Link href="/login" className="font-medium text-forest underline underline-offset-4 hover:text-ink">
           Log in
-        </Link>
-        <span className="mx-2" aria-hidden>
-          &middot;
-        </span>
-        <Link href="/shop" className="font-medium text-ink underline underline-offset-4 hover:text-forest">
-          Just browse
         </Link>
       </p>
     </div>

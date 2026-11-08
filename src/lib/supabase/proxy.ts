@@ -11,7 +11,7 @@ type Access = {
 };
 
 const AUTH_PAGES = ["/login", "/signup"];
-const CUSTOMER_PAGES = ["/cart", "/checkout", "/orders", "/account"];
+const CUSTOMER_PAGES = ["/checkout", "/orders", "/account"];
 
 function startsWith(path: string, prefixes: string[]) {
   return prefixes.some((p) => path === p || path.startsWith(`${p}/`));

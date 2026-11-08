@@ -26,7 +26,7 @@ export async function signUpAction(_prev: ActionResult, formData: FormData): Pro
     options: {
       // The database trigger only accepts "customer" or "vendor" here.
       data: { full_name, phone, role },
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=${role === "vendor" ? "/vendor/apply" : "/shop"}`,
+      emailRedirectTo: `${siteUrl}/auth/confirm?next=${role === "vendor" ? "/vendor/apply" : encodeURIComponent(safeNext(formData.get("next") as string | null) ?? "/shop")}`,
     },
   });
 
@@ -44,7 +44,7 @@ export async function signUpAction(_prev: ActionResult, formData: FormData): Pro
     };
   }
 
-  redirect(role === "vendor" ? "/vendor/apply" : "/shop");
+  redirect(role === "vendor" ? "/vendor/apply" : (safeNext(formData.get("next") as string | null) ?? "/shop"));
 }
 
 export async function signInAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {

@@ -59,13 +59,11 @@ export function CartDrawer() {
             <div>
               <p className="font-heading text-2xl">Your cart is empty</p>
               <p className="text-ink-soft">
-                {loggedIn === false
-                  ? "Log in to start adding handicrafts, GI products and fresh farm goods."
-                  : "Browse the three categories and add something you like."}
+                Browse the three categories and add something you like.
               </p>
             </div>
             <Button asChild onClick={close}>
-              <Link href={loggedIn === false ? "/login" : "/shop"}>{loggedIn === false ? "Log in" : "Start shopping"}</Link>
+              <Link href="/shop">Start shopping</Link>
             </Button>
           </div>
         ) : (
@@ -80,10 +78,21 @@ export function CartDrawer() {
               </div>
               <p className="text-sm text-ink-soft">Pay in cash when your order arrives.</p>
               <Button asChild size="lg" className="w-full" onClick={close}>
-                <Link href="/checkout" aria-disabled={totals.problems.length > 0}>
-                  Checkout
-                </Link>
+                {loggedIn === false ? (
+                  <Link href="/login?next=/cart">Log in to check out</Link>
+                ) : (
+                  <Link href="/checkout" aria-disabled={totals.problems.length > 0}>Checkout</Link>
+                )}
               </Button>
+              {loggedIn === false && (
+                <p className="text-center text-sm text-ink-soft">
+                  New here?{" "}
+                  <Link href="/signup?role=customer&next=/cart" onClick={close} className="font-medium text-forest underline underline-offset-4">
+                    Create an account
+                  </Link>
+                  . Your cart is kept.
+                </p>
+              )}
               <Button asChild variant="outline" className="w-full" onClick={close}>
                 <Link href="/cart">View full cart</Link>
               </Button>

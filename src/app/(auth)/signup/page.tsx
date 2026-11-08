@@ -6,8 +6,8 @@ import { PreviewNote } from "@/components/preview-notice";
 
 export const metadata: Metadata = { title: "Create an account" };
 
-async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
-  const { role } = await searchParams;
+async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: string; next?: string }> }) {
+  const { role, next } = await searchParams;
   const defaultRole = role === "vendor" ? "vendor" : "customer";
   return (
     <>
@@ -17,10 +17,10 @@ async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: 
       <p className="mt-3 mb-8 text-ink-soft">
         {defaultRole === "vendor"
           ? "Start with an account. Next, you'll tell us about your store so we can review it."
-          : "One account to order from every vendor on the marketplace."}
+          : "You need an account to place orders and track them. Anything in your cart is kept."}
       </p>
       <PreviewNote>Creating accounts needs the database. You can look at this form, but it won&apos;t create an account until Supabase is connected.</PreviewNote>
-      <SignupForm defaultRole={defaultRole} />
+      <SignupForm defaultRole={defaultRole} next={next} />
     </>
   );
 }
@@ -29,7 +29,7 @@ export default function SignupPage(props: PageProps<"/signup">) {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-12 md:py-16">
       <Suspense fallback={<Skeleton className="h-[480px] w-full" />}>
-        <SignupContent searchParams={props.searchParams as Promise<{ role?: string }>} />
+        <SignupContent searchParams={props.searchParams as Promise<{ role?: string; next?: string }>} />
       </Suspense>
     </div>
   );

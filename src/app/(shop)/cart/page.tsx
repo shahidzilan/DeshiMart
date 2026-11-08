@@ -46,6 +46,14 @@ export default function CartPage() {
             )}
             {totals.problems.length > 0 ? (
               <Button size="lg" className="w-full" disabled>Checkout</Button>
+            ) : loggedIn === false ? (
+              <>
+                <Button asChild size="lg" className="w-full"><Link href="/login?next=/cart">Log in to check out</Link></Button>
+                <Button asChild size="lg" variant="outline" className="w-full">
+                  <Link href="/signup?role=customer&next=/cart">Create an account</Link>
+                </Button>
+                <p className="text-sm text-ink-soft">You only need an account to place the order. Your cart is kept.</p>
+              </>
             ) : (
               <Button asChild size="lg" className="w-full"><Link href="/checkout">Checkout</Link></Button>
             )}

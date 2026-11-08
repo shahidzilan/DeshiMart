@@ -108,11 +108,11 @@ Demo products have no photos. Log in as a demo vendor (for example `jamalpur.sti
 
 **Customer**
 
-1. Open `/` and choose **Join as a Customer**. Sign up, and you should land on `/shop`.
+1. Open `/` and choose **Join as a Customer**. You land on `/shop` straight away, with no sign-up needed to browse or fill a cart.
 2. Open a category and try the district, price, in-stock and sort filters. The grid updates without a reload.
 3. Type in the header search. Results appear as you type.
 4. Open a product, change the quantity and click **Add to cart**. The cart drawer slides in and a toast appears.
-5. Add a product from a second store, then go to checkout and place the order.
+5. Add a product from a second store. Click **Log in to check out**, then **Create an account**. You come back to your cart with the items still in it. Go to checkout and place the order.
 6. You should see the confirmation and the order under **My orders**, with its timeline.
 
 **Vendor**
