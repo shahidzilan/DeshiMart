@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Design tokens. See DESIGN.md: three colors only, flat (see Hard rules).
+ * Every shadcn token maps onto ink (#0A0A0A), forest (#1B5E3B), paper (#FFFFFF),
+ * or ink at 10-15% for lines.
+ */
+:root {
+  --ink: #0a0a0a;
+  --forest: #1b5e3b;
+  --paper: #ffffff;
+  --line: rgb(10 10 10 / 0.1);
+  --line-strong: rgb(10 10 10 / 0.15);
+  --ink-soft: rgb(10 10 10 / 0.7); /* secondary text only; 6.6:1 on white */
+
+  /* shadcn semantic tokens */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--forest);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--line);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--forest);
+  --accent-foreground: var(--paper);
+  --destructive: var(--ink);
+  --border: var(--line-strong);
+  --input: var(--ink);
+  --ring: var(--forest);
+  --radius: 5px;
+}
+
+@theme inline {
+  /* brand colors: bg-ink, text-forest, border-line, ... */
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink-soft: var(--ink-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, serif;
+  --font-serif: var(--font-fraunces), ui-serif, serif;
+
+  /* radius capped at 6px everywhere, whatever class a component uses */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+}
+
+/* Remove shadow and blur utilities entirely so they can't be used by accident. */
+@theme {
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial; /* design-ok */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-left;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--forest);
+    color: var(--paper);
+  }
+}
+
+/*
+ * Focus: one solid 2px outline, unlayered so it beats `outline-none` utilities.
+ * Inside dark (ink) sections the outline turns white for contrast.
+ */
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.surface-ink :focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
