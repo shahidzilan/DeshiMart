@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SignupForm } from "@/features/auth/signup-form";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PreviewNote } from "@/components/preview-notice";
 
 export const metadata: Metadata = { title: "Create an account" };
 
@@ -16,10 +15,9 @@ async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: 
       </h1>
       <p className="mt-3 mb-8 text-ink-soft">
         {defaultRole === "vendor"
-          ? "Start with an account. Next, you'll tell us about your store so we can review it."
-          : "You need an account to place orders and track them. Anything in your cart is kept."}
+          ? "Create an account, then tell us about your store."
+          : "Your cart will be kept."}
       </p>
-      <PreviewNote>Creating accounts needs the database. You can look at this form, but it won&apos;t create an account until Supabase is connected.</PreviewNote>
       <SignupForm defaultRole={defaultRole} next={next} />
     </>
   );

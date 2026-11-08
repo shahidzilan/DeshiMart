@@ -10,7 +10,6 @@ import { requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { formatBDT } from "@/lib/format";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
-import { Eye } from "lucide-react";
 import type { Order } from "@/types/db";
 
 export const metadata: Metadata = { title: "My orders", robots: { index: false } };
@@ -18,8 +17,8 @@ export const metadata: Metadata = { title: "My orders", robots: { index: false }
 async function OrdersList() {
   if (!hasSupabaseEnv()) {
     return (
-      <EmptyState icon={Eye} title="Orders appear once the database is connected"
-        description="In preview mode there are no accounts, so there are no orders to show yet."
+      <EmptyState icon={Package} title="No orders yet"
+        description="Your orders will show up here."
         action={<Button asChild><Link href="/shop">Browse the shop</Link></Button>} />
     );
   }

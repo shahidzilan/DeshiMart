@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
-import { PreviewBanner } from "@/components/preview-notice";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -37,7 +36,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-paper focus:px-3 focus:py-2">
           Skip to content
         </a>
-        <PreviewBanner />
         {children}
         <Toaster />
       </body>
