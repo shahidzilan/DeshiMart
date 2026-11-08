@@ -9,7 +9,7 @@ import {
   Loader2Icon,
 } from "lucide-react"
 
-// Flat toasts: white surface, 1px border, no shadow. Light theme only (DESIGN.md).
+// Flat toasts: white surface, 1px border. Light theme only (DESIGN.md).
 const Toaster = (props: ToasterProps) => {
   return (
     <Sonner
@@ -17,11 +17,11 @@ const Toaster = (props: ToasterProps) => {
       position="bottom-center"
       className="toaster group"
       icons={{
-        success: <CircleCheckIcon className="size-4 text-forest" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
+        success: <CircleCheckIcon className="size-4 text-forest"/>,
+        info: <InfoIcon className="size-4"/>,
+        warning: <TriangleAlertIcon className="size-4"/>,
+        error: <OctagonXIcon className="size-4"/>,
+        loading: <Loader2Icon className="size-4 animate-spin"/>,
       }}
       style={
         {
@@ -33,7 +33,7 @@ const Toaster = (props: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast !shadow-none font-sans",
+          toast: "cn-toast font-sans",
           description: "!text-ink/70",
         },
       }}

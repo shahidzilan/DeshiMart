@@ -24,6 +24,8 @@ type ProductCardProps = {
   category: CategorySlug;
   /** Reference time for harvest labels; pass a fixed date when prerendering. */
   now?: Date;
+  /** "light" renders GI cards for a white background (mixed grids). */
+  tone?: "auto" | "light";
   className?: string;
 };
 
@@ -33,8 +35,8 @@ type ProductCardProps = {
  * - gi_product: sits on ink, white text, "Origin: district" label
  * - fresh_farm: white and airy, green harvest badge
  */
-export function ProductCard({ product, category, now, className }: ProductCardProps) {
-  const onInk = category === "gi_product";
+export function ProductCard({ product, category, now, tone = "auto", className }: ProductCardProps) {
+  const onInk = category === "gi_product" && tone === "auto";
   const aspect = category === "handicraft" ? "aspect-[4/5]" : "aspect-square";
 
   return (
@@ -87,7 +89,7 @@ export function ProductCard({ product, category, now, className }: ProductCardPr
 
       <div className="space-y-1">
         {category === "gi_product" && product.originDistrict && (
-          <p className="flex items-center gap-1 text-xs tracking-wide uppercase text-paper/70">
+          <p className={cn("flex items-center gap-1 text-xs tracking-wide uppercase", onInk ? "text-paper/70" : "text-ink-soft")}>
             <MapPin className="size-3" aria-hidden />
             Origin: {product.originDistrict}
           </p>

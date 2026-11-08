@@ -40,14 +40,19 @@ supabase/migrations/   SQL migrations, RLS included
 
 ## Workflow
 
-- Work in phases, following the plan in the first session. Stop after each phase for review.
-- Commit after each phase that works.
-- These must pass before committing: `npm run lint`, `npm run typecheck`, `npm run build` and `npm run check:design`.
-- After each phase, give exact steps to test it.
-- Ask before any big decision the spec doesn't cover.
+- The owner wants work done end to end, without stopping for approval between steps.
+- Commit when a piece of work is complete and passing.
+- These must pass before committing: `npm run lint`, `npm run typecheck`, `npm run check:design`, `npm run test:db` and `npm run build`.
+- Database changes:
+  - Add a new file in `supabase/migrations/`, add a test to `scripts/test-db.mjs`, then run `npm run db:setup-sql`.
+  - Keep `src/types/db.ts` in sync with the schema.
+- Explain results in plain language. The owner isn't a developer.
 
 ## Commands
 
 - `npm run dev`: local dev server at http://localhost:3000
 - `npm run typecheck`: TypeScript check
 - `npm run check:design`: scans `src/` for banned design patterns (gradients, shadows, blur, banned fonts, off-palette hex colors, emojis)
+- `npm run test:db`: runs the migrations in an in-memory Postgres and tests the RLS and business rules
+- `npm run seed:demo`: adds demo stores and products to the real Supabase project (needs `.env.local`)
+- Setup and deploy guide: [docs/SETUP.md](docs/SETUP.md)

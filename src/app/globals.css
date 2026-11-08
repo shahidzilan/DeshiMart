@@ -135,3 +135,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sonner ships its own drop shadow; flatten it. */
+[data-sonner-toast] {
+  box-shadow: none !important; /* design-ok */
+}
