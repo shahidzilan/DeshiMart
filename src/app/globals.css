@@ -123,7 +123,8 @@
   outline: 2px solid var(--forest);
   outline-offset: 2px;
 }
-.surface-ink :focus-visible {
+.surface-ink :focus-visible,
+.surface-forest :focus-visible {
   outline-color: var(--paper);
 }
 

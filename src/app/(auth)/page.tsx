@@ -36,7 +36,7 @@ export default function EntryPage() {
             href={c.href}
             className={
               i === 0
-                ? "group flex min-h-72 flex-col justify-between rounded-md border border-ink p-6 transition-colors duration-150 hover:bg-ink hover:text-paper md:p-8"
+                ? "group surface-forest flex min-h-72 flex-col justify-between rounded-md border border-forest bg-forest p-6 text-paper transition-colors duration-150 hover:border-ink hover:bg-ink md:p-8"
                 : "group surface-ink flex min-h-72 flex-col justify-between rounded-md border border-ink bg-ink p-6 text-paper transition-colors duration-150 hover:border-forest hover:bg-forest md:p-8"
             }
           >

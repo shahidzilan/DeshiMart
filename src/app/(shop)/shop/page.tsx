@@ -30,8 +30,11 @@ async function CategoryCards() {
             href={`/category/${categoryUrlSlug(c.slug)}`}
             className={cn(
               "group flex min-h-80 flex-col overflow-hidden rounded-md border transition-colors duration-150",
-              dark ? "surface-ink border-ink bg-ink text-paper hover:border-forest" : "border-ink hover:border-forest",
-              c.slug === "fresh_farm" && "hover:text-forest"
+              dark
+                ? "surface-ink border-ink bg-ink text-paper hover:border-forest hover:bg-forest"
+                : c.slug === "fresh_farm"
+                  ? "surface-forest border-forest bg-forest text-paper hover:border-ink hover:bg-ink"
+                  : "border-ink hover:border-forest hover:text-forest"
             )}
           >
             {c.banner_image_url ? (
@@ -42,7 +45,7 @@ async function CategoryCards() {
             <span className="flex flex-1 flex-col gap-4 p-6">
               <Icon className="mb-6 size-7" aria-hidden />
               <span className="block font-heading text-3xl md:text-4xl">{c.name}</span>
-              <span className={cn("block", dark ? "text-paper/75" : "text-ink-soft")}>{c.description}</span>
+              <span className={cn("block", c.slug === "handicraft" ? "text-ink-soft" : "text-paper/80")}>{c.description}</span>
               <span className="mt-auto inline-flex items-center gap-2 pt-2 font-medium underline-offset-4 group-hover:underline">
                 Browse {c.name} <ArrowRight className="size-4" aria-hidden />
               </span>

@@ -42,7 +42,7 @@ Live reference: **`/styleguide`**. Tokens live in `src/app/globals.css`.
 - Headings and hero text are **left-aligned**. No centered "Welcome to our store" hero.
 - Hover effects are a color change or an underline only. No lift, scale, glow or bounce.
 - Transitions are fades or slides and must be **under 200ms** (`duration-150` is the default). Nothing that floats, pulses (except skeletons) or bounces.
-- Focus states are a solid 2px forest outline. Inside `.surface-ink` sections it turns white. Never remove focus outlines.
+- Focus states are a solid 2px forest outline. Inside `.surface-ink` and `.surface-forest` sections it turns white. Never remove focus outlines.
 
 ## Components
 
@@ -73,7 +73,11 @@ Live reference: **`/styleguide`**. Tokens live in `src/app/globals.css`.
 
 - **Handicraft:** large, textured photography in a gallery-style grid. Images dominate and the text is minimal.
 - **GI Product:** an ink-background section (`surface-ink bg-ink text-paper`) with a small "Origin: [district]" label.
-- **Fresh Farm:** a white, airy layout with forest badges such as "Harvested today" or "Harvested 2 days ago".
+- **Fresh Farm:** a white, airy layout with forest badges such as "Harvested today" or "Harvested 2 days ago". Its card on `/shop` is a solid forest block.
+
+## Where green is used as a surface
+
+Green is used in a few large, solid blocks rather than sprinkled everywhere: the category bar under the header, the footer, the "Join as a Customer" card and the Fresh Farm card on `/shop` (`surface-forest bg-forest text-paper`). Everything else stays white with green for buttons, links and badges.
 
 ## Empty and edge states
 
