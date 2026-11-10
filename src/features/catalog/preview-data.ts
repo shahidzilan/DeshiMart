@@ -17,7 +17,7 @@ export const PREVIEW_CATEGORIES: Category[] = [
 ];
 
 type DemoStore = (typeof demo.stores)[number];
-type DemoProduct = (typeof demo.products)[number] & { min?: number; harvest?: number };
+type DemoProduct = (typeof demo.products)[number] & { min?: number; harvest?: number; photo?: { url: string; credit: string } };
 
 const toStore = (d: DemoStore, i: number): Store => ({
   id: d.key, name: d.name, slug: d.slug, district: d.district, owner_id: d.key, owner_name: d.owner,
@@ -39,14 +39,16 @@ export const PREVIEW_PRODUCTS: (Product & { category: CategorySlug })[] = (demo.
   category: p.cat as CategorySlug,
   name: p.name,
   slug: slugify(p.name),
-  description: p.description,
+  description: p.photo ? `${p.description}
+
+Photo: ${p.photo.credit} (stand-in until the seller uploads their own).` : p.description,
   price: p.price,
   unit: p.unit as Product["unit"],
   stock: p.stock,
   min_quantity: p.min ?? 1,
   origin_district: p.origin,
   harvest_date: p.harvest != null ? daysAgo(p.harvest) : null,
-  images: [],
+  images: [], // preview mode stays offline-friendly; the real seed copies the photos into Supabase Storage
   status: "approved",
   rejection_reason: null,
   is_active: true,

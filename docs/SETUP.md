@@ -96,13 +96,13 @@ npm run seed:demo
 
 This creates:
 
-- 3 approved stores with 3–4 products in each category
+- 6 approved stores with 7 products in each category (from `src/features/catalog/demo-catalog.json`)
 - a demo customer: `customer@example.com`
 - a vendor with no store yet: `new.vendor@example.com`, for testing the application flow
 
 All demo accounts use your `DEMO_PASSWORD`.
 
-Demo products have no photos. Log in as a demo vendor (for example `jamalpur.stitch@example.com`) and upload some from **Products > Edit**.
+Each demo product gets a free, credited photo from Wikimedia Commons, copied once into your own `product-images` storage (the credit is at the end of the product description). Sellers can replace it from **Products > Edit**.
 
 ## 7. Test checklist
 

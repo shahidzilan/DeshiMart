@@ -1,5 +1,5 @@
 {
-  "_note": "Demo catalogue. Used by scripts/seed-demo.mjs (real database) and preview-data.ts (preview mode). Sample content only.",
+  "_note": "Demo catalogue. Used by scripts/seed-demo.mjs (real database) and preview-data.ts (preview mode). Sample content; photos are credited Wikimedia Commons stand-ins until vendors upload their own.",
   "stores": [
     {
       "key": "s1",
@@ -69,49 +69,330 @@
     }
   ],
   "products": [
-    { "store": "s1", "cat": "handicraft", "name": "Nakshi kantha bedcover", "price": 4800, "unit": "piece", "stock": 6, "origin": "Jamalpur",
-      "description": "Double-bed kantha made from four layers of soft cotton, hand-stitched over about six weeks. Motifs: lotus, boats and rice fields. 90 x 108 inches. Hand wash cold." },
-    { "store": "s1", "cat": "handicraft", "name": "Kantha cushion covers, set of 2", "price": 950, "unit": "piece", "stock": 24, "origin": "Jamalpur",
-      "description": "Two 16 x 16 inch cushion covers in indigo and rust, with a concealed zip. Each pair is unique." },
-    { "store": "s4", "cat": "handicraft", "name": "Terracotta wall plate", "price": 950, "unit": "piece", "stock": 0, "origin": "Bogura",
-      "description": "Hand-carved river-clay plate with a fish and lotus pattern, fired in a wood kiln. 12 inch diameter." },
-    { "store": "s4", "cat": "handicraft", "name": "Terracotta water kolshi", "price": 650, "unit": "piece", "stock": 12, "origin": "Bogura",
-      "description": "Round-bellied clay pitcher that keeps water cool through summer. Holds about 5 litres. Unglazed inside." },
-    { "store": "s5", "cat": "handicraft", "name": "Shital pati floor mat", "price": 1650, "unit": "piece", "stock": 9, "origin": "Sylhet",
-      "description": "Cool-to-the-touch mat woven from split murta cane, with a woven border pattern. 5 x 7 feet." },
-    { "store": "s5", "cat": "handicraft", "name": "Cane and bamboo fruit basket", "price": 550, "unit": "piece", "stock": 20, "origin": "Sylhet",
-      "description": "Shallow round basket of split bamboo with a cane rim. 14 inches across. Light, strong and food safe." },
-    { "store": "s2", "cat": "handicraft", "name": "Jute market tote", "price": 380, "unit": "piece", "stock": 40, "origin": "Narayanganj",
-      "description": "Sturdy natural jute tote with cotton handles. Holds up to 10 kg." },
-
-    { "store": "s2", "cat": "gi_product", "name": "Dhakai jamdani saree", "price": 18500, "unit": "piece", "stock": 2, "origin": "Narayanganj",
-      "description": "Handwoven on a pit loom with the motif held in the weaver's memory. Fine cotton, off-white body with a black and gold paar. About seven weeks on the loom." },
-    { "store": "s2", "cat": "gi_product", "name": "Tangail cotton saree", "price": 3800, "unit": "piece", "stock": 8, "origin": "Tangail",
-      "description": "Soft, light everyday saree from the weaving villages of Tangail, with a woven buti body and a contrast border." },
-    { "store": "s2", "cat": "gi_product", "name": "Rajshahi silk scarf", "price": 2200, "unit": "piece", "stock": 15, "origin": "Rajshahi",
-      "description": "Pure mulberry silk from Rajshahi, hand-dyed in deep green. 70 x 20 inches." },
-    { "store": "s2", "cat": "gi_product", "name": "Rangpur shataranji rug", "price": 2600, "unit": "piece", "stock": 10, "origin": "Rangpur",
-      "description": "Flat-woven cotton rug from Nisbetganj, made on a ground loom without a frame. Striped in rust, indigo and natural. 4 x 6 feet." },
-    { "store": "s2", "cat": "gi_product", "name": "Kalijira aromatic rice", "price": 210, "unit": "kg", "stock": 300, "min": 2, "origin": "Netrokona",
-      "description": "Tiny-grained, fragrant rice for polao and payesh. Packed in 2 kg cloth bags." },
-    { "store": "s4", "cat": "gi_product", "name": "Bogura doi, clay pot", "price": 320, "unit": "piece", "stock": 25, "origin": "Bogura",
-      "description": "Sweet, thick curd set in a traditional clay pot. 1 kg pot. Delivered within Bogura and Dhaka only." },
-    { "store": "s3", "cat": "gi_product", "name": "Natore kacha golla", "price": 900, "unit": "kg", "stock": 20, "origin": "Natore",
-      "description": "Soft, lightly sweet sandesh made from fresh chhana and sugar, the way Natore has made it for generations. Best within three days." },
-
-    { "store": "s3", "cat": "fresh_farm", "name": "Himsagar mango", "price": 180, "unit": "kg", "stock": 400, "min": 5, "origin": "Rajshahi", "harvest": 0,
-      "description": "Fibre-free, very sweet Himsagar, picked mature and ripened naturally. No carbide, no formalin. Sold in 5 kg crates." },
-    { "store": "s3", "cat": "fresh_farm", "name": "Langra mango", "price": 160, "unit": "kg", "stock": 300, "min": 5, "origin": "Rajshahi", "harvest": 1,
-      "description": "Thin-skinned and aromatic, with a green skin even when ripe. Picked mature and ripened naturally. Sold in 5 kg crates." },
-    { "store": "s3", "cat": "fresh_farm", "name": "Seasonal vegetable box, 5 kg", "price": 650, "unit": "piece", "stock": 15, "origin": "Rajshahi", "harvest": 0,
-      "description": "Whatever is ready on the farm this week: usually gourd, beans, greens, aubergine and green chillies. Packed the morning it ships." },
-    { "store": "s3", "cat": "fresh_farm", "name": "Free-range duck eggs", "price": 260, "unit": "dozen", "stock": 30, "origin": "Rajshahi", "harvest": 1,
-      "description": "Eggs from ducks raised on the pond and paddy edges. Rich yolks, ideal for curries." },
-    { "store": "s3", "cat": "fresh_farm", "name": "Cold-pressed mustard oil", "price": 340, "unit": "litre", "stock": 60, "origin": "Rajshahi", "harvest": 4,
-      "description": "Pressed in a wooden ghani from this season's mustard. Strong, pungent and unrefined." },
-    { "store": "s6", "cat": "fresh_farm", "name": "Sundarban khalisha honey", "price": 650, "unit": "kg", "stock": 18, "origin": "Satkhira", "harvest": 2,
-      "description": "Raw, unfiltered honey from khalisha blossom, collected by mouals at the edge of the Sundarbans. Light and floral." },
-    { "store": "s6", "cat": "fresh_farm", "name": "Khejur gur, date palm molasses", "price": 480, "unit": "kg", "stock": 25, "origin": "Satkhira", "harvest": 3,
-      "description": "Winter gur boiled down from date palm sap tapped at dawn. No added sugar. Keep it in the fridge." }
+    {
+      "store": "s1",
+      "cat": "handicraft",
+      "name": "Nakshi kantha bedcover",
+      "price": 4800,
+      "unit": "piece",
+      "stock": 6,
+      "origin": "Jamalpur",
+      "description": "Double-bed kantha made from four layers of soft cotton, hand-stitched over about six weeks. Motifs: lotus, boats and rice fields. 90 x 108 inches. Hand wash cold.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Nakshi_kantha_%28Flower_motif%29.JPG/1280px-Nakshi_kantha_%28Flower_motif%29.JPG",
+        "credit": "A junaid alam khan, Public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Nakshi_kantha_(Flower_motif).JPG"
+      }
+    },
+    {
+      "store": "s1",
+      "cat": "handicraft",
+      "name": "Kantha cushion covers, set of 2",
+      "price": 950,
+      "unit": "piece",
+      "stock": 24,
+      "origin": "Jamalpur",
+      "description": "Two 16 x 16 inch cushion covers in indigo and rust, with a concealed zip. Each pair is unique.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Nakshi_kantha1.JPG/1280px-Nakshi_kantha1.JPG",
+        "credit": "A junaid alam khan, Public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Nakshi_kantha1.JPG"
+      }
+    },
+    {
+      "store": "s4",
+      "cat": "handicraft",
+      "name": "Terracotta wall plate",
+      "price": 950,
+      "unit": "piece",
+      "stock": 0,
+      "origin": "Bogura",
+      "description": "Hand-carved river-clay plate with a fish and lotus pattern, fired in a wood kiln. 12 inch diameter.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Terracotta_plate_MET_DP1424.jpg/1280px-Terracotta_plate_MET_DP1424.jpg",
+        "credit": "Speratus, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Terracotta_plate_MET_DP1424.jpg"
+      }
+    },
+    {
+      "store": "s4",
+      "cat": "handicraft",
+      "name": "Terracotta water kolshi",
+      "price": 650,
+      "unit": "piece",
+      "stock": 12,
+      "origin": "Bogura",
+      "description": "Round-bellied clay pitcher that keeps water cool through summer. Holds about 5 litres. Unglazed inside.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Pair_of_Decorated_Terracotta_Pots_Against_a_Window.jpg/1280px-Pair_of_Decorated_Terracotta_Pots_Against_a_Window.jpg",
+        "credit": "A S M Jobaer, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Pair_of_Decorated_Terracotta_Pots_Against_a_Window.jpg"
+      }
+    },
+    {
+      "store": "s5",
+      "cat": "handicraft",
+      "name": "Shital pati floor mat",
+      "price": 1650,
+      "unit": "piece",
+      "stock": 9,
+      "origin": "Sylhet",
+      "description": "Cool-to-the-touch mat woven from split murta cane, with a woven border pattern. 5 x 7 feet.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Sheetal_Pati_Sunamganj.jpg/1280px-Sheetal_Pati_Sunamganj.jpg",
+        "credit": "Faizul Latif Chowdhury, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Sheetal_Pati_Sunamganj.jpg"
+      }
+    },
+    {
+      "store": "s5",
+      "cat": "handicraft",
+      "name": "Cane and bamboo fruit basket",
+      "price": 550,
+      "unit": "piece",
+      "stock": 20,
+      "origin": "Sylhet",
+      "description": "Shallow round basket of split bamboo with a cane rim. 14 inches across. Light, strong and food safe.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Contemporary_bamboo_baskets_of_Bangladesh_%2801%29.jpg/1280px-Contemporary_bamboo_baskets_of_Bangladesh_%2801%29.jpg",
+        "credit": "Moheen Reeyad, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Contemporary_bamboo_baskets_of_Bangladesh_(01).jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "handicraft",
+      "name": "Jute market tote",
+      "price": 380,
+      "unit": "piece",
+      "stock": 40,
+      "origin": "Narayanganj",
+      "description": "Sturdy natural jute tote with cotton handles. Holds up to 10 kg.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Baghashtag-Jute-bag.jpg/1280px-Baghashtag-Jute-bag.jpg",
+        "credit": "Baghashtag, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Baghashtag-Jute-bag.jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "gi_product",
+      "name": "Dhakai jamdani saree",
+      "price": 18500,
+      "unit": "piece",
+      "stock": 2,
+      "origin": "Narayanganj",
+      "description": "Handwoven on a pit loom with the motif held in the weaver's memory. Fine cotton, off-white body with a black and gold paar. About seven weeks on the loom.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Jamdani_Saree_2014.jpg/1280px-Jamdani_Saree_2014.jpg",
+        "credit": "Aashaa, CC BY-SA 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Jamdani_Saree_2014.jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "gi_product",
+      "name": "Tangail cotton saree",
+      "price": 3800,
+      "unit": "piece",
+      "stock": 8,
+      "origin": "Tangail",
+      "description": "Soft, light everyday saree from the weaving villages of Tangail, with a woven buti body and a contrast border.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Border_of_Tangail_sari%2Cfrom_the_1970s.jpg/1280px-Border_of_Tangail_sari%2Cfrom_the_1970s.jpg",
+        "credit": "Subornolota, CC BY-SA 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Border_of_Tangail_sari,from_the_1970s.jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "gi_product",
+      "name": "Rajshahi silk scarf",
+      "price": 2200,
+      "unit": "piece",
+      "stock": 15,
+      "origin": "Rajshahi",
+      "description": "Pure mulberry silk from Rajshahi, hand-dyed in deep green. 70 x 20 inches.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Rajshahi_silk_fabric%2C_Sopura_Silk_Mills_Ltd_%2801%29.jpg/1280px-Rajshahi_silk_fabric%2C_Sopura_Silk_Mills_Ltd_%2801%29.jpg",
+        "credit": "Moheen Reeyad, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Rajshahi_silk_fabric,_Sopura_Silk_Mills_Ltd_(01).jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "gi_product",
+      "name": "Rangpur shataranji rug",
+      "price": 2600,
+      "unit": "piece",
+      "stock": 10,
+      "origin": "Rangpur",
+      "description": "Flat-woven cotton rug from Nisbetganj, made on a ground loom without a frame. Striped in rust, indigo and natural. 4 x 6 feet.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Shataranji%2C_a_traditional_handicrafts_and_GI_product_of_Bangladesh.jpg/1280px-Shataranji%2C_a_traditional_handicrafts_and_GI_product_of_Bangladesh.jpg",
+        "credit": "Salim Khandoker, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Shataranji,_a_traditional_handicrafts_and_GI_product_of_Bangladesh.jpg"
+      }
+    },
+    {
+      "store": "s2",
+      "cat": "gi_product",
+      "name": "Kalijira aromatic rice",
+      "price": 210,
+      "unit": "kg",
+      "stock": 300,
+      "min": 2,
+      "origin": "Netrokona",
+      "description": "Tiny-grained, fragrant rice for polao and payesh. Packed in 2 kg cloth bags.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Kalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00615.jpg/1280px-Kalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00615.jpg",
+        "credit": "ROCKY, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Kalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00615.jpg"
+      }
+    },
+    {
+      "store": "s4",
+      "cat": "gi_product",
+      "name": "Bogura doi, clay pot",
+      "price": 320,
+      "unit": "piece",
+      "stock": 25,
+      "origin": "Bogura",
+      "description": "Sweet, thick curd set in a traditional clay pot. 1 kg pot. Delivered within Bogura and Dhaka only.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Bogurar_doi.jpg/1280px-Bogurar_doi.jpg",
+        "credit": "ROCKY, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Bogurar_doi.jpg"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "gi_product",
+      "name": "Natore kacha golla",
+      "price": 900,
+      "unit": "kg",
+      "stock": 20,
+      "origin": "Natore",
+      "description": "Soft, lightly sweet sandesh made from fresh chhana and sugar, the way Natore has made it for generations. Best within three days.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE_%281%29.jpg/1280px-%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE_%281%29.jpg",
+        "credit": "Dolon Prova, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%9A%E0%A6%BE%E0%A6%97%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE_(1).jpg"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "fresh_farm",
+      "name": "Himsagar mango",
+      "price": 180,
+      "unit": "kg",
+      "stock": 400,
+      "min": 5,
+      "origin": "Rajshahi",
+      "harvest": 0,
+      "description": "Fibre-free, very sweet Himsagar, picked mature and ripened naturally. No carbide, no formalin. Sold in 5 kg crates.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/A_%27Himsagar%27_mango.jpg/1280px-A_%27Himsagar%27_mango.jpg",
+        "credit": "Salil Kumar Mukherjee, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:A_%27Himsagar%27_mango.jpg"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "fresh_farm",
+      "name": "Langra mango",
+      "price": 160,
+      "unit": "kg",
+      "stock": 300,
+      "min": 5,
+      "origin": "Rajshahi",
+      "harvest": 1,
+      "description": "Thin-skinned and aromatic, with a green skin even when ripe. Picked mature and ripened naturally. Sold in 5 kg crates.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Langra_Mango_farm%2C_Mathurapur%2C_Bhagalpur_Bihar.JPG/1280px-Langra_Mango_farm%2C_Mathurapur%2C_Bhagalpur_Bihar.JPG",
+        "credit": "Abhishek Priyadarshi, CC BY-SA 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Langra_Mango_farm,_Mathurapur,_Bhagalpur_Bihar.JPG"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "fresh_farm",
+      "name": "Seasonal vegetable box, 5 kg",
+      "price": 650,
+      "unit": "piece",
+      "stock": 15,
+      "origin": "Rajshahi",
+      "harvest": 0,
+      "description": "Whatever is ready on the farm this week: usually gourd, beans, greens, aubergine and green chillies. Packed the morning it ships.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Winter_vegetable_at_Rajganj_bazar%2C_Cumilla_08.jpg/1280px-Winter_vegetable_at_Rajganj_bazar%2C_Cumilla_08.jpg",
+        "credit": "Ibrahim Husain Meraj, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Winter_vegetable_at_Rajganj_bazar,_Cumilla_08.jpg"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "fresh_farm",
+      "name": "Free-range duck eggs",
+      "price": 260,
+      "unit": "dozen",
+      "stock": 30,
+      "origin": "Rajshahi",
+      "harvest": 1,
+      "description": "Eggs from ducks raised on the pond and paddy edges. Rich yolks, ideal for curries.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Eggs_in_basket_2020_G1.jpg/1280px-Eggs_in_basket_2020_G1.jpg",
+        "credit": "George Chernilevsky, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg"
+      }
+    },
+    {
+      "store": "s3",
+      "cat": "fresh_farm",
+      "name": "Cold-pressed mustard oil",
+      "price": 340,
+      "unit": "litre",
+      "stock": 60,
+      "origin": "Rajshahi",
+      "harvest": 4,
+      "description": "Pressed in a wooden ghani from this season's mustard. Strong, pungent and unrefined.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG/1280px-Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG",
+        "credit": "Biswarup Ganguly, CC BY 3.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG"
+      }
+    },
+    {
+      "store": "s6",
+      "cat": "fresh_farm",
+      "name": "Sundarban khalisha honey",
+      "price": 650,
+      "unit": "kg",
+      "stock": 18,
+      "origin": "Satkhira",
+      "harvest": 2,
+      "description": "Raw, unfiltered honey from khalisha blossom, collected by mouals at the edge of the Sundarbans. Light and floral.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Honey_Collection_in_Sundarbans.jpg/1280px-Honey_Collection_in_Sundarbans.jpg",
+        "credit": "Mustmamun, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Honey_Collection_in_Sundarbans.jpg"
+      }
+    },
+    {
+      "store": "s6",
+      "cat": "fresh_farm",
+      "name": "Khejur gur, date palm molasses",
+      "price": 480,
+      "unit": "kg",
+      "stock": 25,
+      "origin": "Satkhira",
+      "harvest": 3,
+      "description": "Winter gur boiled down from date palm sap tapped at dawn. No added sugar. Keep it in the fridge.",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Traditional_way_of_making_Khejur_Gur_%28date_palm_jaggery%29_at_Gangasagar_01.jpg/1280px-Traditional_way_of_making_Khejur_Gur_%28date_palm_jaggery%29_at_Gangasagar_01.jpg",
+        "credit": "Goutam1962, CC BY-SA 4.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Traditional_way_of_making_Khejur_Gur_(date_palm_jaggery)_at_Gangasagar_01.jpg"
+      }
+    }
   ]
 }
