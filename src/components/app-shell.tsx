@@ -19,7 +19,7 @@ export function AppShell({
       <header className="sticky top-0 z-40 border-b border-line-strong bg-paper">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 md:px-8">
           <Logo href="/shop" />
-          <span className="rounded-sm border border-ink px-2 py-0.5 text-xs font-medium tracking-wide uppercase">{area}</span>
+          <span className="rounded-sm border border-ink px-2 py-0.5 text-xs font-medium">{area}</span>
           <div className="ml-auto">
             <Suspense fallback={<Skeleton className="h-8 w-20" />}>
               <AccountMenu />

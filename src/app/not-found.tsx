@@ -13,7 +13,7 @@ export default function NotFound() {
         <span className="mb-6 flex size-12 items-center justify-center rounded-md border border-ink">
           <SearchX className="size-5" aria-hidden />
         </span>
-        <p className="text-sm font-medium tracking-wide text-forest uppercase">404</p>
+        <p className="text-sm font-medium text-forest">404</p>
         <h1 className="mt-2 max-w-2xl text-5xl leading-[1.05] md:text-6xl">We couldn&apos;t find that page.</h1>
         <p className="mt-4 max-w-xl text-lg text-ink-soft">
           The product may have sold out, been removed, or the store may be closed for now.

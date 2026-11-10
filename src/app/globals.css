@@ -1,3 +1,7 @@
+/* Hallmark · v2.0.0 · page: /shop · genre: editorial · design: DESIGN.md (locked; no theme dealt) · draw: 55dcd8 · shape: Catalogue (swapped from Feature Stack) · job: buy · hero: Counter · nav: slab (green category bar) · footer: index columns, site-wide · signature: three category doors in paper, ink and forest · posture: committed (forest and ink as declared surfaces) · surface: absolute · imagery: photographs, library 2, natural · photos: Hands and threads.jpg, Honey comb frame 2017.jpg */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a marketplace page argues little; the three doors make the one claim (three ways in, one market) */
+/* Hallmark · waive 7b · paper is #FFFFFF by DESIGN.md · the locked DESIGN.md fixes white paper for this marketplace */
+/* Hallmark · waive 22 · ink #0A0A0A has zero chroma by DESIGN.md · the marketplace palette is fixed to three exact hex values */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -65,6 +69,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --text-display: clamp(3rem, 2rem + 4.2vw, 5.25rem);
+  --text-section: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+  --text-title: 1.5625rem;
+  --text-lead: 1.3125rem;
+
   --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
   --font-heading: var(--font-fraunces), ui-serif, serif;
   --font-serif: var(--font-fraunces), ui-serif, serif;
@@ -93,8 +102,13 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     @apply font-sans;
+    scrollbar-color: var(--ink) var(--paper);
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -102,6 +116,7 @@
   }
   h1, h2, h3, h4 {
     @apply font-heading text-left;
+    text-wrap: balance;
     font-optical-sizing: auto;
     letter-spacing: -0.01em;
   }

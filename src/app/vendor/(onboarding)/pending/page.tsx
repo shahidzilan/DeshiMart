@@ -54,13 +54,13 @@ async function PendingContent() {
 
       {store.status === "rejected" && store.rejection_reason && (
         <div className="rounded-md border border-ink p-5">
-          <p className="mb-1 text-sm font-medium tracking-wide uppercase">Note from the reviewer</p>
+          <p className="mb-1 text-sm font-medium">Note from the reviewer</p>
           <p>{store.rejection_reason}</p>
         </div>
       )}
       {store.status === "suspended" && store.suspension_reason && (
         <div className="rounded-md border border-ink p-5">
-          <p className="mb-1 text-sm font-medium tracking-wide uppercase">Reason</p>
+          <p className="mb-1 text-sm font-medium">Reason</p>
           <p>{store.suspension_reason}</p>
         </div>
       )}

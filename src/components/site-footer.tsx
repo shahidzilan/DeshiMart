@@ -11,7 +11,7 @@ export function SiteFooter() {
           <p className="max-w-sm text-sm text-paper/80">{siteConfig.description}</p>
         </div>
         <div>
-          <p className="mb-3 text-xs font-medium tracking-wide text-paper/80 uppercase">Shop</p>
+          <p className="mb-3 text-sm font-medium text-paper/80">Shop</p>
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:underline" href="/category/handicraft">Handicraft</Link></li>
             <li><Link className="hover:underline" href="/category/gi-product">GI Product</Link></li>
@@ -19,7 +19,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 text-xs font-medium tracking-wide text-paper/80 uppercase">Sell</p>
+          <p className="mb-3 text-sm font-medium text-paper/80">Sell</p>
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:underline" href="/signup?role=vendor">Open a store</Link></li>
             <li><Link className="hover:underline" href="/vendor">Vendor dashboard</Link></li>

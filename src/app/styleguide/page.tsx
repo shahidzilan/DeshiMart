@@ -99,7 +99,7 @@ export default function StyleguidePage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-24 md:px-8">
       <header className="py-12 md:py-20">
-        <p className="mb-4 text-sm font-medium tracking-wide text-forest uppercase">
+        <p className="mb-4 text-sm font-medium text-forest">
           {siteConfig.name} design system
         </p>
         <h1 className="max-w-3xl text-5xl leading-[1.05] md:text-7xl">

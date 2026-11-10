@@ -88,7 +88,7 @@ export function ProductCard({ product, category, now, tone = "auto", className }
 
       <div className="space-y-1">
         {category === "gi_product" && product.originDistrict && (
-          <p className={cn("flex items-center gap-1 text-xs tracking-wide uppercase", onInk ? "text-paper/70" : "text-ink-soft")}>
+          <p className={cn("flex items-center gap-1 text-xs", onInk ? "text-paper/70" : "text-ink-soft")}>
             <MapPin className="size-3" aria-hidden />
             Origin: {product.originDistrict}
           </p>

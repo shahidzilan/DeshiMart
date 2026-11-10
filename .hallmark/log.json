@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "DESIGN.md (locked)",
+  "axes": "light/roman-serif/chromatic-green",
+  "hero": "Counter",
+  "nav": "slab",
+  "footer": "index columns",
+  "imagery": "photographs, library 2, natural",
+  "photos": [
+   "Hands and threads.jpg",
+   "Honey comb frame 2017.jpg"
+  ],
+  "entry": "/shop",
+  "fingerprint": "counter-doors/split/index-band/split-mirror/rows/band",
+  "sections": [
+   "Hero (three category doors)",
+   "Split (handicraft)",
+   "Table (GI index, ink band)",
+   "Split mirrored (fresh farm)",
+   "Rows (how an order reaches you)",
+   "Band (apply to sell)",
+   "Footer"
+  ],
+  "signature": "three category doors in paper, ink and forest",
+  "waived": [
+   "7b",
+   "22"
+  ],
+  "prompt": "HAAT multi-vendor marketplace, flat black green white, Fraunces and DM Sans, editorial",
+  "date": "2026-11-10",
+  "mode": "build"
+ }
+]

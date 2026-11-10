@@ -14,7 +14,7 @@ async function ApplyContent() {
 
   return (
     <>
-      <p className="mb-3 text-sm font-medium tracking-wide text-forest uppercase">
+      <p className="mb-3 text-sm font-medium text-forest">
         {resubmitting ? "Resubmit application" : "Step 2 of 2"}
       </p>
       <h1 className="text-4xl md:text-5xl">{resubmitting ? "Update your store" : "Tell us about your store"}</h1>

@@ -20,7 +20,7 @@ export function CategoryForm({ category }: { category: Category }) {
 
   return (
     <form action={action} className="space-y-4 rounded-md border border-line-strong p-5" noValidate>
-      <p className="text-xs tracking-wide text-ink-soft uppercase">slug: {category.slug}</p>
+      <p className="text-xs text-ink-soft">slug: {category.slug}</p>
       <Field label="Name" htmlFor={`name-${category.id}`} error={fe?.name}>
         <Input id={`name-${category.id}`} name="name" defaultValue={category.name} {...errorProps("name", fe)} />
       </Field>

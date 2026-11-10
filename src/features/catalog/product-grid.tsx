@@ -20,6 +20,7 @@ export function ProductGrid({
   emptyTitle = "No products found",
   emptyText = "Try removing a filter or check back soon. New products are added every week.",
   emptyAction,
+  gridClassName,
 }: {
   items: CatalogItem[];
   /** Fix the personality; otherwise each card uses its own category. */
@@ -27,6 +28,8 @@ export function ProductGrid({
   emptyTitle?: string;
   emptyText?: string;
   emptyAction?: React.ReactNode;
+  /** Override the column layout, e.g. when the grid sits beside a photograph. */
+  gridClassName?: string;
 }) {
   if (items.length === 0) {
     return (
@@ -41,7 +44,7 @@ export function ProductGrid({
   }
   const now = new Date();
   return (
-    <div className={GRID[category ?? "gi_product"]}>
+    <div className={gridClassName ?? GRID[category ?? "gi_product"]}>
       {items.map((p) => (
         <ProductCard key={p.id} product={p} category={category ?? p.category} tone={category ? "auto" : "light"} now={now} />
       ))}

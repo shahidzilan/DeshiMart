@@ -155,7 +155,7 @@ export function HeaderSearch({ className }: { className?: string }) {
           {results.length > 0 && (
             <button
               type="button"
-              className="w-full border-t border-line px-3 py-2 text-left text-sm text-forest hover:underline"
+              className="w-full truncate border-t border-line px-3 py-2 text-left text-sm text-forest hover:underline"
               onMouseDown={(e) => {
                 e.preventDefault();
                 go(`/search?q=${encodeURIComponent(q.trim())}`);

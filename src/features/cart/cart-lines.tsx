@@ -32,7 +32,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
     <div className="space-y-6">
       {[...groups.entries()].map(([key, g]) => (
         <section key={key} aria-label={`Items from ${g.storeName}`}>
-          <p className="mb-1 text-xs font-medium tracking-wide text-ink-soft uppercase">
+          <p className="mb-1 text-xs font-medium text-ink-soft">
             Sold by{" "}
             {g.storeSlug ? (
               <Link href={`/store/${g.storeSlug}`} onClick={onNavigate} className="text-ink hover:underline">

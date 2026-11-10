@@ -81,7 +81,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
 
             <div className="space-y-3">
               {dark && p.origin_district && (
-                <p className="flex items-center gap-1.5 text-sm tracking-wide uppercase text-paper/75">
+                <p className="flex items-center gap-1.5 text-sm text-paper/75">
                   <MapPin className="size-4" aria-hidden /> Origin: {p.origin_district}
                 </p>
               )}
@@ -130,7 +130,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
                 {store.logo_url ? <Image src={store.logo_url} alt="" fill sizes="56px" className="object-cover" /> : <Store className="size-5" aria-hidden />}
               </span>
               <span className="min-w-0">
-                <span className="block text-xs tracking-wide uppercase opacity-75">Sold by</span>
+                <span className="block text-xs opacity-75">Sold by</span>
                 <span className="block font-heading text-xl">{store.name}</span>
                 <span className="block text-sm opacity-75">{store.district}</span>
               </span>

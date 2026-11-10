@@ -37,7 +37,6 @@ async function Header({ slug }: { slug: CategorySlug }) {
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
       <div>
-        <p className={cn("mb-3 text-sm font-medium tracking-wide uppercase", dark ? "text-paper/70" : "text-forest")}>{category.name}</p>
         <h1 className="text-5xl leading-[1.05] md:text-7xl">{COPY[slug].title}</h1>
         <p className={cn("mt-5 max-w-xl text-lg", dark ? "text-paper/75" : "text-ink-soft")}>{category.description}</p>
       </div>

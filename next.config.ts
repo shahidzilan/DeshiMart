@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     // Product photos, logos and banners come from Supabase Storage public buckets.
     remotePatterns: [
       { protocol: "https", hostname: supabaseHost ?? "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // Stand-in photographs on /shop (Wikimedia Commons, credited on the page) until vendors upload their own.
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
