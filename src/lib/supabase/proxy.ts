@@ -105,7 +105,10 @@ function decide(path: string, a: Access, request: NextRequest): string | null {
   }
   if (path === "/suspended") return loggedIn ? homeFor(a.role, a.storeStatus) : "/login";
 
-  if (path === "/" || startsWith(path, AUTH_PAGES)) {
+  // The main link always opens the shop for signed-in people (admins and vendors included);
+  // they reach their own area from the account menu. Login and sign-up still send them there.
+  if (path === "/") return loggedIn ? "/shop" : null;
+  if (startsWith(path, AUTH_PAGES)) {
     return loggedIn ? homeFor(a.role, a.storeStatus) : null;
   }
 
