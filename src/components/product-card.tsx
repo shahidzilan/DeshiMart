@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ImageIcon, MapPin, Leaf } from "lucide-react";
+import { MapPin, Leaf } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { formatPricePerUnit, harvestLabel, type Unit } from "@/lib/format";
@@ -35,72 +35,78 @@ type ProductCardProps = {
  * - gi_product: sits on ink, white text, "Origin: district" label
  * - fresh_farm: white and airy, green harvest badge
  */
+/* Without a photo, the card becomes a printed label in its category's colour. */
+const LABEL: Record<CategorySlug, string> = {
+  handicraft: "surface-ink border-ink bg-ink text-paper",
+  gi_product: "border-paper bg-paper text-ink",
+  fresh_farm: "surface-forest border-forest bg-forest text-paper",
+};
+
 export function ProductCard({ product, category, now, tone = "auto", className }: ProductCardProps) {
   const onInk = category === "gi_product" && tone === "auto";
   const aspect = category === "handicraft" ? "aspect-[4/5]" : "aspect-square";
+  const hasPhoto = Boolean(product.imageUrl);
+  const label = category === "gi_product" && !onInk ? "surface-ink border-ink bg-ink text-paper" : LABEL[category];
+  const titleSize = category === "handicraft" ? "text-xl" : "text-lg";
 
   return (
     <Link
       href={product.href}
-      className={cn(
-        "group flex flex-col gap-3 rounded-md",
-        onInk ? "text-paper" : "text-ink",
-        className
-      )}
+      className={cn("group flex flex-col gap-3 rounded-md", onInk ? "text-paper" : "text-ink", className)}
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-md border",
+          "relative overflow-hidden rounded-md border transition-colors duration-150",
           aspect,
-          onInk ? "border-paper/15" : "border-line-strong"
+          hasPhoto ? (onInk ? "border-paper/15" : "border-line-strong") : label
         )}
       >
-        {product.imageUrl ? (
+        {hasPhoto ? (
           <Image
-            src={product.imageUrl}
+            src={product.imageUrl!}
             alt={product.name}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             className="object-cover"
           />
         ) : (
-          // Typographic placeholder until the vendor uploads a photo.
-          <div className={cn("relative flex h-full w-full items-end p-4", onInk ? "text-paper/25" : "text-ink/15")}>
-            <span aria-hidden className="font-heading text-[7rem] leading-none md:text-[9rem]">
-              {product.name.charAt(0)}
+          <div className="flex h-full w-full flex-col justify-between p-4 md:p-5">
+            <span className="flex min-h-6 items-center gap-1 text-xs opacity-80">
+              {category !== "fresh_farm" && product.originDistrict && (
+                <>
+                  <MapPin className="size-3" aria-hidden />
+                  {product.originDistrict}
+                </>
+              )}
             </span>
-            <ImageIcon className="absolute right-3 bottom-3 size-4" aria-hidden />
-            <span className="sr-only">No photo yet</span>
+            <h3 className="font-heading text-2xl leading-[1.08] text-balance break-words underline-offset-4 group-hover:underline md:text-[1.75rem]">
+              {product.name}
+            </h3>
           </div>
         )}
         {category === "fresh_farm" && product.harvestDate && (
-          <Badge className="absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate">
+          <Badge variant={hasPhoto ? "default" : "green"} className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate">
             <Leaf aria-hidden />
             {harvestLabel(product.harvestDate, now)}
           </Badge>
         )}
         {product.inStock === false && (
-          <Badge variant="ink" className="absolute top-2 right-2">
+          <Badge variant={category === "handicraft" && !hasPhoto ? "inverse" : "ink"} className="absolute top-3 right-3">
             Out of stock
           </Badge>
         )}
       </div>
 
       <div className="space-y-1">
-        {category === "gi_product" && product.originDistrict && (
+        {hasPhoto && category === "gi_product" && product.originDistrict && (
           <p className={cn("flex items-center gap-1 text-xs", onInk ? "text-paper/70" : "text-ink-soft")}>
             <MapPin className="size-3" aria-hidden />
             Origin: {product.originDistrict}
           </p>
         )}
-        <h3
-          className={cn(
-            "font-heading leading-snug underline-offset-4 group-hover:underline",
-            category === "handicraft" ? "text-xl" : "text-lg"
-          )}
-        >
-          {product.name}
-        </h3>
+        {hasPhoto && (
+          <h3 className={cn("font-heading leading-snug underline-offset-4 group-hover:underline", titleSize)}>{product.name}</h3>
+        )}
         <p className={cn("text-sm", onInk ? "text-paper/70" : "text-ink-soft")}>{product.storeName}</p>
         <p className={cn("font-medium tabular-nums", category === "fresh_farm" && "text-forest")}>
           {formatPricePerUnit(product.price, product.unit)}

@@ -15,10 +15,9 @@ export type Session = {
 
 /** Current user + profile, or null. Cached per request. */
 export const getSession = cache(async (): Promise<Session | null> => {
-  if (!hasSupabaseEnv()) {
-    await connection(); // preview mode: nobody is logged in
-    return null;
-  }
+  // Always per request: the auth client reads the clock, which must not happen while prerendering.
+  await connection();
+  if (!hasSupabaseEnv()) return null; // preview mode: nobody is logged in
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
