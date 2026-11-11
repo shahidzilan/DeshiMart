@@ -11,6 +11,8 @@ import { categoryUrlSlug } from "@/config/constants";
 import { formatPricePerUnit } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import { SplitWords } from "@/components/split-words";
+import { Ticker } from "@/components/ticker";
 import type { CategorySlug } from "@/types/db";
 
 export const metadata: Metadata = {
@@ -33,10 +35,11 @@ const PHOTOS = {
   },
 };
 
+/* Each door's next colour wipes up from the bottom on hover (".door" in globals.css). */
 const DOOR: Record<CategorySlug, string> = {
-  handicraft: "border-ink bg-paper text-ink hover:bg-ink hover:text-paper",
-  gi_product: "surface-ink border-ink bg-ink text-paper hover:border-forest hover:bg-forest",
-  fresh_farm: "surface-forest border-forest bg-forest text-paper hover:border-ink hover:bg-ink",
+  handicraft: "border-ink bg-paper text-ink [--door-wipe:var(--ink)] hover:text-paper focus-visible:text-paper",
+  gi_product: "surface-ink border-ink bg-ink text-paper [--door-wipe:var(--forest)] hover:border-forest",
+  fresh_farm: "surface-forest border-forest bg-forest text-paper [--door-wipe:var(--ink)] hover:border-ink",
 };
 
 const DOOR_LINE: Record<CategorySlug, string> = {
@@ -50,12 +53,13 @@ async function Doors() {
   const categories = await getCategories();
   return (
     <nav aria-label="Shop by category" className="grid gap-3">
-      {categories.map((c) => (
+      {categories.map((c, i) => (
         <Link
           key={c.id}
+          style={{ "--i": i + 4 } as React.CSSProperties}
           href={`/category/${categoryUrlSlug(c.slug)}`}
           className={cn(
-            "group grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-end gap-6 rounded-md border p-6 transition-colors duration-150 active:opacity-90 md:min-h-40 md:p-8",
+            "door enter group grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-end gap-6 rounded-md border p-6 transition-colors duration-500 active:opacity-90 md:min-h-40 md:p-8",
             DOOR[c.slug]
           )}
         >
@@ -63,7 +67,7 @@ async function Doors() {
             <span className="block font-heading text-4xl leading-none md:text-5xl">{c.name}</span>
             <span className="mt-3 block text-base opacity-80">{DOOR_LINE[c.slug]}</span>
           </span>
-          <ArrowUpRight className="size-8 self-start" aria-hidden />
+          <ArrowUpRight className="nudge-diag size-8 self-start" aria-hidden />
         </Link>
       ))}
     </nav>
@@ -72,7 +76,7 @@ async function Doors() {
 
 function Photo({ photo, className, sizes, priority }: { photo: (typeof PHOTOS)["loom"]; className?: string; sizes: string; priority?: boolean }) {
   return (
-    <div data-slot={photo === PHOTOS.loom ? "handicraft" : "fresh-farm"} data-alt={photo.alt} className={cn("relative overflow-hidden rounded-md bg-line", className)}>
+    <div data-slot={photo === PHOTOS.loom ? "handicraft" : "fresh-farm"} data-alt={photo.alt} className={cn("settle relative overflow-hidden rounded-md bg-line", className)}>
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -118,9 +122,9 @@ async function GiIndex() {
       </thead>
       <tbody>
         {items.map((p) => (
-          <tr key={p.id} className="border-b border-paper/20">
+          <tr key={p.id} className="group reveal border-b border-paper/20">
             <td className="py-5 pr-4 md:py-6">
-              <Link href={p.href} className="font-heading text-2xl underline-offset-4 hover:underline md:text-title">
+              <Link href={p.href} className="draw-line font-heading text-2xl md:text-title">
                 {p.name}
               </Link>
               <span className="mt-1 block text-sm text-paper/80 md:hidden">{p.originDistrict}</span>
@@ -150,13 +154,13 @@ export default function ShopPage() {
         <div className="grid w-full gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
           <div className="min-w-0 self-center">
             <h1 className="max-w-[12ch] text-display leading-[1.02] tracking-[-0.02em] text-balance break-words">
-              Craft, heritage and harvest from every district.
+              <SplitWords text="Craft, heritage and harvest from every district." />
             </h1>
-            <p className="mt-6 max-w-[34ch] text-lead text-ink-soft text-pretty">
+            <p className="enter mt-6 max-w-[34ch] text-lead text-ink-soft text-pretty" style={{ "--i": 6 } as React.CSSProperties}>
               Straight from approved makers and farmers, paid in cash at your door.
             </p>
-            <p className="mt-8">
-              <Link href="/signup?role=vendor" className="font-medium text-forest underline underline-offset-4 hover:text-ink">
+            <p className="enter mt-8" style={{ "--i": 7 } as React.CSSProperties}>
+              <Link href="/signup?role=vendor" className="draw-line font-medium text-forest hover:text-ink">
                 Sell on {siteConfig.name}
               </Link>
             </p>
@@ -167,16 +171,22 @@ export default function ShopPage() {
         </div>
       </section>
 
+      <Ticker
+        label="What you can buy here"
+        className="surface-forest bg-forest text-paper"
+        items={["Nakshi kantha", "Dhakai jamdani", "Himsagar mango", "Shital pati", "Bogura doi", "Rangpur shataranji", "Khejur gur", "Kalijira rice", "Sundarban honey", "Terracotta"]}
+      />
+
       {/* Handicraft: split, photograph left. */}
       <section className="py-20 md:py-32">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:px-8">
           <Photo photo={PHOTOS.loom} sizes="(min-width: 768px) 40vw, 100vw" className="aspect-[4/5] md:aspect-auto md:min-h-[560px]" />
           <div className="min-w-0">
-            <h2 className="text-section leading-[1.05] text-balance">Made slowly, by hand</h2>
-            <p className="mt-4 max-w-[48ch] text-lead text-ink-soft">
+            <h2 className="reveal text-section leading-[1.05] text-balance">Made slowly, by hand</h2>
+            <p className="reveal mt-4 max-w-[48ch] text-lead text-ink-soft">
               Nakshi kantha, shital pati, terracotta, jute and brass from artisans across Bangladesh.
             </p>
-            <div className="mt-12">
+            <div className="reveal mt-12">
               <Suspense fallback={<ProductGridSkeleton count={3} />}>
                 <Featured category="handicraft" limit={3} gridClassName="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3" />
               </Suspense>
@@ -192,12 +202,12 @@ export default function ShopPage() {
       <section className="surface-ink bg-ink py-20 text-paper md:py-28">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
           <div className="grid gap-4 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end md:gap-16">
-            <h2 className="text-section leading-[1.05] text-balance">Only from where it comes from</h2>
-            <p className="max-w-[44ch] text-lead text-paper/80">
+            <h2 className="reveal text-section leading-[1.05] text-balance">Only from where it comes from</h2>
+            <p className="reveal max-w-[44ch] text-lead text-paper/80">
               Geographical Indication goods, each tied by law to the district that made it famous.
             </p>
           </div>
-          <div className="mt-14">
+          <div className="reveal mt-14">
             <Suspense fallback={<Skeleton className="h-72 w-full bg-paper/10" />}>
               <GiIndex />
             </Suspense>
@@ -212,11 +222,11 @@ export default function ShopPage() {
       <section className="py-24 md:py-36">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-12 md:px-8">
           <div className="min-w-0">
-            <h2 className="text-section leading-[1.05] text-balance">Just harvested</h2>
-            <p className="mt-4 max-w-[48ch] text-lead text-ink-soft">
+            <h2 className="reveal text-section leading-[1.05] text-balance">Just harvested</h2>
+            <p className="reveal mt-4 max-w-[48ch] text-lead text-ink-soft">
               Fruit, eggs, honey and oils, sent from the farm with the day it was picked.
             </p>
-            <div className="mt-12">
+            <div className="reveal mt-12">
               <Suspense fallback={<ProductGridSkeleton count={4} />}>
                 <Featured category="fresh_farm" limit={4} gridClassName="grid grid-cols-2 gap-x-6 gap-y-12" />
               </Suspense>
@@ -232,10 +242,10 @@ export default function ShopPage() {
       {/* How an order works: rows beside a head. */}
       <section className="border-t border-line-strong py-20 md:py-28">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-12 md:px-8">
-          <h2 className="text-section leading-[1.05] text-balance">How an order reaches you</h2>
+          <h2 className="reveal text-section leading-[1.05] text-balance">How an order reaches you</h2>
           <dl className="border-t border-ink">
             {FACTS.map((f) => (
-              <div key={f.title} className="grid gap-2 border-b border-line-strong py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8 md:py-9">
+              <div key={f.title} className="reveal grid gap-2 border-b border-line-strong py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8 md:py-9">
                 <dt className="font-heading text-title leading-tight">{f.title}</dt>
                 <dd className="text-ink-soft md:pt-1">{f.line}</dd>
               </div>
@@ -248,7 +258,7 @@ export default function ShopPage() {
       <section className="surface-ink bg-ink py-20 text-paper md:py-24">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16 md:px-8">
           <div>
-            <h2 className="text-section leading-[1.05] text-balance">Make it or grow it? Sell it here.</h2>
+            <h2 className="reveal text-section leading-[1.05] text-balance">Make it or grow it? Sell it here.</h2>
             <p className="mt-4 max-w-[44ch] text-lead text-paper/80">
               Apply with your store details. Once approved, list products and take orders nationwide.
             </p>

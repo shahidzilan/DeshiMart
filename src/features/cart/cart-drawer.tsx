@@ -27,7 +27,7 @@ export function CartButton() {
     >
       <ShoppingBag className="size-5" aria-hidden />
       {totals.count > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-sm bg-forest px-1 text-[11px] font-medium text-paper tabular-nums">
+        <span key={totals.count} className="pop absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-sm bg-forest px-1 text-[11px] font-medium text-paper tabular-nums">
           {totals.count > 99 ? "99+" : totals.count}
         </span>
       )}

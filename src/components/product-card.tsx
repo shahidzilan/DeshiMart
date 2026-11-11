@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { MapPin, Leaf } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -62,13 +63,17 @@ export function ProductCard({ product, category, now, tone = "auto", className }
         )}
       >
         {hasPhoto ? (
-          <Image
-            src={product.imageUrl!}
-            alt={product.name}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover"
-          />
+          <ViewTransition name={`product-${product.href.split("/").pop()}`} share="morph" default="none">
+            <div className="zoom absolute inset-0">
+              <Image
+                src={product.imageUrl!}
+                alt={product.name}
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </ViewTransition>
         ) : (
           <div className="flex h-full w-full flex-col justify-between p-4 md:p-5">
             <span className="flex min-h-6 items-center gap-1 text-xs opacity-80">
@@ -79,7 +84,7 @@ export function ProductCard({ product, category, now, tone = "auto", className }
                 </>
               )}
             </span>
-            <h3 className="font-heading text-2xl leading-[1.08] text-balance break-words underline-offset-4 group-hover:underline md:text-[1.75rem]">
+            <h3 className="font-heading text-2xl leading-[1.08] text-balance break-words transition-transform duration-500 ease-out group-hover:-translate-y-1 md:text-[1.75rem]">
               {product.name}
             </h3>
           </div>
@@ -105,7 +110,9 @@ export function ProductCard({ product, category, now, tone = "auto", className }
           </p>
         )}
         {hasPhoto && (
-          <h3 className={cn("font-heading leading-snug underline-offset-4 group-hover:underline", titleSize)}>{product.name}</h3>
+          <h3 className={cn("font-heading leading-snug", titleSize)}>
+            <span className="draw-line">{product.name}</span>
+          </h3>
         )}
         <p className={cn("text-sm", onInk ? "text-paper/70" : "text-ink-soft")}>{product.storeName}</p>
         <p className={cn("font-medium tabular-nums", category === "fresh_farm" && "text-forest")}>

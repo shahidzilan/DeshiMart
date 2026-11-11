@@ -11,6 +11,7 @@ import { categoryFromUrl } from "@/config/constants";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/types/db";
+import { SplitWords } from "@/components/split-words";
 
 type SP = { district?: string; min?: string; max?: string; stock?: string; sort?: string };
 
@@ -37,11 +38,13 @@ async function Header({ slug }: { slug: CategorySlug }) {
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
       <div>
-        <h1 className="text-5xl leading-[1.05] md:text-7xl">{COPY[slug].title}</h1>
-        <p className={cn("mt-5 max-w-xl text-lg", dark ? "text-paper/75" : "text-ink-soft")}>{category.description}</p>
+        <h1 className="text-5xl leading-[1.05] md:text-7xl">
+          <SplitWords text={COPY[slug].title} />
+        </h1>
+        <p className={cn("enter mt-5 max-w-xl text-lg", dark ? "text-paper/75" : "text-ink-soft")} style={{ "--i": 4 } as React.CSSProperties}>{category.description}</p>
       </div>
       {category.banner_image_url && (
-        <div className={cn("relative aspect-[4/3] overflow-hidden rounded-md border", dark ? "border-paper/15" : "border-line-strong")}>
+        <div className={cn("enter relative aspect-[4/3] overflow-hidden rounded-md border", dark ? "border-paper/15" : "border-line-strong")} style={{ "--i": 3 } as React.CSSProperties}>
           <Image src={category.banner_image_url} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       )}

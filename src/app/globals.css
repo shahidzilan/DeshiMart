@@ -143,12 +143,239 @@
   outline-color: var(--paper);
 }
 
+/*
+ * Motion (DESIGN.md "Motion"): flat and quiet, never decoration for its own sake.
+ * Everything uses transform and opacity only, eases out, and is switched off under
+ * prefers-reduced-motion. Content is visible without JavaScript.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 150ms;
+  --dur-hover: 450ms;
+  --dur-enter: 800ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Page-load entrance, staggered with style="--i: n". Self-running, so never stuck hidden. */
+.enter {
+  animation: rise var(--dur-enter) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+/* A headline revealed line by line: <span class="line"><span>text</span></span>. */
+.line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line > span {
+  display: block;
+  animation: line-up 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+
+/* The same, word by word, for headlines that wrap on their own (see SplitWords). */
+.word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.word > span {
+  display: inline-block;
+  animation: line-up 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+
+/* Scroll reveal: sections rise as they enter the screen. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+/* Large photos settle from slightly zoomed in as they scroll into view. */
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .settle img {
+    animation: settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+}
+
+/* Photos ease in a little closer when their card is hovered. */
+.zoom {
+  overflow: clip;
+}
+.zoom img {
+  transition: transform 900ms var(--ease-out);
+}
+.group:hover .zoom img,
+.group:focus-visible .zoom img {
+  transform: scale(1.045);
+}
+
+/* An underline that draws in from the left. */
+.draw-line {
+  background: none;
+  position: relative;
+  text-decoration: none;
+}
+.draw-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.group:hover .draw-line::after,
+.group:focus-visible .draw-line::after,
+.draw-line:hover::after,
+.draw-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Arrows and icons that nudge in the direction they point. */
+.nudge-diag,
+.nudge-right {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.group:hover .nudge-diag,
+.group:focus-visible .nudge-diag {
+  transform: translate(4px, -4px);
+}
+.group:hover .nudge-right,
+.group:focus-visible .nudge-right {
+  transform: translateX(4px);
+}
+
+/* The category doors: the next colour wipes up from the bottom on hover. */
+.door {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--door-wipe);
+  transform: translateY(101%);
+  transition: transform 550ms var(--ease-out);
+}
+.door:hover::before,
+.door:focus-visible::before {
+  transform: none;
+}
+
+/* Small badge pop when the cart count changes (key the element on the count). */
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  100% {
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 320ms var(--ease-out) both;
+}
+
+/* A slow ticker band. Pauses on hover and focus, and with its own pause button. */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 60s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track,
+.ticker[data-paused="true"] .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Page-to-page: the old page fades out, the new one rises in. */
+::view-transition-old(.page) {
+  animation: 180ms var(--ease-in-out) both reverse fade;
+}
+::view-transition-new(.page) {
+  animation: 520ms var(--ease-out) both rise;
+}
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .settle img {
+    animation: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .group:hover .zoom img {
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

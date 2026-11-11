@@ -40,8 +40,15 @@ Live reference: **`/styleguide`**. Tokens live in `src/app/globals.css`.
 - **Border radius is 6px at most.** The theme caps every `rounded-*` class at 6px. Don't use `rounded-full` except for truly circular avatars.
 - **Icons come only from `lucide-react`.** **No emojis** anywhere in the UI.
 - Headings and hero text are **left-aligned**. No centered "Welcome to our store" hero.
-- Hover effects are a color change or an underline only. No lift, scale, glow or bounce.
-- Transitions are fades or slides and must be **under 200ms** (`duration-150` is the default). Nothing that floats, pulses (except skeletons) or bounces.
+- **Motion is part of the brand, but quiet.** Use only the classes in `globals.css` ("Motion"); they move `transform` and `opacity` only and ease out:
+  - `.enter`, `SplitWords`: a one-time entrance on page load (headline words slide up, then the rest rises in, staggered with `--i`).
+  - `.reveal`: sections rise as they scroll into view. `.settle`: large photos settle from slightly zoomed in.
+  - `.zoom`: a card's photo eases a little closer on hover. `.draw-line`: an underline draws in. `.nudge-diag`/`.nudge-right`: arrows move toward where they point. `.door`: a category door's next colour wipes up.
+  - Page changes fade and rise (React `ViewTransition` in `(shop)/template.tsx`); product photos glide from the card into the product page.
+  - `Ticker`: one slow moving band, which pauses on hover and focus and has a pause button.
+- Small state changes (colours, borders, buttons) stay short: 150 to 200ms. Entrances and reveals take 450 to 900ms.
+- Never: bounce or overshoot, parallax, floating or pulsing elements (except skeletons), glow, or a card that lifts with a shadow.
+- Everything respects `prefers-reduced-motion`: motion switches off and content shows at once. Content is always visible without JavaScript.
 - Focus states are a solid 2px forest outline. Inside `.surface-ink` and `.surface-forest` sections it turns white. Never remove focus outlines.
 
 ## Components

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function ProductGallery({ images, name, dark }: { images: string[]; name: string; dark?: boolean }) {
+export function ProductGallery({ images, name, dark, slug }: { images: string[]; name: string; dark?: boolean; slug?: string }) {
   const [active, setActive] = useState(0);
   const border = dark ? "border-paper/15" : "border-line-strong";
 
@@ -22,7 +22,8 @@ export function ProductGallery({ images, name, dark }: { images: string[]; name:
   return (
     <div className="space-y-3">
       <div className={cn("relative aspect-square overflow-hidden rounded-md border", border)}>
-        {images.map((src, i) => (
+        {images.map((src, i) => {
+          const img = (
           <Image
             key={src}
             src={src}
@@ -33,7 +34,16 @@ export function ProductGallery({ images, name, dark }: { images: string[]; name:
             className={cn("object-cover transition-opacity duration-150", i === active ? "opacity-100" : "opacity-0")}
             aria-hidden={i !== active}
           />
-        ))}
+          );
+          // The first photo continues the card's photo from the grid (a shared-element morph).
+          return i === 0 && slug ? (
+            <ViewTransition key={src} name={`product-${slug}`} share="morph" default="none">
+              <div className="absolute inset-0">{img}</div>
+            </ViewTransition>
+          ) : (
+            img
+          );
+        })}
       </div>
       {images.length > 1 && (
         <ul className="flex gap-2 overflow-x-auto" aria-label="Choose photo">

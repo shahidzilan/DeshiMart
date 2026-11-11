@@ -70,9 +70,9 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className={cn(dark && "surface-ink bg-ink text-paper")}>
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
-          <ProductGallery images={p.images} name={p.name} dark={dark} />
+          <ProductGallery images={p.images} name={p.name} dark={dark} slug={p.slug} />
 
-          <div className="space-y-6">
+          <div className="enter space-y-6" style={{ "--i": 1 } as React.CSSProperties}>
             <nav aria-label="Breadcrumb" className="text-sm opacity-75">
               <Link href="/shop" className="hover:underline">Shop</Link>
               <span className="mx-2" aria-hidden>/</span>
