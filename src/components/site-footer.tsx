@@ -28,9 +28,10 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-paper/20">
-        <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-paper/80 md:px-8">
-          Cash on delivery across Bangladesh. Prices in Bangladeshi taka.
-        </p>
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 text-xs text-paper/80 md:px-8">
+          <p>Cash on delivery across Bangladesh. Prices in Bangladeshi taka.</p>
+          <Link className="py-1 hover:underline" href="/credits">Photo credits</Link>
+        </div>
       </div>
     </footer>
   );

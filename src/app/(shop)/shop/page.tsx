@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: "Shop Bangladeshi handicrafts, GI products and fresh farm goods from approved vendors.",
 };
 
-/* Library stand-ins (Wikimedia Commons) until vendors supply their own photographs. */
+/* Library stand-ins (Wikimedia Commons) until vendors supply their own photographs. Credited on /credits. */
 const COMMONS = "https://upload.wikimedia.org/wikipedia/commons/thumb";
 const PHOTOS = {
   loom: {
@@ -270,12 +270,6 @@ export default function ShopPage() {
           </div>
         </div>
       </section>
-
-      <p data-credits className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-ink-soft md:px-8">
-        Photographs:{" "}
-        <a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Hands_and_threads.jpg">Alberto Buscató Vázquez</a> (CC BY-SA 4.0),{" "}
-        <a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Honey_comb_frame_2017.jpg">Øyvind Holmstad</a> (CC BY-SA 4.0), Wikimedia Commons.
-      </p>
     </>
   );
 }
