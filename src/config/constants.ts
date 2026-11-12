@@ -1,4 +1,4 @@
-import type { CategorySlug, OrderStatus, ProductUnit, StoreStatus } from "@/types/db";
+import type { BusinessType, CategorySlug, OrderStatus, ProductUnit, StoreStatus } from "@/types/db";
 
 /** All 64 districts of Bangladesh. */
 export const DISTRICTS = [
@@ -20,6 +20,19 @@ export const categoryUrlSlug = (slug: CategorySlug) => slug.replace("_", "-");
 export const categoryFromUrl = (s: string): CategorySlug | null => {
   const v = s.replace("-", "_") as CategorySlug;
   return CATEGORY_SLUGS.includes(v) ? v : null;
+};
+
+export const BUSINESS_TYPES = ["individual", "small_business", "registered_company", "cooperative"] as const satisfies readonly BusinessType[];
+export const BUSINESS_TYPE_LABEL: Record<BusinessType, string> = {
+  individual: "Individual maker or farmer",
+  small_business: "Small business or workshop",
+  registered_company: "Registered company",
+  cooperative: "Cooperative or artisan group",
+};
+export const CATEGORY_LABEL: Record<CategorySlug, string> = {
+  handicraft: "Handicraft",
+  gi_product: "GI Product",
+  fresh_farm: "Fresh Farm",
 };
 
 export const UNITS: ProductUnit[] = ["piece", "kg", "gram", "litre", "dozen"];

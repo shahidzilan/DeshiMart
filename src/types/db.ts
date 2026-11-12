@@ -35,9 +35,16 @@ export type Store = {
   approved_at: string | null;
   commission_rate: number;
   resubmitted_at: string | null;
+  business_type: BusinessType;
+  categories: CategorySlug[];
+  trade_licence: string | null;
+  social_url: string | null;
+  years_active: number | null;
   created_at: string;
   updated_at: string;
 };
+
+export type BusinessType = "individual" | "small_business" | "registered_company" | "cooperative";
 
 export type Category = {
   id: number;

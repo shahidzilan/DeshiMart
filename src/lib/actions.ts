@@ -2,7 +2,7 @@ import "server-only";
 import type { z } from "zod";
 import { AuthError } from "@/lib/auth/session";
 
-import type { ActionResult } from "@/lib/action-result";
+import type { ActionResult, FormValues } from "@/lib/action-result";
 
 export type { ActionResult };
 
@@ -16,8 +16,24 @@ export function fieldErrorsFrom(error: z.ZodError): Record<string, string> {
   return out;
 }
 
-export function invalid(error: z.ZodError): ActionResult<never> {
-  return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrorsFrom(error) };
+export function invalid(error: z.ZodError, values?: FormData): ActionResult<never> {
+  return {
+    ok: false,
+    error: "Please fix the highlighted fields.",
+    fieldErrors: fieldErrorsFrom(error),
+    values: values ? formValues(values) : undefined,
+  };
+}
+
+/** Copy a form back to the browser, leaving out passwords and uploads. */
+export function formValues(formData: FormData): FormValues {
+  const out: FormValues = {};
+  for (const key of new Set(formData.keys())) {
+    if (key === "password" || key.startsWith("$")) continue;
+    const all = formData.getAll(key).filter((v): v is string => typeof v === "string");
+    out[key] = key === "categories" ? all : (all[0] ?? "");
+  }
+  return out;
 }
 
 /** Turn thrown errors (auth, Postgres RAISE) into a friendly message. */

@@ -3,8 +3,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { homeFor } from "@/lib/supabase/proxy";
-import { invalid, type ActionResult } from "@/lib/actions";
-import { signInSchema, signUpSchema } from "@/lib/validation";
+import { formValues, invalid, type ActionResult } from "@/lib/actions";
+import { signInSchema, signUpSchema, storeFormInput, vendorSignUpSchema } from "@/lib/validation";
 import type { StoreStatus, UserRole } from "@/types/db";
 
 function safeNext(next: string | undefined | null): string | null {
@@ -14,8 +14,9 @@ function safeNext(next: string | undefined | null): string | null {
 }
 
 export async function signUpAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
-  const parsed = signUpSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return invalid(parsed.error);
+  // This form is for customers only; sellers sign up through vendorSignUpAction.
+  const parsed = signUpSchema.safeParse({ ...Object.fromEntries(formData), role: "customer" });
+  if (!parsed.success) return invalid(parsed.error, formData);
   const { email, password, full_name, phone, role } = parsed.data;
 
   const supabase = await createClient();
@@ -24,9 +25,8 @@ export async function signUpAction(_prev: ActionResult, formData: FormData): Pro
     email,
     password,
     options: {
-      // The database trigger only accepts "customer" or "vendor" here.
       data: { full_name, phone, role },
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=${role === "vendor" ? "/vendor/apply" : encodeURIComponent(safeNext(formData.get("next") as string | null) ?? "/shop")}`,
+      emailRedirectTo: `${siteUrl}/auth/confirm?next=${encodeURIComponent(safeNext(formData.get("next") as string | null) ?? "/shop")}`,
     },
   });
 
@@ -44,7 +44,44 @@ export async function signUpAction(_prev: ActionResult, formData: FormData): Pro
     };
   }
 
-  redirect(role === "vendor" ? "/vendor/apply" : (safeNext(formData.get("next") as string | null) ?? "/shop"));
+  redirect(safeNext(formData.get("next") as string | null) ?? "/shop");
+}
+
+/**
+ * Seller sign-up: the account plus the business details in one form. The details are kept on
+ * the account as a draft; the next step (/vendor/apply) shows them again with logo and proof
+ * uploads, which need a signed-in account. The draft is checked again when the store is saved.
+ */
+export async function vendorSignUpAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  const parsed = vendorSignUpSchema.safeParse(storeFormInput(formData));
+  if (!parsed.success) return invalid(parsed.error, formData);
+  const { email, password, full_name, phone, ...business } = parsed.data;
+
+  const supabase = await createClient();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name, phone, role: "vendor", store_draft: business },
+      emailRedirectTo: `${siteUrl}/auth/confirm?next=/vendor/apply`,
+    },
+  });
+
+  if (error) {
+    const values = formValues(formData);
+    if (/already registered|already exists/i.test(error.message)) {
+      return { ok: false, error: "An account with this email already exists. Try logging in.", values };
+    }
+    return { ok: false, error: error.message, values };
+  }
+  if (!data.session) {
+    return {
+      ok: true,
+      message: `We sent a confirmation link to ${email}. Open it, then add your logo and send your application.`,
+    };
+  }
+  redirect("/vendor/apply");
 }
 
 export async function signInAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {

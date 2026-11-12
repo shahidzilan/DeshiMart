@@ -11,6 +11,8 @@ export type Session = {
   userId: string;
   email: string | null;
   profile: Profile;
+  /** Sign-up details kept on the account (user-editable, so always re-validate). */
+  metadata: Record<string, unknown>;
 };
 
 /** Current user + profile, or null. Cached per request. */
@@ -27,7 +29,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
     .eq("id", data.user.id)
     .maybeSingle<Profile>();
   if (!profile) return null;
-  return { userId: data.user.id, email: data.user.email ?? null, profile };
+  return { userId: data.user.id, email: data.user.email ?? null, profile, metadata: data.user.user_metadata ?? {} };
 });
 
 /** The signed-in vendor's store (any status), or null. */

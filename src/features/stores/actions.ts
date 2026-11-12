@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { assertRole, getMyStore } from "@/lib/auth/session";
 import { failure, invalid, type ActionResult } from "@/lib/actions";
-import { storeSchema } from "@/lib/validation";
+import { storeFormInput, storeSchema } from "@/lib/validation";
 import { uniqueSlug } from "@/lib/slug";
 import { isOwnPublicUrl } from "@/lib/storage-urls";
 
@@ -14,13 +14,13 @@ export async function saveStoreAction(_prev: ActionResult, formData: FormData): 
   let destination: string | null = null;
   try {
     const session = await assertRole("vendor");
-    const raw = Object.fromEntries(formData);
+    const raw = storeFormInput(formData);
     const parsed = storeSchema.safeParse({
       ...raw,
       logo_url: raw.logo_url ? raw.logo_url : null,
       document_url: raw.document_url || undefined,
     });
-    if (!parsed.success) return invalid(parsed.error);
+    if (!parsed.success) return invalid(parsed.error, formData);
     const input = parsed.data;
 
     if (input.logo_url && !isOwnPublicUrl(input.logo_url, "store-logos", session.userId)) {
@@ -39,6 +39,11 @@ export async function saveStoreAction(_prev: ActionResult, formData: FormData): 
       district: input.district,
       address: input.address,
       description: input.description,
+      business_type: input.business_type,
+      categories: input.categories,
+      years_active: input.years_active,
+      trade_licence: input.trade_licence,
+      social_url: input.social_url,
       logo_url: input.logo_url ?? null,
       document_url: input.document_url,
     };

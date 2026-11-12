@@ -24,6 +24,7 @@ const toStore = (d: DemoStore, i: number): Store => ({
   description: d.description, phone: d.phone, address: d.address, logo_url: null, document_url: null,
   status: "approved", rejection_reason: null, suspension_reason: null, approved_by: null,
   approved_at: created(24 * (120 - i)), commission_rate: 0, resubmitted_at: null,
+  business_type: "small_business", categories: [], trade_licence: null, social_url: null, years_active: null,
   created_at: created(24 * (130 - i)), updated_at: created(24),
 });
 

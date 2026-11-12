@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { StoreReviewButtons } from "@/features/admin/moderation-buttons";
+import { BUSINESS_TYPE_LABEL, CATEGORY_LABEL } from "@/config/constants";
 import type { Profile, Store } from "@/types/db";
 
 export const metadata: Metadata = { title: "Store application" };
@@ -77,11 +78,24 @@ async function StoreDetail({ params }: { params: Promise<{ id: string }> }) {
         <section>
           <h2 className="mb-2 text-2xl">Application</h2>
           <dl className="divide-y divide-line border-y border-line">
+            <Row label="Sells">
+              {store.categories?.length ? store.categories.map((c) => CATEGORY_LABEL[c]).join(", ") : <span className="text-ink-soft">Not given</span>}
+            </Row>
+            <Row label="Kind of seller">{BUSINESS_TYPE_LABEL[store.business_type] ?? "-"}</Row>
+            <Row label="Years active">{store.years_active ?? <span className="text-ink-soft">Not given</span>}</Row>
             <Row label="Owner name">{store.owner_name}</Row>
             <Row label="Phone"><a href={`tel:${store.phone}`} className="underline">{store.phone}</a></Row>
             <Row label="District">{store.district}</Row>
             <Row label="Address">{store.address}</Row>
             <Row label="Description"><p className="leading-relaxed whitespace-pre-line">{store.description}</p></Row>
+            <Row label="Trade licence">{store.trade_licence ?? <span className="text-ink-soft">Not given</span>}</Row>
+            <Row label="Facebook or website">
+              {store.social_url ? (
+                <a href={store.social_url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 break-all text-forest underline">
+                  {store.social_url.replace("https://", "")} <ExternalLink className="size-3.5 shrink-0" aria-hidden />
+                </a>
+              ) : <span className="text-ink-soft">Not given</span>}
+            </Row>
             <Row label="Verification document">
               {docUrl ? (
                 <a href={docUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-forest underline">

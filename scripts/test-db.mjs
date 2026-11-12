@@ -116,6 +116,12 @@ async function main() {
       values ($1, 'Jamalpur Stitch House', 'jamalpur-stitch-house', 'Karim', '01711000000', 'Jamalpur', 'Main Rd', 'approved')
       returning id, status`, [vendor]);
   check("vendor store starts pending even if they send 'approved'", store.status === "pending");
+  const [details] = await as(vendor, `update public.stores set business_type = 'cooperative', categories = '{handicraft,gi_product}',
+      trade_licence = 'TRAD/DNCC/1234', social_url = 'https://facebook.com/jamalpurstitch', years_active = 6
+      where id = $1 returning business_type, categories, years_active`, [store.id]);
+  check("vendor can save business details", details.business_type === "cooperative" && details.years_active === 6);
+  await expectError("store link must be https",
+    () => as(vendor, "update public.stores set social_url = 'javascript:alert(1)' where id = $1", [store.id]));
   await expectError("vendor cannot approve own store",
     () => as(vendor, "update public.stores set status = 'approved' where id = $1", [store.id]), /Only an admin/);
   const anonStores = await as(null, "select id from public.stores");
@@ -208,6 +214,8 @@ async function main() {
   check("vendor can see the order (for delivery address)", v1Orders.length === 1);
   const otherCustomer = await as(hacker, "select id from public.orders");
   check("other customers cannot see the order", otherCustomer.length === 0);
+  const adminOrders = await as(admin, "select o.id, o.delivery_name, (select count(*)::int from public.order_items i where i.order_id = o.id) as items from public.orders o");
+  check("admin sees every new order with its items", adminOrders.length === 1 && adminOrders[0].items === 2 && adminOrders[0].delivery_name === "Rina");
 
   console.log("\nOrder status");
   const [item1] = await as(vendor, "select id from public.order_items");

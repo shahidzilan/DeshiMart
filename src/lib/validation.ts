@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BD_PHONE, CATEGORY_SLUGS, DISTRICTS, UNITS } from "@/config/constants";
+import { BD_PHONE, BUSINESS_TYPES, CATEGORY_SLUGS, DISTRICTS, UNITS } from "@/config/constants";
 
 const trimmed = (min: number, max: number, label: string) =>
   z
@@ -40,13 +40,52 @@ export const signInSchema = z.object({
 });
 
 // ---------- stores ----------
-export const storeSchema = z.object({
+/** What a seller tells us about their business, at sign-up and in store settings. */
+export const businessSchema = z.object({
   name: trimmed(2, 80, "Store name"),
-  owner_name: trimmed(2, 80, "Owner name"),
-  phone: phoneSchema,
+  business_type: z.enum(BUSINESS_TYPES, { error: "Choose what kind of seller you are" }),
+  categories: z
+    .array(z.enum(CATEGORY_SLUGS, { error: "Choose from the list" }))
+    .min(1, { error: "Choose at least one thing you sell" })
+    .transform((list) => [...new Set(list)]),
+  years_active: z
+    .union([z.literal(""), z.coerce.number({ error: "Enter a number" }).int({ error: "Whole years only" }).min(0).max(80, { error: "Enter 80 or fewer" })])
+    .optional()
+    .transform((v) => (v === "" || v === undefined ? null : v)),
   district: districtSchema,
   address: trimmed(5, 300, "Address"),
   description: trimmed(20, 600, "Description"),
+  trade_licence: z
+    .string()
+    .trim()
+    .max(40, { error: "Licence number must be 40 characters or fewer" })
+    .optional()
+    .transform((v) => (v ? v : null))
+    .refine((v) => v === null || v.length >= 3, { error: "Licence number looks too short" }),
+  social_url: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((v) => (v ? (/^https?:\/\//i.test(v) ? v.replace(/^http:/i, "https:") : `https://${v}`) : null))
+    .refine((v) => v === null || z.url({ protocol: /^https$/ }).safeParse(v).success, { error: "Enter a full link, e.g. facebook.com/yourpage" }),
+});
+
+/** Reads a form, keeping every ticked category (Object.fromEntries would keep only one). */
+export function storeFormInput(formData: FormData): Record<string, FormDataEntryValue | FormDataEntryValue[]> {
+  return { ...Object.fromEntries(formData), categories: formData.getAll("categories") };
+}
+
+export const vendorSignUpSchema = businessSchema.extend({
+  full_name: trimmed(2, 80, "Full name"),
+  email: z.email({ error: "Enter a valid email address" }).trim().toLowerCase(),
+  phone: phoneSchema,
+  password: z.string().min(8, { error: "Password must be at least 8 characters" }).max(72),
+});
+
+export const storeSchema = businessSchema.extend({
+  owner_name: trimmed(2, 80, "Owner name"),
+  phone: phoneSchema,
   logo_url: z.url({ error: "Upload a logo" }).nullable().optional(),
   document_url: optionalText(300),
 });
