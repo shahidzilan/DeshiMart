@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getCategory, districtsFor, listProducts } from "@/features/catalog/queries";
+import { getCategory, listProducts } from "@/features/catalog/queries";
 import { ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-grid";
 import { FilterArea } from "@/features/catalog/filters";
 import { Skeleton } from "@/components/ui/skeleton";
-import { categoryFromUrl } from "@/config/constants";
+import { DISTRICTS, categoryFromUrl } from "@/config/constants";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/types/db";
@@ -54,20 +54,17 @@ async function Header({ slug }: { slug: CategorySlug }) {
 
 async function Results({ slug, searchParams }: { slug: CategorySlug; searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const [items, districts] = await Promise.all([
-    listProducts({
-      category: slug,
-      district: sp.district,
-      min: sp.min ? Number(sp.min) : undefined,
-      max: sp.max ? Number(sp.max) : undefined,
-      inStock: sp.stock === "1",
-      sort: sp.sort === "price_asc" || sp.sort === "price_desc" ? sp.sort : "newest",
-    }),
-    districtsFor(slug),
-  ]);
+  const items = await listProducts({
+    category: slug,
+    district: sp.district,
+    min: sp.min ? Number(sp.min) : undefined,
+    max: sp.max ? Number(sp.max) : undefined,
+    inStock: sp.stock === "1",
+    sort: sp.sort === "price_asc" || sp.sort === "price_desc" ? sp.sort : "newest",
+  });
   const filtered = Boolean(sp.district || sp.min || sp.max || sp.stock);
   return (
-    <FilterArea districts={districts} dark={slug === "gi_product"}>
+    <FilterArea districts={[...DISTRICTS]} dark={slug === "gi_product"}>
       <p className="mb-6 text-sm opacity-75" aria-live="polite">{items.length} product{items.length === 1 ? "" : "s"}</p>
       <ProductGrid
         items={items}

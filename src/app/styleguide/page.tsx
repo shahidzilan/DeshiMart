@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DISTRICTS } from "@/config/constants";
 import { ArrowRight, Check, Clock, PackageOpen, ShieldCheck, Leaf, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -223,7 +224,7 @@ export default function StyleguidePage() {
                 <SelectValue placeholder="Choose a district" />
               </SelectTrigger>
               <SelectContent>
-                {["Dhaka", "Chattogram", "Rajshahi", "Sylhet", "Khulna", "Rangpur"].map((d) => (
+                {DISTRICTS.map((d) => (
                   <SelectItem key={d} value={d.toLowerCase()}>
                     {d}
                   </SelectItem>

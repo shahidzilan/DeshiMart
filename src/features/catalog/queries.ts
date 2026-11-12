@@ -126,16 +126,6 @@ export async function listProducts(f: ProductFilters = {}): Promise<CatalogItem[
 }
 
 /** Districts that actually have products in a category (for the filter list). */
-export async function districtsFor(category: CategorySlug): Promise<string[]> {
-  if (await preview()) {
-    return [...new Set(PREVIEW_PRODUCTS.filter((p) => p.category === category).map((p) => p.origin_district!))].sort();
-  }
-  const q = publicProducts(await createClient());
-  const { data } = await q.eq("categories.slug", category).not("origin_district", "is", null).limit(1000);
-  const set = new Set(((data ?? []) as unknown as CardRow[]).map((r) => r.origin_district!).filter(Boolean));
-  return [...set].sort();
-}
-
 export type ProductDetail = Product & {
   stores: Pick<Store, "id" | "name" | "slug" | "district" | "logo_url" | "description" | "status">;
   categories: Pick<Category, "slug" | "name">;
