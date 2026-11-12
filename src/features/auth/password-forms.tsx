@@ -2,7 +2,8 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { MailCheck } from "lucide-react";
+import { ChevronDown, MailCheck } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Field, FormMessage, SubmitButton, errorProps } from "@/components/form";
@@ -41,7 +42,7 @@ export function ForgotPasswordFlow() {
             {...errorProps("email", fe)} />
         </Field>
         <FormMessage state={sent.ok ? { ok: true } : sent} />
-        <SubmitButton className="w-full" pendingText="Sending...">Send me a code</SubmitButton>
+        <SubmitButton className="w-full" pendingText="Sending...">Send reset email</SubmitButton>
         <BackToLogin />
       </form>
     );
@@ -54,26 +55,35 @@ export function ForgotPasswordFlow() {
       <div role="status" className="flex gap-3 rounded-md border border-forest p-4">
         <MailCheck className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden />
         <p className="text-sm">
-          If an account uses <span className="font-medium break-all">{email}</span>, we have sent it a code. It can take a
-          minute to arrive; check your spam folder too.
+          If an account uses <span className="font-medium break-all">{email}</span>, we have sent it an email.{" "}
+          {siteConfig.resetEmailHasCode
+            ? "Type the code from it below."
+            : "Open the link in it on this same phone or computer, and choose your new password."}{" "}
+          It can take a minute to arrive; check your spam folder too.
         </p>
       </div>
 
-      <form action={submitReset} className="space-y-5" noValidate>
-        <input type="hidden" name="email" value={email} />
-        <Field label="Code from the email" htmlFor="code" error={fe?.code}>
-          <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={12}
-            className="font-medium tracking-[0.3em]" placeholder="123456" required defaultValue={typedCode} {...errorProps("code", fe)} />
-        </Field>
-        <NewPasswordFields errors={fe} />
-        <FormMessage state={reset.ok ? reset : { ...reset, fieldErrors: undefined }} />
-        <SubmitButton className="w-full" pendingText="Saving...">Set new password</SubmitButton>
-      </form>
+      <details open={siteConfig.resetEmailHasCode || !reset.ok} className="group/code border-t border-line pt-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
+          {siteConfig.resetEmailHasCode ? "Enter your code" : "The email has a code instead?"}
+          <ChevronDown className="size-4 shrink-0 transition-transform duration-200 group-open/code:rotate-180" aria-hidden />
+        </summary>
+        <form action={submitReset} className="mt-4 space-y-5" noValidate>
+          <input type="hidden" name="email" value={email} />
+          <Field label="Code from the email" htmlFor="code" error={fe?.code}>
+            <Input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={12}
+              className="font-medium tracking-[0.3em]" placeholder="123456" required defaultValue={typedCode} {...errorProps("code", fe)} />
+          </Field>
+          <NewPasswordFields errors={fe} />
+          <FormMessage state={reset.ok ? reset : { ...reset, fieldErrors: undefined }} />
+          <SubmitButton className="w-full" pendingText="Saving...">Set new password</SubmitButton>
+        </form>
+      </details>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5 text-sm">
         <form action={request}>
           <input type="hidden" name="email" value={email} />
-          <SubmitButton variant="outline" size="sm" pendingText="Sending...">Send a new code</SubmitButton>
+          <SubmitButton variant="outline" size="sm" pendingText="Sending...">Send the email again</SubmitButton>
         </form>
         <Button type="button" variant="outline" size="sm" onClick={() => setChangeEmail(true)}>
           Use a different email

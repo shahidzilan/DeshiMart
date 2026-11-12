@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
-// Handles email confirmation links (used when email confirmation is turned on in Supabase).
+// Handles links in Supabase emails: sign-up confirmation and password reset.
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
@@ -21,5 +21,7 @@ export async function GET(request: NextRequest) {
     ok = !error;
   }
 
-  return NextResponse.redirect(new URL(ok ? next : "/login?error=confirm", origin));
+  // A failed password-reset link lands on /reset-password, which explains it expired and offers a new one.
+  const failed = next === "/reset-password" ? "/reset-password" : "/login?error=confirm";
+  return NextResponse.redirect(new URL(ok ? next : failed, origin));
 }

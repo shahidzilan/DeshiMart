@@ -173,6 +173,13 @@ npm run test:db
   2. Go to **Authentication > Sign In / Providers > Email** and turn **Confirm email** ON.
 
   Confirmation links go to `/auth/confirm`, which is already built.
+- **Add the code to the password reset email.** Supabase lets you edit its emails only after custom SMTP is set up (step above). Until then the reset email has a link only, and the link works only on the same phone or computer that asked for it.
+  1. Go to **Authentication > Emails > Reset password** and add this to the body:
+     ```html
+     <p>Your code: <strong>{{ .Token }}</strong></p>
+     ```
+     Keep the existing link too.
+  2. In `src/config/site.ts`, set `resetEmailHasCode: true`. The forgot-password page will then ask for the code first.
 - In Supabase, go to **Authentication > Attack Protection** and turn on leaked-password protection, if your plan offers it.
 - Replace the placeholder name "Haat" in `src/config/site.ts`.
 - Delete the demo stores and accounts if you seeded them: **Authentication > Users > delete**. Their stores and products are deleted with them.
