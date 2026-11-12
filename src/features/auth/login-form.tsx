@@ -32,6 +32,11 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
           {...errorProps("password", fe)}
         />
       </Field>
+      <p className="-mt-3 text-right text-sm">
+        <Link href="/forgot-password" className="inline-block py-2 font-medium text-forest underline underline-offset-4">
+          Forgot password?
+        </Link>
+      </p>
       <FormMessage state={state} />
       <SubmitButton className="w-full" pendingText="Logging in...">
         Log in

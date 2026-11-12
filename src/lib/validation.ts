@@ -39,6 +39,31 @@ export const signInSchema = z.object({
   next: z.string().optional(),
 });
 
+// ---------- password reset ----------
+const newPassword = z
+  .object({
+    password: z.string().min(8, { error: "Password must be at least 8 characters" }).max(72),
+    confirm: z.string(),
+  })
+  .refine((v) => v.password === v.confirm, { error: "The two passwords do not match", path: ["confirm"] });
+
+export const forgotPasswordSchema = z.object({
+  email: z.email({ error: "Enter a valid email address" }).trim().toLowerCase(),
+});
+
+export const resetWithCodeSchema = z
+  .object({
+    email: z.email({ error: "Enter a valid email address" }).trim().toLowerCase(),
+    code: z
+      .string()
+      .trim()
+      .transform((v) => v.replace(/\s/g, ""))
+      .refine((v) => /^\d{6,10}$/.test(v), { error: "Enter the code from the email (numbers only)" }),
+  })
+  .and(newPassword);
+
+export const setPasswordSchema = newPassword;
+
 // ---------- stores ----------
 /** What a seller tells us about their business, at sign-up and in store settings. */
 export const businessSchema = z.object({
