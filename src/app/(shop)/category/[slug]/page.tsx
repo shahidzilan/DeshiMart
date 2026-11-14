@@ -85,7 +85,7 @@ async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: 
 
   return (
     <div className={cn(dark && "surface-ink bg-ink text-paper", slug === "fresh_farm" && "pb-8")}>
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8 md:py-16">
+      <div className="wrap py-12 md:py-16">
         <Suspense fallback={<Skeleton className={cn("h-48 w-full", dark && "bg-paper/10")} />}>
           <Header slug={slug} />
         </Suspense>
@@ -101,7 +101,7 @@ async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: 
 
 export default function Page(props: PageProps<"/category/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-16 md:px-8"><ProductGridSkeleton /></div>}>
+    <Suspense fallback={<div className="wrap py-16"><ProductGridSkeleton /></div>}>
       <CategoryPage params={props.params} searchParams={props.searchParams as Promise<SP>} />
     </Suspense>
   );

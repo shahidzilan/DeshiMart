@@ -82,7 +82,7 @@ async function Checkout() {
 
 export default function CheckoutPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8">
+    <div className="wrap py-12">
       <h1 className="mb-10 text-4xl md:text-5xl">Checkout</h1>
       <Suspense fallback={<Skeleton className="h-[560px] w-full" />}>
         <Checkout />

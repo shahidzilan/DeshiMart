@@ -13,7 +13,7 @@ export default function CartPage() {
   const { lines, totals, loggedIn } = useCart();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8">
+    <div className="wrap py-12">
       <h1 className="mb-8 text-4xl md:text-5xl">Your cart</h1>
       {loggedIn === null ? (
         <Skeleton className="h-64 w-full" />

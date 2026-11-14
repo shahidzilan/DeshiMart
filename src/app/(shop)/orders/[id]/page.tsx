@@ -123,7 +123,7 @@ async function OrderDetail({ params, searchParams }: { params: Promise<{ id: str
 
 export default function OrderPage(props: PageProps<"/orders/[id]">) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8">
+    <div className="wrap py-12">
       <Suspense fallback={<Skeleton className="h-[560px] w-full" />}>
         <OrderDetail params={props.params} searchParams={props.searchParams as Promise<{ placed?: string }>} />
       </Suspense>

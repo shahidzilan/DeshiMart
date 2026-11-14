@@ -11,6 +11,8 @@ type QuantityStepperProps = {
   label?: string;
   size?: "default" | "sm";
   className?: string;
+  /** Id for the number field, so a visible <label htmlFor> can name it. */
+  id?: string;
 };
 
 export function QuantityStepper({
@@ -21,9 +23,10 @@ export function QuantityStepper({
   label = "Quantity",
   size = "default",
   className,
+  id,
 }: QuantityStepperProps) {
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
-  const box = size === "sm" ? "size-8" : "size-10";
+  const box = size === "sm" ? "size-8" : "size-11";
 
   return (
     <div
@@ -41,6 +44,7 @@ export function QuantityStepper({
         <Minus className="size-4" aria-hidden />
       </button>
       <input
+        id={id}
         type="number"
         inputMode="numeric"
         className={cn(

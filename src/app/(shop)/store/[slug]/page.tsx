@@ -26,7 +26,7 @@ async function StorePage({ params }: { params: Promise<{ slug: string }> }) {
   const since = new Date(store.approved_at ?? store.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8 md:py-16">
+    <div className="wrap py-12 md:py-16">
       <header className="mb-12 grid gap-6 border-b border-line-strong pb-10 md:grid-cols-[auto_1fr] md:items-end">
         <span className="relative flex size-24 items-center justify-center overflow-hidden rounded-md border border-ink md:size-32">
           {store.logo_url ? (
@@ -53,7 +53,7 @@ async function StorePage({ params }: { params: Promise<{ slug: string }> }) {
 
 export default function Page(props: PageProps<"/store/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl space-y-6 px-4 py-16 md:px-8"><Skeleton className="h-32 w-full" /><ProductGridSkeleton /></div>}>
+    <Suspense fallback={<div className="wrap space-y-6 py-16"><Skeleton className="h-32 w-full" /><ProductGridSkeleton /></div>}>
       <StorePage params={props.params} />
     </Suspense>
   );

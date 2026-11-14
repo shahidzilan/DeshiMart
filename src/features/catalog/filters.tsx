@@ -65,10 +65,15 @@ export function FilterArea({ districts, dark, children }: { districts: string[];
                 defaultValue={params.get("max") ?? ""} key={`max-${params.get("max")}`}
                 onBlur={(e) => e.currentTarget.form?.requestSubmit()} />
             </div>
-            <button type="submit" className="sr-only">Apply price</button>
+            <button
+              type="submit"
+              className="sr-only focus-visible:not-sr-only focus-visible:inline-flex focus-visible:h-10 focus-visible:items-center focus-visible:rounded-md focus-visible:border focus-visible:border-current focus-visible:px-3 focus-visible:text-sm"
+            >
+              Apply price
+            </button>
           </form>
           <div className="flex h-10 items-center gap-2">
-            <Checkbox id="f-stock" checked={params.get("stock") === "1"}
+            <Checkbox id="f-stock" aria-label="In stock only" checked={params.get("stock") === "1"}
               className={dark ? "border-paper" : undefined}
               onCheckedChange={(v) => set({ stock: v ? "1" : null })} />
             <Label htmlFor="f-stock">In stock only</Label>

@@ -144,16 +144,245 @@
 }
 
 /*
- * Motion (DESIGN.md "Motion"): flat and quiet, never decoration for its own sake.
- * Everything uses transform and opacity only, eases out, and is switched off under
- * prefers-reduced-motion. Content is visible without JavaScript.
+ * Storefront layout (taste-skill, .claude/skills/design-taste-frontend/references/layout-v4.md):
+ * one fixed header bar, one .wrap for every block, and on the storefront every section exactly
+ * one or two screens tall. Rhythm tokens: desktop / tablet (640-1023) / phone (under 640).
+ */
+:root {
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hgap: 48px;
+  --hpadb: 64px;
+  --bar: 0px;
+
+  /* type scale: h1 72/34 (Fraunces runs wide: two lines at 390), h2 48/30, lead 20/18 (1440/390) */
+  --t-h1: clamp(34px, 3.619vw + 19.89px, 72px);
+  --t-h2: clamp(30px, 1.714vw + 23.3px, 48px);
+  --t-lead: clamp(18px, 0.19vw + 17.26px, 20px);
+
+  /* tokens the kit's moments read (public/assets/moments) */
+  --bg: var(--paper);
+  --font-display: var(--font-fraunces), ui-serif, serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --gut: 24px;
+    --hgap: 40px;
+    --hpadb: 24px;
+  }
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
+}
+
+/* The one container: the same left and right lines for the header, every section and the footer. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gut), 1280px);
+  margin-inline: auto;
+}
+
+/* The fixed header covers the top of every page except a storefront page, whose hero pads for it. */
+main#main {
+  padding-top: var(--nav);
+}
+main#main:has(> .hero) {
+  padding-top: 0;
+}
+
+/* A storefront section: exactly one screen (--h: 1) or two (--h: 2), its h2 at the top. */
+.tile {
+  position: relative;
+  height: calc(var(--h, 1) * 100svh);
+  min-height: fit-content;
+  padding-top: var(--padt);
+  padding-bottom: calc(var(--padb) + var(--bar));
+}
+@media (max-width: 639px) {
+  .tile {
+    height: calc(var(--hm, var(--h, 1)) * 100lvh);
+  }
+}
+.tile h2,
+.closing h2 {
+  font-size: var(--t-h2);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+}
+
+/* The hero: exactly the first screen; the head row, then the photograph down to the fold. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: fit-content;
+  padding-top: calc(var(--nav) + var(--hgap));
+  padding-bottom: calc(var(--hpadb) + var(--bar));
+}
+.hero > .wrap,
+.hero-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.hero h1 {
+  font-size: var(--t-h1);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+}
+.hero__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.hero__head > * {
+  grid-column: 1 / -1;
+}
+.hero__lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 42ch;
+}
+@media (min-width: 1024px) {
+  .hero__head {
+    grid-template-rows: auto auto;
+  }
+  .hero__head > h1 {
+    grid-column: 1 / span 7;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+  .hero__head > .hero__lead {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    align-self: end;
+    max-width: none;
+  }
+  .hero__head > .btn-row {
+    grid-column: 9 / -1;
+    grid-row: 2;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__head > h1 {
+    grid-column: 1 / span 6;
+  }
+  .hero__head > .hero__lead,
+  .hero__head > .btn-row {
+    grid-column: 7 / -1;
+  }
+}
+.hero__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 260px;
+  margin-top: 32px;
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: calc(0px - var(--hpadb) - var(--bar));
+  overflow: hidden;
+}
+/* On a phone the photograph keeps its own ratio at the screen's width, under the words. */
+@media (max-width: 639px) {
+  .hero__stage {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+}
+
+/* Button rows: at most two, full width on a phone. */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 639px) {
+  .btn-row > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* The site footer becomes the storefront's closing section (one screen) on a page with a hero. */
+.closing__close {
+  display: none;
+}
+body:has(main#main > .hero) .closing {
+  height: 100svh;
+  min-height: fit-content;
+  padding-top: var(--padt);
+  padding-bottom: calc(var(--padb) + var(--bar));
+}
+body:has(main#main > .hero) .closing__close {
+  display: block;
+}
+body:has(main#main > .hero) .closing > .wrap {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+/* The skip link waits off-screen until the first Tab, then shows over the logo. */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 2;
+  translate: 0 -50%;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+}
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* A page with the shop header carries its own skip link; the generic one is for the other layouts. */
+body:has(header.nav) > .skip-root {
+  display: none;
+}
+
+/*
+ * Motion (DESIGN.md "Motion", taste-skill motion.md): the hero enters once on load, one dealt
+ * moment moves with the scroll in its own section, and every link, button and linked card
+ * answers the pointer. Nothing else moves; nothing fades in on scroll. Transform and opacity only,
+ * eased out, and off under prefers-reduced-motion. Content is visible without JavaScript.
  */
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 150ms;
-  --dur-hover: 450ms;
-  --dur-enter: 800ms;
+  --dur-hover: 150ms;
+  --dur-enter: 520ms;
 }
 
 @keyframes rise {
@@ -163,6 +392,24 @@
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle-in {
+  from {
+    transform: scale(1.05);
+  }
+  to {
     transform: none;
   }
 }
@@ -183,10 +430,14 @@
   }
 }
 
-/* Page-load entrance, staggered with style="--i: n". Self-running, so never stuck hidden. */
+/* The hero's entrance: what follows the h1 fades up 12px, 60ms apart (style="--i: n"). Self-running, so never stuck hidden. */
 .enter {
-  animation: rise var(--dur-enter) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+  animation: lift-in var(--dur-enter) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 300ms);
+}
+/* The hero's photograph settles from 1.05 inside its frame; it is never hidden. */
+.hero__stage img {
+  animation: settle-in 1100ms var(--ease-out) both;
 }
 /* A headline revealed line by line: <span class="line"><span>text</span></span>. */
 .line {
@@ -211,46 +462,44 @@
 }
 .word > span {
   display: inline-block;
-  animation: line-up 900ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  animation: line-up 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 60ms);
 }
 
-/* Scroll reveal: sections rise as they enter the screen. Browsers without scroll timelines just show them. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+/* A linked card lifts 2px and its frame darkens a step; its photograph zooms 1.03 inside the frame. */
+.card-link {
+  transition: transform 120ms var(--ease-ui);
+}
+.card-link .card-frame {
+  transition: border-color 120ms var(--ease-ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover {
+    transform: translateY(-2px);
+    transition-duration: 180ms;
+  }
+  .card-link:hover .card-frame {
+    border-color: rgb(10 10 10 / 0.35);
+    transition-duration: 180ms;
   }
 }
-
-/* Large photos settle from slightly zoomed in as they scroll into view. */
-@keyframes settle {
-  from {
-    transform: scale(1.14);
-  }
-  to {
-    transform: none;
-  }
+.card-link:focus-visible {
+  transform: translateY(-2px);
 }
-@supports (animation-timeline: view()) {
-  .settle img {
-    animation: settle linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 55%;
-  }
-}
-
-/* Photos ease in a little closer when their card is hovered. */
 .zoom {
   overflow: clip;
 }
 .zoom img {
-  transition: transform 900ms var(--ease-out);
+  transition: transform 400ms var(--ease-out);
 }
-.group:hover .zoom img,
 .group:focus-visible .zoom img {
-  transform: scale(1.045);
+  transform: scale(1.03);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .zoom img {
+    transform: scale(1.03);
+    transition-duration: 600ms;
+  }
 }
 
 /* An underline that draws in from the left. */
@@ -269,7 +518,7 @@
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform var(--dur-hover) var(--ease-out);
+  transition: transform 120ms var(--ease-ui);
 }
 .group:hover .draw-line::after,
 .group:focus-visible .draw-line::after,
@@ -277,39 +526,51 @@
 .draw-line:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
+  transition-duration: 150ms;
 }
 
-/* Arrows and icons that nudge in the direction they point. */
+/* Arrows nudge 3px in the direction they point. */
 .nudge-diag,
 .nudge-right {
-  transition: transform var(--dur-hover) var(--ease-out);
+  transition: transform 120ms var(--ease-ui);
 }
 .group:hover .nudge-diag,
 .group:focus-visible .nudge-diag {
-  transform: translate(4px, -4px);
+  transform: translate(3px, -3px);
+  transition-duration: 150ms;
 }
 .group:hover .nudge-right,
-.group:focus-visible .nudge-right {
-  transform: translateX(4px);
+.group:focus-visible .nudge-right,
+.group\/button:hover .nudge-right,
+.group\/button:focus-visible .nudge-right {
+  transform: translateX(3px);
+  transition-duration: 150ms;
 }
 
-/* The category doors: the next colour wipes up from the bottom on hover. */
-.door {
+/* Nav and footer words rest bare, then draw a 1px line 4px under the word. */
+.nav-word {
   position: relative;
-  isolation: isolate;
-  overflow: clip;
 }
-.door::before {
+.nav-word::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--door-wipe);
-  transform: translateY(101%);
-  transition: transform 550ms var(--ease-out);
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 120ms var(--ease-ui);
 }
-.door:hover::before,
-.door:focus-visible::before {
+.nav-word:hover::after,
+.nav-word:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition-duration: 150ms;
+}
+.nav-word[aria-current="page"]::after {
+  height: 2px;
   transform: none;
 }
 
@@ -324,23 +585,6 @@
 }
 .pop {
   animation: pop 320ms var(--ease-out) both;
-}
-
-/* A slow ticker band. Pauses on hover and focus, and with its own pause button. */
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 60s linear infinite;
-}
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track,
-.ticker[data-paused="true"] .ticker-track {
-  animation-play-state: paused;
 }
 
 /* Page-to-page: the old page fades out, the new one rises in. */
@@ -362,14 +606,11 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal,
-  .settle img {
+  .hero__stage img {
     animation: none;
   }
-  .ticker-track {
-    animation: none;
-  }
-  .group:hover .zoom img {
+  .group:hover .zoom img,
+  .card-link:hover {
     transform: none;
   }
   ::view-transition-group(*),

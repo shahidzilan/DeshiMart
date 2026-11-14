@@ -18,9 +18,9 @@ export async function AccountMenu() {
 
   if (!session) {
     return (
-      <Button asChild variant="outline" size="sm">
-        <Link href="/login">Log in</Link>
-      </Button>
+      <Link href="/login" className="nav-word inline-flex h-11 items-center px-1 text-[15px] font-medium">
+        Log in
+      </Link>
     );
   }
 
@@ -30,7 +30,7 @@ export async function AccountMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label="Account menu">
+        <Button variant="ghost" className="h-11 px-2" aria-label="Account menu">
           <User aria-hidden />
           <span className="hidden max-w-24 truncate sm:inline">{firstName}</span>
         </Button>

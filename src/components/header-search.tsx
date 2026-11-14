@@ -8,10 +8,10 @@ import { formatPricePerUnit, type Unit } from "@/lib/format";
 import type { SearchHit } from "@/features/catalog/search";
 import { cn } from "@/lib/utils";
 
-export function HeaderSearch({ className }: { className?: string }) {
+export function HeaderSearch({ className, showLabel, initial = "", autoFocus }: { className?: string; showLabel?: boolean; initial?: string; autoFocus?: boolean }) {
   const router = useRouter();
   const listId = useId();
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initial);
   // Results are tagged with the term they belong to, so loading/empty states are derived.
   const [fetched, setFetched] = useState<{ term: string; results: SearchHit[] }>({ term: "", results: [] });
   const [open, setOpen] = useState(false);
@@ -66,16 +66,18 @@ export function HeaderSearch({ className }: { className?: string }) {
           else if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
         }}
       >
-        <label htmlFor="header-search" className="sr-only">
+        <label htmlFor="header-search" className={showLabel ? "mb-2 block text-sm font-medium" : "sr-only"}>
           Search products
         </label>
+        <span className="relative block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" aria-hidden />
         <input
           id="header-search"
           type="search"
           autoComplete="off"
+          autoFocus={autoFocus}
           placeholder="Search kantha, jamdani, mango..."
-          className="h-10 w-full rounded-md border border-ink bg-paper pr-9 pl-9 text-base outline-none placeholder:text-ink-soft md:text-sm [&::-webkit-search-cancel-button]:hidden"
+          className={cn(showLabel ? "h-12 text-base" : "h-10 md:text-sm", "w-full rounded-md border border-ink bg-paper pr-9 pl-9 text-base outline-none placeholder:text-ink-soft [&::-webkit-search-cancel-button]:hidden")}
           value={q}
           role="combobox"
           aria-expanded={showPanel}
@@ -104,13 +106,14 @@ export function HeaderSearch({ className }: { className?: string }) {
         ) : q ? (
           <button
             type="button"
-            className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center"
+            className="absolute top-1/2 right-0 flex size-11 -translate-y-1/2 items-center justify-center"
             onClick={() => setQ("")}
             aria-label="Clear search"
           >
             <X className="size-4" aria-hidden />
           </button>
         ) : null}
+        </span>
       </form>
 
       {showPanel && (

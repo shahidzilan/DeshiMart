@@ -46,7 +46,7 @@ export function ProductGrid({
   return (
     <div className={gridClassName ?? GRID[category ?? "gi_product"]}>
       {items.map((p) => (
-        <ProductCard key={p.id} product={p} category={category ?? p.category} tone={category ? "auto" : "light"} now={now} className="reveal" />
+        <ProductCard key={p.id} product={p} category={category ?? p.category} tone={category ? "auto" : "light"} now={now} />
       ))}
     </div>
   );

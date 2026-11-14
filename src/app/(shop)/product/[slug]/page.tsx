@@ -31,7 +31,7 @@ async function MoreFromStore({ storeId, excludeId, storeSlug, storeName }: { sto
   return (
     <section className="border-t border-line-strong py-14">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="text-3xl">More from {storeName}</h2>
+        <h2 className="text-2xl md:text-3xl">More from {storeName}</h2>
         <Link href={`/store/${storeSlug}`} className="inline-flex items-center gap-2 font-medium hover:underline">
           Visit store <ArrowRight className="size-4" aria-hidden />
         </Link>
@@ -69,7 +69,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className={cn(dark && "surface-ink bg-ink text-paper")}>
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
+        <div className="wrap grid gap-10 py-10 md:grid-cols-2 md:py-14">
           <ProductGallery images={p.images} name={p.name} dark={dark} slug={p.slug} />
 
           <div className="enter space-y-6" style={{ "--i": 1 } as React.CSSProperties}>
@@ -117,7 +117,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
             </p>
 
             <div className={cn("border-t pt-6", dark ? "border-paper/15" : "border-line-strong")}>
-              <h2 className="mb-3 text-xl">About this product</h2>
+              <h2 className="mb-3 text-2xl md:text-3xl">About this product</h2>
               <div className="space-y-3 leading-relaxed whitespace-pre-line opacity-90">{p.description}</div>
             </div>
 
@@ -140,7 +140,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-8">
+      <div className="wrap">
         <Suspense fallback={<div className="py-14"><ProductGridSkeleton count={4} /></div>}>
           <MoreFromStore storeId={store.id} excludeId={p.id} storeSlug={store.slug} storeName={store.name} />
         </Suspense>
@@ -153,7 +153,7 @@ export default function Page(props: PageProps<"/product/[slug]">) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:px-8">
+        <div className="wrap grid gap-10 py-10 md:grid-cols-2">
           <Skeleton className="aspect-square" />
           <div className="space-y-4"><Skeleton className="h-12 w-3/4" /><Skeleton className="h-8 w-1/3" /><Skeleton className="h-40" /></div>
         </div>

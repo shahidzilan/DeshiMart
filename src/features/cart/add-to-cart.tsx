@@ -39,8 +39,11 @@ export function AddToCart({
 
   return (
     <div className="space-y-3">
+      <label htmlFor="add-qty" className="block text-sm font-medium">
+        Quantity
+      </label>
       <div className="flex flex-wrap items-center gap-3">
-        <QuantityStepper value={qty} onChange={setQty} min={minQuantity} max={stock} />
+        <QuantityStepper id="add-qty" value={qty} onChange={setQty} min={minQuantity} max={stock} />
         <span className="text-sm opacity-75">
           {stock <= 5 ? `Only ${stock} left` : `${stock} in stock`}
           {minQuantity > 1 && ` · minimum ${minQuantity}`}

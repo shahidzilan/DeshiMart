@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Claude Code skills and tools live here; they are not part of the website.
     ".claude/**",
+    // Kit files copied unchanged from the taste skill (the skill's gate fails any edit to them).
+    "public/assets/**",
   ]),
 ]);
 

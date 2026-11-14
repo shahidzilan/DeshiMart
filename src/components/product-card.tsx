@@ -53,11 +53,11 @@ export function ProductCard({ product, category, now, tone = "auto", className }
   return (
     <Link
       href={product.href}
-      className={cn("group flex flex-col gap-3 rounded-md", onInk ? "text-paper" : "text-ink", className)}
+      className={cn("card-link group flex flex-col gap-3 rounded-md", onInk ? "text-paper" : "text-ink", className)}
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-md border transition-colors duration-150",
+          "card-frame relative overflow-hidden rounded-md border",
           aspect,
           hasPhoto ? (onInk ? "border-paper/15" : "border-line-strong") : label
         )}
@@ -69,7 +69,8 @@ export function ProductCard({ product, category, now, tone = "auto", className }
                 src={product.imageUrl!}
                 alt={product.name}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                // The frame crops landscape photos to a square or 4:5, so ask for about twice the frame's width.
+                sizes="(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -84,9 +85,9 @@ export function ProductCard({ product, category, now, tone = "auto", className }
                 </>
               )}
             </span>
-            <h3 className="font-heading text-2xl leading-[1.08] text-balance break-words transition-transform duration-500 ease-out group-hover:-translate-y-1 md:text-[1.75rem]">
+            <p className="font-heading text-2xl leading-[1.08] text-balance break-words md:text-[1.75rem]">
               {product.name}
-            </h3>
+            </p>
           </div>
         )}
         {category === "fresh_farm" && product.harvestDate && (
@@ -110,9 +111,9 @@ export function ProductCard({ product, category, now, tone = "auto", className }
           </p>
         )}
         {hasPhoto && (
-          <h3 className={cn("font-heading leading-snug", titleSize)}>
+          <p className={cn("font-heading leading-snug", titleSize)}>
             <span className="draw-line">{product.name}</span>
-          </h3>
+          </p>
         )}
         <p className={cn("text-sm", onInk ? "text-paper/70" : "text-ink-soft")}>{product.storeName}</p>
         <p className={cn("font-medium tabular-nums", category === "fresh_farm" && "text-forest")}>

@@ -21,7 +21,7 @@ export function CartButton() {
     <Button
       variant="ghost"
       size="icon"
-      className="relative"
+      className="relative size-11"
       onClick={() => setOpen(true)}
       aria-label={`Open cart, ${totals.count} item${totals.count === 1 ? "" : "s"}`}
     >
