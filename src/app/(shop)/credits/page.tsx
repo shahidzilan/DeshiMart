@@ -12,36 +12,22 @@ const BY_SA_3 = { name: "CC BY-SA 3.0", href: "https://creativecommons.org/licen
 const PHOTOS = [
   {
     what: "A nakshi kantha quilt",
-    where: "Shop page, top",
+    where: "Home page, Handicraft",
     author: "Sufe",
     href: "https://commons.wikimedia.org/wiki/File:%E0%A6%A8%E0%A6%95%E0%A6%B6%E0%A7%80%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%A5%E0%A6%BE_.jpg",
     licence: BY_SA_4,
     adapted: true,
   },
   {
-    what: "Hands at a loom",
-    where: "Shop page, Handicraft",
-    author: "Alberto Buscató Vázquez",
-    href: "https://commons.wikimedia.org/wiki/File:Hands_and_threads.jpg",
-    licence: BY_SA_4,
-  },
-  {
     what: "A jamdani saree",
-    where: "Shop page, GI products",
+    where: "Home page, GI products",
     author: "Aashaa",
     href: "https://commons.wikimedia.org/wiki/File:Jamdani_Saree_2014.jpg",
     licence: BY_SA_3,
   },
   {
-    what: "Weaving jamdani on a loom",
-    where: "Shop page, GI products band",
-    author: "Wasiul Bahar",
-    href: "https://commons.wikimedia.org/wiki/File:Weaving_jamdani_at_BSCIC_Jamdani_palli,_Narayanganj_74.jpg",
-    licence: BY_SA_4,
-  },
-  {
     what: "Honeybees on a hive frame",
-    where: "Shop page, Fresh farm",
+    where: "Home page, Fresh farm",
     author: "Øyvind Holmstad",
     href: "https://commons.wikimedia.org/wiki/File:Honey_comb_frame_2017.jpg",
     licence: BY_SA_4,
@@ -53,7 +39,7 @@ export default function CreditsPage() {
     <div className="wrap py-12 md:py-16">
       <h1 className="text-4xl md:text-5xl">Photo credits</h1>
       <p className="mt-4 max-w-[60ch] text-ink-soft">
-        The photographers behind the pictures on the shop page, with the licence each one is shared under.
+        The photographers behind the pictures on the home page, with the licence each one is shared under.
       </p>
       <ul className="mt-10 border-t border-ink">
         {PHOTOS.map((p) => (

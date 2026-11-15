@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { Store } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { AccountMenu } from "@/components/account-menu";
+import { HeaderSearch } from "@/components/header-search";
 import { MobileMenu } from "@/components/mobile-menu";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,43 +15,39 @@ const NAV = [
   { href: "/category/fresh-farm", label: "Fresh farm" },
 ];
 
-/*
- * One fixed, opaque bar on the page's .wrap (taste-skill system.md, Nav): the logo on the left
- * line, the main button ending on the right one. Under 1024px the words move into the menu sheet.
- */
+/* Store header: logo, search, account, cart and "Join as a vendor"; the categories on a green bar below. */
 export function SiteHeader() {
   return (
-    <header className="nav fixed inset-x-0 top-0 z-40 h-[var(--nav)] border-b border-line bg-paper">
-      <div className="wrap flex h-full items-center gap-8">
+    <header className="nav sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="wrap flex h-16 items-center gap-4 lg:gap-8">
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="nav-word inline-flex h-11 items-center text-[15px] font-medium whitespace-nowrap">
-              {n.label}
-            </Link>
-          ))}
-          <Link href="/search" className="nav-word inline-flex h-11 items-center gap-1.5 text-[15px] font-medium">
-            <Search className="size-4" aria-hidden />
-            Search
-          </Link>
-        </nav>
+        <HeaderSearch className="hidden max-w-xl flex-1 md:block" />
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <Suspense fallback={<Skeleton className="h-8 w-14" />}>
             <AccountMenu />
           </Suspense>
           <CartButton />
           <Button asChild size="lg" className="hidden sm:inline-flex">
-            <Link href="/shop#categories">
-              Shop by category
-              <ArrowRight className="nudge-right" aria-hidden />
+            <Link href="/signup?role=vendor">
+              <Store aria-hidden />
+              Join as a vendor
             </Link>
           </Button>
-          <MobileMenu items={NAV} className="lg:hidden" />
+          <MobileMenu items={NAV} className="md:hidden" />
         </div>
       </div>
+      <nav aria-label="Categories" className="surface-forest bg-forest text-paper">
+        <div className="wrap flex gap-6 overflow-x-auto">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className="nav-word inline-flex h-11 shrink-0 items-center text-[15px] font-medium">
+              {n.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
       <CartDrawer />
     </header>
   );

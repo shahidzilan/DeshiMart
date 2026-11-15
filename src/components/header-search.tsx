@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 export function HeaderSearch({ className, showLabel, initial = "", autoFocus }: { className?: string; showLabel?: boolean; initial?: string; autoFocus?: boolean }) {
   const router = useRouter();
   const listId = useId();
+  const inputId = useId();
   const [q, setQ] = useState(initial);
   // Results are tagged with the term they belong to, so loading/empty states are derived.
   const [fetched, setFetched] = useState<{ term: string; results: SearchHit[] }>({ term: "", results: [] });
@@ -66,13 +67,13 @@ export function HeaderSearch({ className, showLabel, initial = "", autoFocus }: 
           else if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
         }}
       >
-        <label htmlFor="header-search" className={showLabel ? "mb-2 block text-sm font-medium" : "sr-only"}>
+        <label htmlFor={inputId} className={showLabel ? "mb-2 block text-sm font-medium" : "sr-only"}>
           Search products
         </label>
         <span className="relative block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" aria-hidden />
         <input
-          id="header-search"
+          id={inputId}
           type="search"
           autoComplete="off"
           autoFocus={autoFocus}

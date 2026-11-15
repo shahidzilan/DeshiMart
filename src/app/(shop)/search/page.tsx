@@ -24,7 +24,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
           items={items}
           emptyTitle="No matches"
           emptyText="Try a different word, a district name like Rajshahi, or browse a category."
-          emptyAction={<Link href="/shop#categories" className="font-medium underline underline-offset-4">Browse categories</Link>}
+          emptyAction={<Link href="/#categories" className="font-medium underline underline-offset-4">Browse categories</Link>}
         />
       )}
     </>

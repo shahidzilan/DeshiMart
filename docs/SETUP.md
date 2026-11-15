@@ -108,7 +108,7 @@ Each demo product gets a free, credited photo from Wikimedia Commons, copied onc
 
 **Customer**
 
-1. Open `/` and choose **Join as a Customer**. You land on `/shop` straight away, with no sign-up needed to browse or fill a cart.
+1. Open `/`. It is the store itself, with no sign-up needed to browse or fill a cart.
 2. Open a category and try the district, price, in-stock and sort filters. The grid updates without a reload.
 3. Type in the header search. Results appear as you type.
 4. Open a product, change the quantity and click **Add to cart**. The cart drawer slides in and a toast appears.
@@ -117,7 +117,7 @@ Each demo product gets a free, credited photo from Wikimedia Commons, copied onc
 
 **Vendor**
 
-1. Choose **Join as a Vendor**, sign up, and fill in the store application with a logo.
+1. Click **Join as a vendor** at the top of any store page, sign up, and fill in the store application with a logo.
 2. You'll see "Your store is under review". Visiting `/vendor/products` sends you back to that page.
 
 **Admin**

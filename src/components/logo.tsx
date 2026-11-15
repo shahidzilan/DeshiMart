@@ -2,7 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-export function Logo({ href = "/shop", className, inverse }: { href?: string; className?: string; inverse?: boolean }) {
+export function Logo({ href = "/", className, inverse }: { href?: string; className?: string; inverse?: boolean }) {
   return (
     <Link
       href={href}

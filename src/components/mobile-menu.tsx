@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, Search, X } from "lucide-react";
+import { Menu, Search, Store, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 /*
- * Under 1024px the nav words move into a full-screen sheet: 56px rows that close it on any tap.
- * Under 640px the main button moves in too (the bar keeps the logo, the account and the cart).
+ * Under 768px (no search bar in the header) a full-screen sheet holds the categories, search
+ * and, under 640px, "Join as a vendor": 56px rows that close it on any tap.
  */
 export function MobileMenu({ items, className }: { items: { href: string; label: string }[]; className?: string }) {
   const [open, setOpen] = useState(false);
@@ -42,9 +42,9 @@ export function MobileMenu({ items, className }: { items: { href: string; label:
             Search
           </Link>
           <Button asChild size="lg" className="mt-8 w-full sm:hidden">
-            <Link href="/shop#categories">
-              Shop by category
-              <ArrowRight className="nudge-right" aria-hidden />
+            <Link href="/signup?role=vendor">
+              <Store aria-hidden />
+              Join as a vendor
             </Link>
           </Button>
         </nav>

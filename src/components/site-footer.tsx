@@ -17,7 +17,7 @@ const COLUMNS = [
   {
     title: "Sell",
     links: [
-      { href: "/signup?role=vendor", label: "Open a store" },
+      { href: "/signup?role=vendor", label: "Join as a vendor" },
       { href: "/vendor", label: "Vendor dashboard" },
       { href: "/orders", label: "Track an order" },
     ],
@@ -26,8 +26,8 @@ const COLUMNS = [
 
 /*
  * The site footer on the ink ground (taste-skill: footer-dark, the name large and the columns right).
- * On the storefront it is also the page's closing section: row 1 the close (shown only there, see
- * ".closing__close" in globals.css), row 2 the links and the legal row with the one credits line.
+ * On the store's home page it opens with the seller call (shown only there, see ".closing__close"
+ * in globals.css); below it the links and the legal row with the one credits line.
  */
 export function SiteFooter() {
   return (
@@ -36,21 +36,18 @@ export function SiteFooter() {
         <div className="closing__close">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
             <div className="lg:col-span-7">
-              <h2 className="max-w-[20ch] text-balance">Order from makers and farmers across Bangladesh</h2>
+              <h2 className="max-w-[20ch] text-balance">Make it or grow it? Sell it here.</h2>
               <p className="mt-4 max-w-[48ch] text-lead text-paper/80">
-                Browse and fill a cart without an account; you only sign up at checkout.
+                Open a store, list your products and take orders from across Bangladesh. Our team reviews every store before it opens.
               </p>
             </div>
-            <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9 lg:items-end">
+            <div className="lg:col-span-4 lg:col-start-9 lg:justify-self-end">
               <Button asChild size="lg" className="w-full lg:w-auto">
-                <Link href="/shop#categories">
-                  Shop by category
+                <Link href="/signup?role=vendor">
+                  Join as a vendor
                   <ArrowRight className="nudge-right" aria-hidden />
                 </Link>
               </Button>
-              <Link href="/signup?role=vendor" className="nav-word inline-flex h-11 items-center self-start font-medium lg:self-end">
-                Open a store
-              </Link>
             </div>
           </div>
         </div>

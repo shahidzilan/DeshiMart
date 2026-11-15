@@ -58,7 +58,6 @@ export async function updateSession(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const needsAccess =
-    path === "/" ||
     startsWith(path, AUTH_PAGES) ||
     startsWith(path, CUSTOMER_PAGES) ||
     startsWith(path, ["/vendor", "/admin", "/suspended"]);
@@ -105,9 +104,8 @@ function decide(path: string, a: Access, request: NextRequest): string | null {
   }
   if (path === "/suspended") return loggedIn ? homeFor(a.role, a.storeStatus) : "/login";
 
-  // The main link always opens the shop for signed-in people (admins and vendors included);
-  // they reach their own area from the account menu. Login and sign-up still send them there.
-  if (path === "/") return loggedIn ? "/shop" : null;
+  // "/" is the store for everyone (admins and vendors reach their area from the account menu).
+  // Login and sign-up send signed-in people to their own home.
   if (startsWith(path, AUTH_PAGES)) {
     return loggedIn ? homeFor(a.role, a.storeStatus) : null;
   }
