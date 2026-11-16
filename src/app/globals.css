@@ -445,6 +445,27 @@ body:has(header.nav) > .skip-root {
   transition-duration: 150ms;
 }
 
+/* Logo: on load the basket's handle settles into place and the weave fades in; hovering the logo lifts the handle. */
+@keyframes handle-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.logo-handle {
+  transform-box: fill-box;
+  /* backwards, not both: once done, the hover transform below can apply */
+  animation: handle-in 700ms var(--ease-out) 200ms backwards;
+  transition: transform 150ms var(--ease-ui);
+}
+.logo-weave {
+  animation: fade 500ms var(--ease-out) 500ms backwards;
+}
+.logo:hover .logo-handle,
+.logo:focus-visible .logo-handle {
+  transform: translateY(-5px);
+}
+
 /* Nav and footer words rest bare, then draw a 1px line 4px under the word. */
 .nav-word {
   position: relative;
@@ -505,7 +526,8 @@ body:has(header.nav) > .skip-root {
     transition-duration: 0.01ms !important;
   }
   .group:hover .zoom img,
-  .card-link:hover {
+  .card-link:hover,
+  .logo:hover .logo-handle {
     transform: none;
   }
   ::view-transition-group(*),
