@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
-import { ImageIcon, Package } from "lucide-react";
+import { ImageIcon, Package, Plus } from "lucide-react";
 import { PageTitle } from "@/components/app-shell";
 import { TabLinks } from "@/components/tab-links";
 import { StatusBadge } from "@/components/status-badge";
@@ -20,7 +20,7 @@ import type { Product } from "@/types/db";
 
 export const metadata: Metadata = { title: "Products" };
 
-type SP = { tab?: string; q?: string; store?: string };
+type SP = { tab?: string; q?: string; store?: string; saved?: string };
 const TABS = [
   { key: "all", label: "All" },
   { key: "pending", label: "Pending" },
@@ -56,6 +56,11 @@ async function ProductsTable({ searchParams }: { searchParams: Promise<SP> }) {
 
   return (
     <>
+      {sp.saved && (
+        <p role="status" className="mb-4 rounded-md border border-forest px-3 py-2 text-sm">
+          Product saved.
+        </p>
+      )}
       <p className="mb-4 text-sm text-ink-soft">
         Product approval is <span className="font-medium text-ink">{approval ? "on" : "off"}</span>.{" "}
         <Link href="/admin/settings" className="underline">Change</Link>
@@ -110,7 +115,12 @@ async function ProductsTable({ searchParams }: { searchParams: Promise<SP> }) {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <ProductModerationButtons productId={p.id} name={p.name} status={p.status} hidden={p.is_hidden_by_admin} />
+                    <div className="flex flex-wrap justify-end gap-1">
+                      <Button asChild size="sm" variant="outline">
+                        <Link href={`/admin/products/${p.id}/edit`}>Edit</Link>
+                      </Button>
+                      <ProductModerationButtons productId={p.id} name={p.name} status={p.status} hidden={p.is_hidden_by_admin} />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
@@ -125,7 +135,18 @@ async function ProductsTable({ searchParams }: { searchParams: Promise<SP> }) {
 export default function AdminProductsPage(props: PageProps<"/admin/products">) {
   return (
     <>
-      <PageTitle title="Products" description="Hide anything that breaks the rules, and approve new products when approval is on." />
+      <PageTitle
+        title="Products"
+        description="Add or edit products for any store, hide anything that breaks the rules, and approve new products when approval is on."
+        actions={
+          <Button asChild>
+            <Link href="/admin/products/new">
+              <Plus aria-hidden />
+              Add product
+            </Link>
+          </Button>
+        }
+      />
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <ProductsTable searchParams={props.searchParams as Promise<SP>} />
       </Suspense>

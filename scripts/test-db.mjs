@@ -255,6 +255,29 @@ async function main() {
   await expectError("admin cannot be suspended",
     () => as(admin, "select public.admin_set_user_suspended($1, true)", [admin]), /cannot be suspended/);
 
+  console.log("\nAdmin adds and edits products");
+  const [hc] = await sys("select id from public.categories where slug = 'handicraft'");
+  const newProduct = JSON.stringify({
+    category_id: hc.id, name: "Admin kantha", slug: "admin-kantha", description: "Added by the admin",
+    price: 1500, unit: "piece", stock: 3, min_quantity: 1, origin_district: "Jamalpur", images: [], is_active: true,
+  });
+  await expectError("vendor cannot use the admin product function",
+    () => as(vendor, "select public.admin_save_product(null, $1, $2::jsonb)", [store.id, newProduct]), /Admin only/);
+  await expectError("admin product needs a real store",
+    () => as(admin, "select public.admin_save_product(null, gen_random_uuid(), $1::jsonb)", [newProduct]), /Store not found/);
+  const [{ admin_save_product: adminPid }] = await as(admin, "select public.admin_save_product(null, $1, $2::jsonb)", [store.id, newProduct]);
+  const [ap] = await sys("select store_id, status, price from public.products where id = $1", [adminPid]);
+  check("admin adds a product to a vendor's store, approved at once", ap.store_id === store.id && ap.status === "approved");
+  pub = await as(null, "select id from public.products");
+  check("admin-added product shows in the shop", pub.some((r) => r.id === adminPid));
+  const [before] = await sys("select status from public.products where id = $1", [p1.id]);
+  const edit = JSON.parse(newProduct);
+  await as(admin, "select public.admin_save_product($1, null, $2::jsonb)", [p1.id, JSON.stringify({ ...edit, name: "Edited by admin", price: 999 })]);
+  const [after] = await sys("select name, price, status, slug from public.products where id = $1", [p1.id]);
+  check("admin edits a vendor's product, keeping its status and link", after.name === "Edited by admin" && Number(after.price) === 999 && after.status === before.status && after.slug !== "admin-kantha");
+  const adminLogs = await as(admin, "select action from public.admin_logs where action in ('product.create', 'product.edit')");
+  check("admin product changes are in the audit log", adminLogs.length === 2);
+
   console.log("\nStorage");
   await as(vendor, "insert into storage.objects (bucket_id, name) values ('product-images', $1)", [`${vendor}/a.webp`]);
   check("vendor can upload into own folder", true);

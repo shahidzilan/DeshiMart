@@ -1,11 +1,13 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { assertRole } from "@/lib/auth/session";
 import { failure, invalid, type ActionResult } from "@/lib/actions";
-import { reasonSchema } from "@/lib/validation";
+import { productSchema, reasonSchema } from "@/lib/validation";
+import { uniqueSlug } from "@/lib/slug";
 import { isOwnPublicUrl } from "@/lib/storage-urls";
 
 // Every admin action goes through a SECURITY DEFINER function that re-checks is_admin()
@@ -57,6 +59,60 @@ export async function moderateProductAction(productId: string, action: string, r
   } catch (e) {
     return failure(e);
   }
+}
+
+/** Admin adds a product to any store (productId null) or edits any product. Same checks as the vendor's form. */
+export async function adminSaveProductAction(
+  productId: string | null,
+  _prev: ActionResult,
+  formData: FormData
+): Promise<ActionResult> {
+  try {
+    await assertRole("admin");
+    const parsed = productSchema.safeParse({
+      ...Object.fromEntries(formData),
+      images: formData.getAll("images").filter(Boolean),
+      is_active: formData.get("is_active") === "on",
+    });
+    if (!parsed.success) return invalid(parsed.error);
+    const input = parsed.data;
+    const storeId = productId ? null : z.uuid().safeParse(formData.get("store_id"));
+    if (storeId && !storeId.success) return { ok: false, error: "Choose a store.", fieldErrors: { store_id: "Choose a store" } };
+
+    // Photos may sit in the admin's folder (new uploads) or the vendor's (existing ones), but must be ours.
+    if (input.images.some((u) => !isOwnPublicUrl(u, "product-images"))) {
+      return { ok: false, error: "One of the photos is invalid. Please upload it again." };
+    }
+
+    const supabase = await createClient();
+    const { data: category } = await supabase.from("categories").select("id").eq("slug", input.category).single();
+    if (!category) return { ok: false, error: "Unknown category." };
+
+    const { error } = await supabase.rpc("admin_save_product", {
+      p_product: productId ? z.uuid().parse(productId) : null,
+      p_store: storeId?.data ?? null,
+      p_data: {
+        category_id: category.id,
+        name: input.name,
+        slug: uniqueSlug(input.name),
+        description: input.description,
+        price: input.price,
+        unit: input.unit,
+        stock: input.stock,
+        min_quantity: input.min_quantity,
+        origin_district: input.origin_district,
+        harvest_date: input.category === "fresh_farm" ? input.harvest_date : null,
+        images: input.images,
+        is_active: input.is_active,
+      },
+    });
+    if (error) throw error;
+    revalidatePath("/admin/products");
+    revalidatePath("/shop");
+  } catch (e) {
+    return failure(e);
+  }
+  redirect("/admin/products?saved=1");
 }
 
 export async function setUserSuspendedAction(userId: string, suspended: boolean, note?: string): Promise<ActionResult> {

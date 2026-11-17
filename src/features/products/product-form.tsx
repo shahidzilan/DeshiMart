@@ -13,6 +13,7 @@ import { DISTRICTS, UNITS } from "@/config/constants";
 import { initialActionState } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 import type { CategorySlug, Product } from "@/types/db";
+import { adminSaveProductAction } from "@/features/admin/actions";
 import { saveProductAction } from "./actions";
 
 const CATEGORY_OPTIONS: { value: CategorySlug; label: string; hint: string; icon: typeof Gem }[] = [
@@ -26,19 +27,31 @@ export function ProductForm({
   categorySlug,
   storeDistrict,
   approvalRequired,
+  admin,
 }: {
   product?: Product | null;
   categorySlug?: CategorySlug;
   storeDistrict: string;
   approvalRequired: boolean;
+  /** Admin panel: saves through the admin action; `stores` (new products only) adds a store picker. */
+  admin?: { stores?: { id: string; name: string }[] };
 }) {
-  const action = saveProductAction.bind(null, product?.id ?? null);
+  const action = (admin ? adminSaveProductAction : saveProductAction).bind(null, product?.id ?? null);
   const [state, formAction] = useActionState(action, initialActionState);
   const [category, setCategory] = useState<CategorySlug>(categorySlug ?? "handicraft");
   const fe = state.ok ? undefined : state.fieldErrors;
 
   return (
     <form action={formAction} className="space-y-8" noValidate>
+      {admin?.stores && (
+        <Field label="Store" htmlFor="store_id" error={fe?.store_id} hint="The product is listed in this store and its orders go to this seller.">
+          <NativeSelect id="store_id" name="store_id" defaultValue="" {...errorProps("store_id", fe)}>
+            <option value="" disabled>Choose a store</option>
+            {admin.stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </NativeSelect>
+        </Field>
+      )}
+
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Category</legend>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -113,7 +126,7 @@ export function ProductForm({
 
       <div className="flex items-center gap-2">
         <Checkbox id="is_active" name="is_active" defaultChecked={product?.is_active ?? true} />
-        <Label htmlFor="is_active">Show this product in my store</Label>
+        <Label htmlFor="is_active">{admin ? "Show this product in the store" : "Show this product in my store"}</Label>
       </div>
 
       {approvalRequired && (
