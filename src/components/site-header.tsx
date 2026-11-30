@@ -9,10 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CartButton, CartDrawer } from "@/features/cart/cart-drawer";
 
+/* The menu row from the client's wireframe: Home, the three categories, Track order. */
 const NAV = [
+  { href: "/", label: "Home" },
   { href: "/category/handicraft", label: "Handicraft" },
   { href: "/category/gi-product", label: "GI products" },
   { href: "/category/fresh-farm", label: "Fresh farm" },
+  { href: "/orders", label: "Track order" },
 ];
 
 /* Store header: logo, search, account, cart and "Join as a vendor"; the categories on a green bar below. */

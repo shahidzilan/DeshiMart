@@ -13,7 +13,20 @@ import { cn } from "@/lib/utils";
 const PendingContext = createContext(false);
 
 /** Holds the transition so the grid can dim while new results load (no full page reload). */
-export function FilterArea({ districts, dark, children }: { districts: string[]; dark?: boolean; children: React.ReactNode }) {
+/** `categories` (search page) and `sellers` add those filters; both are kept in the URL like the rest. */
+export function FilterArea({
+  districts,
+  sellers,
+  categories,
+  dark,
+  children,
+}: {
+  districts: string[];
+  sellers?: { id: string; name: string }[];
+  categories?: { value: string; label: string }[];
+  dark?: boolean;
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -28,7 +41,7 @@ export function FilterArea({ districts, dark, children }: { districts: string[];
     start(() => router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false }));
   };
 
-  const active = ["district", "min", "max", "stock"].some((k) => params.get(k));
+  const active = ["category", "seller", "district", "min", "max", "stock"].some((k) => params.get(k));
   const fieldCls = dark ? "border-paper bg-ink text-paper" : undefined;
 
   return (
@@ -37,6 +50,26 @@ export function FilterArea({ districts, dark, children }: { districts: string[];
         <p className="sr-only" aria-live="polite">{pending ? "Updating results" : ""}</p>
         <div className="flex flex-wrap items-end gap-4">
           <SlidersHorizontal className="mb-3 hidden size-4 sm:block" aria-hidden />
+          {categories && (
+            <div className="w-full space-y-1 sm:w-44">
+              <Label htmlFor="f-category" className="text-xs">Category</Label>
+              <NativeSelect id="f-category" className={fieldCls} value={params.get("category") ?? ""}
+                onChange={(e) => set({ category: e.target.value })}>
+                <option value="">All categories</option>
+                {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+              </NativeSelect>
+            </div>
+          )}
+          {sellers && (
+            <div className="w-full space-y-1 sm:w-52">
+              <Label htmlFor="f-seller" className="text-xs">Seller</Label>
+              <NativeSelect id="f-seller" className={fieldCls} value={params.get("seller") ?? ""}
+                onChange={(e) => set({ seller: e.target.value })}>
+                <option value="">All sellers</option>
+                {sellers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+              </NativeSelect>
+            </div>
+          )}
           <div className="w-full space-y-1 sm:w-44">
             <Label htmlFor="f-district" className="text-xs">District</Label>
             <NativeSelect id="f-district" className={fieldCls} value={params.get("district") ?? ""}
@@ -89,7 +122,7 @@ export function FilterArea({ districts, dark, children }: { districts: string[];
           </div>
           {active && (
             <Button variant={dark ? "inverse" : "ghost"} size="sm" className="mb-1"
-              onClick={() => set({ district: null, min: null, max: null, stock: null })}>
+              onClick={() => set({ category: null, seller: null, district: null, min: null, max: null, stock: null })}>
               <X aria-hidden /> Clear filters
             </Button>
           )}

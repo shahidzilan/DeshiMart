@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { CircleCheck, ImageIcon } from "lucide-react";
+import { CircleCheck, ImageIcon, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OrderTimeline } from "@/components/order-timeline";
 import { StatusBadge } from "@/components/status-badge";
@@ -76,6 +76,11 @@ async function OrderDetail({ params, searchParams }: { params: Promise<{ id: str
                       {i.quantity} x {formatPricePerUnit(Number(i.unit_price), i.unit)}
                       {i.stores && <> &middot; <Link href={`/store/${i.stores.slug}`} className="hover:underline">{i.stores.name}</Link></>}
                     </p>
+                    {i.status === "delivered" && i.product_slug && (
+                      <Link href={`/product/${i.product_slug}#reviews`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-forest hover:underline">
+                        <Star className="size-4" aria-hidden /> Rate this product
+                      </Link>
+                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="tabular-nums">{formatBDT(Number(i.subtotal))}</span>

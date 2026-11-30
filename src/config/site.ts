@@ -1,9 +1,11 @@
 // Single source of truth for the brand. Rename the marketplace here.
 export const siteConfig = {
-  name: "Haat",
+  name: "Deshi Mart",
   tagline: "Handicrafts, GI products and fresh farm goods from across Bangladesh",
   description:
     "A marketplace for Bangladeshi handicrafts, Geographical Indication products and fresh farm goods, sold directly by approved local vendors.",
+  /** Shown on the Contact page; leave a value empty to hide it. */
+  contact: { email: "", phone: "", hours: "" } as { email: string; phone: string; hours: string },
   currency: "BDT",
   locale: "en-BD",
   /**

@@ -4,7 +4,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Leaf, MapPin, Store, Truck } from "lucide-react";
-import { getProduct, listProducts } from "@/features/catalog/queries";
+import { getProduct, getReviews, listProducts } from "@/features/catalog/queries";
+import { ReviewForm } from "@/features/reviews/review-form";
+import { Stars } from "@/components/stars";
+import { getSession } from "@/lib/auth/session";
+import type { CategorySlug } from "@/types/db";
 import { ProductGallery } from "@/features/catalog/product-gallery";
 import { ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-grid";
 import { AddToCart } from "@/features/cart/add-to-cart";
@@ -37,6 +41,72 @@ async function MoreFromStore({ storeId, excludeId, storeSlug, storeName }: { sto
         </Link>
       </div>
       <ProductGrid items={items} />
+    </section>
+  );
+}
+
+async function MoreLikeThis({ category, categoryName, excludeId }: { category: CategorySlug; categoryName: string; excludeId: string }) {
+  const items = await listProducts({ category, excludeId, limit: 4 });
+  if (items.length === 0) return null;
+  return (
+    <section className="border-t border-line-strong py-14" aria-labelledby="like-h">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 id="like-h" className="text-2xl md:text-3xl">You may also like</h2>
+        <Link href={`/category/${categoryUrlSlug(category)}`} className="inline-flex items-center gap-2 font-medium hover:underline">
+          More in {categoryName} <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </div>
+      <ProductGrid items={items} />
+    </section>
+  );
+}
+
+async function Reviews({ productId, slug }: { productId: string; slug: string }) {
+  const session = await getSession();
+  const { reviews, mine, canReview } = await getReviews(productId, session?.userId ?? null);
+  const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+  return (
+    <section id="reviews" className="grid gap-10 border-t border-line-strong py-14 md:grid-cols-12" aria-labelledby="reviews-h">
+      <div className="space-y-5 md:col-span-5">
+        <h2 id="reviews-h" className="text-2xl md:text-3xl">Reviews</h2>
+        {reviews.length ? (
+          <div className="flex items-center gap-3">
+            <span className="font-heading text-5xl tabular-nums">{avg.toFixed(1)}</span>
+            <Stars value={avg} count={reviews.length} size="md" />
+          </div>
+        ) : (
+          <p className="text-ink-soft">No reviews yet.</p>
+        )}
+        {canReview || mine ? (
+          <ReviewForm productId={productId} slug={slug} mine={mine && { id: mine.id, rating: mine.rating, comment: mine.comment }} />
+        ) : session ? (
+          <p className="text-ink-soft">You can review this product once it has been delivered to you.</p>
+        ) : (
+          <p className="text-ink-soft">
+            Bought this?{" "}
+            <Link href={`/login?next=${encodeURIComponent(`/product/${slug}#reviews`)}`} className="font-medium text-forest underline underline-offset-4">
+              Log in
+            </Link>{" "}
+            to review it.
+          </p>
+        )}
+      </div>
+      {reviews.length > 0 && (
+        <ul className="divide-y divide-line md:col-span-6 md:col-start-7">
+          {reviews.map((r) => (
+            <li key={r.id} className="space-y-2 py-5 first:pt-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-medium">{r.reviewer_name}</span>
+                <time dateTime={r.created_at} className="text-sm text-ink-soft">
+                  {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                </time>
+              </div>
+              <Stars value={r.rating} />
+              {r.comment && <p className="leading-relaxed whitespace-pre-line">{r.comment}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
@@ -86,6 +156,12 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
                 </p>
               )}
               <h1 className="text-4xl leading-tight md:text-5xl">{p.name}</h1>
+              {p.product_ratings?.rating_count ? (
+                <a href="#reviews" className="inline-flex items-center gap-2 text-sm hover:underline">
+                  <Stars value={Number(p.product_ratings.rating_avg)} count={p.product_ratings.rating_count} className={dark ? "text-paper" : undefined} />
+                  Read reviews
+                </a>
+              ) : null}
               <p className="font-heading text-3xl tabular-nums">
                 {formatBDT(p.price)} <span className="font-sans text-base opacity-75">per {UNIT_LABELS[p.unit]}</span>
               </p>
@@ -141,8 +217,14 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       <div className="wrap">
+        <Suspense fallback={<div className="py-14"><Skeleton className="h-48 w-full" /></div>}>
+          <Reviews productId={p.id} slug={p.slug} />
+        </Suspense>
         <Suspense fallback={<div className="py-14"><ProductGridSkeleton count={4} /></div>}>
           <MoreFromStore storeId={store.id} excludeId={p.id} storeSlug={store.slug} storeName={store.name} />
+        </Suspense>
+        <Suspense fallback={<div className="py-14"><ProductGridSkeleton count={4} /></div>}>
+          <MoreLikeThis category={cat} categoryName={p.categories.name} excludeId={p.id} />
         </Suspense>
       </div>
     </>

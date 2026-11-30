@@ -22,6 +22,15 @@ const COLUMNS = [
       { href: "/orders", label: "Track an order" },
     ],
   },
+  {
+    title: "Help",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/contact", label: "Contact" },
+      { href: "/terms", label: "Terms of use" },
+      { href: "/privacy", label: "Privacy policy" },
+    ],
+  },
 ];
 
 /*
@@ -54,12 +63,12 @@ export function SiteFooter() {
 
         <div className="closing__links">
           <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-            <div className="space-y-4 md:col-span-6">
-              <Logo inverse className="text-5xl md:text-7xl" />
+            <div className="space-y-4 md:col-span-5">
+              <Logo inverse className="text-5xl md:text-6xl" />
               <p className="max-w-sm text-paper/80">{siteConfig.description}</p>
             </div>
             {COLUMNS.map((c, i) => (
-              <div key={c.title} className={i === 0 ? "md:col-span-3 md:col-start-7" : "md:col-span-3"}>
+              <div key={c.title} className={i === 0 ? "md:col-span-2 md:col-start-7" : "md:col-span-2"}>
                 <h3 className="font-sans text-[13px] font-medium text-paper/80">{c.title}</h3>
                 <ul className="mt-2">
                   {c.links.map((l) => (

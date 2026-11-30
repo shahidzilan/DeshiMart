@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getCategory, listProducts } from "@/features/catalog/queries";
+import { getCategory, listProducts, listSellers } from "@/features/catalog/queries";
 import { ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-grid";
 import { FilterArea } from "@/features/catalog/filters";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,7 +13,9 @@ import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/types/db";
 import { SplitWords } from "@/components/split-words";
 
-type SP = { district?: string; min?: string; max?: string; stock?: string; sort?: string };
+type SP = { seller?: string; district?: string; min?: string; max?: string; stock?: string; sort?: string };
+
+const isUuid = (v?: string) => Boolean(v && /^[0-9a-f-]{36}$/i.test(v));
 
 const COPY: Record<CategorySlug, { kicker: string; title: string }> = {
   handicraft: { kicker: "Handicraft", title: "Made slowly, by hand" },
@@ -54,23 +56,27 @@ async function Header({ slug }: { slug: CategorySlug }) {
 
 async function Results({ slug, searchParams }: { slug: CategorySlug; searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const items = await listProducts({
-    category: slug,
-    district: sp.district,
+  const [items, sellers] = await Promise.all([
+    listProducts({
+      category: slug,
+      storeId: isUuid(sp.seller) ? sp.seller : undefined,
+      district: sp.district,
     min: sp.min ? Number(sp.min) : undefined,
     max: sp.max ? Number(sp.max) : undefined,
     inStock: sp.stock === "1",
-    sort: sp.sort === "price_asc" || sp.sort === "price_desc" ? sp.sort : "newest",
-  });
-  const filtered = Boolean(sp.district || sp.min || sp.max || sp.stock);
+      sort: sp.sort === "price_asc" || sp.sort === "price_desc" ? sp.sort : "newest",
+    }),
+    listSellers(),
+  ]);
+  const filtered = Boolean(sp.seller || sp.district || sp.min || sp.max || sp.stock);
   return (
-    <FilterArea districts={[...DISTRICTS]} dark={slug === "gi_product"}>
+    <FilterArea districts={[...DISTRICTS]} sellers={sellers} dark={slug === "gi_product"}>
       <p className="mb-6 text-sm opacity-75" aria-live="polite">{items.length} product{items.length === 1 ? "" : "s"}</p>
       <ProductGrid
         items={items}
         category={slug}
         emptyTitle={filtered ? "Nothing matches these filters" : "No products yet"}
-        emptyText={filtered ? "Try another district or a wider price range." : "Vendors are adding products to this category. Check back soon."}
+        emptyText={filtered ? "Try another seller or district, or a wider price range." : "Vendors are adding products to this category. Check back soon."}
         emptyAction={!filtered ? <Link href="/shop" className="font-medium underline underline-offset-4">Browse other categories</Link> : undefined}
       />
     </FilterArea>

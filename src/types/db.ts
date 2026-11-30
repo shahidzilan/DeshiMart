@@ -130,3 +130,14 @@ export type AdminLog = {
   note: string | null;
   created_at: string;
 };
+
+export type Review = {
+  id: string;
+  product_id: string;
+  customer_id: string;
+  reviewer_name: string;
+  rating: number;
+  comment: string;
+  created_at: string;
+  updated_at: string;
+};

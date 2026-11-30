@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 import { MapPin, Leaf } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Stars } from "@/components/stars";
 import { cn } from "@/lib/utils";
 import { formatPricePerUnit, harvestLabel, type Unit } from "@/lib/format";
 
@@ -18,6 +19,8 @@ export type ProductCardData = {
   originDistrict?: string | null;
   harvestDate?: string | null;
   inStock?: boolean;
+  rating?: number;
+  ratingCount?: number;
 };
 
 type ProductCardProps = {
@@ -116,6 +119,9 @@ export function ProductCard({ product, category, now, tone = "auto", className }
           </p>
         )}
         <p className={cn("text-sm", onInk ? "text-paper/70" : "text-ink-soft")}>{product.storeName}</p>
+        {product.ratingCount ? (
+          <Stars value={product.rating ?? 0} count={product.ratingCount} className={onInk ? "text-paper" : undefined} />
+        ) : null}
         <p className={cn("font-medium tabular-nums", category === "fresh_farm" && "text-forest")}>
           {formatPricePerUnit(product.price, product.unit)}
         </p>

@@ -4,15 +4,16 @@ import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { PREVIEW_CATEGORIES, PREVIEW_PRODUCTS, PREVIEW_STORES } from "./preview-data";
 import type { ProductCardData } from "@/components/product-card";
-import type { Category, CategorySlug, Product, Store } from "@/types/db";
+import type { Category, CategorySlug, Product, Review, Store } from "@/types/db";
 import { cleanSearchTerm } from "./search";
 
 const CARD_SELECT =
-  "id, name, slug, price, unit, stock, images, origin_district, harvest_date, created_at, stores!inner(name, slug, status), categories!inner(slug)";
+  "id, name, slug, price, unit, stock, images, origin_district, harvest_date, created_at, stores!inner(name, slug, status), categories!inner(slug), product_ratings(rating_avg, rating_count)";
 
 type CardRow = Pick<Product, "id" | "name" | "slug" | "price" | "unit" | "stock" | "images" | "origin_district" | "harvest_date" | "created_at"> & {
   stores: { name: string; slug: string; status: string };
   categories: { slug: CategorySlug };
+  product_ratings?: { rating_avg: number | string; rating_count: number } | null;
 };
 
 export type CatalogItem = ProductCardData & { id: string; category: CategorySlug };
@@ -30,6 +31,8 @@ function toCard(r: CardRow): CatalogItem {
     harvestDate: r.harvest_date,
     inStock: r.stock > 0,
     category: r.categories.slug,
+    rating: Number(r.product_ratings?.rating_avg ?? 0),
+    ratingCount: r.product_ratings?.rating_count ?? 0,
   };
 }
 
@@ -129,6 +132,7 @@ export async function listProducts(f: ProductFilters = {}): Promise<CatalogItem[
 export type ProductDetail = Product & {
   stores: Pick<Store, "id" | "name" | "slug" | "district" | "logo_url" | "description" | "status">;
   categories: Pick<Category, "slug" | "name">;
+  product_ratings?: { rating_avg: number | string; rating_count: number } | null;
 };
 
 export async function getProduct(slug: string): Promise<ProductDetail | null> {
@@ -142,7 +146,7 @@ export async function getProduct(slug: string): Promise<ProductDetail | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("products")
-    .select("*, stores!inner(id, name, slug, district, logo_url, description, status), categories!inner(slug, name)")
+    .select("*, stores!inner(id, name, slug, district, logo_url, description, status), categories!inner(slug, name), product_ratings(rating_avg, rating_count)")
     .eq("slug", slug)
     .eq("status", "approved")
     .eq("is_active", true)
@@ -152,6 +156,27 @@ export async function getProduct(slug: string): Promise<ProductDetail | null> {
   if (!data) return null;
   const p = data as unknown as ProductDetail;
   return { ...p, price: Number(p.price) };
+}
+
+/** A product's reviews, newest first, plus the signed-in customer's own review and whether they may write one. */
+export async function getReviews(productId: string, userId: string | null) {
+  if (await preview()) return { reviews: [] as Review[], mine: null, canReview: false };
+  const supabase = await createClient();
+  const [{ data }, received] = await Promise.all([
+    supabase.from("reviews").select("*").eq("product_id", productId).order("created_at", { ascending: false }).limit(50),
+    userId ? supabase.rpc("has_received", { p_product: productId }) : Promise.resolve({ data: false }),
+  ]);
+  const reviews = (data ?? []) as Review[];
+  const mine = userId ? (reviews.find((r) => r.customer_id === userId) ?? null) : null;
+  return { reviews, mine, canReview: Boolean(received.data) };
+}
+
+/** Approved stores, for the "Seller" filter. */
+export async function listSellers(): Promise<{ id: string; name: string }[]> {
+  if (await preview()) return PREVIEW_STORES.map((s) => ({ id: s.id, name: s.name }));
+  const supabase = await createClient();
+  const { data } = await supabase.from("stores").select("id, name").eq("status", "approved").order("name");
+  return data ?? [];
 }
 
 export async function getPublicStore(slug: string): Promise<Store | null> {

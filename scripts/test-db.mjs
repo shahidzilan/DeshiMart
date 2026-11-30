@@ -202,7 +202,7 @@ async function main() {
   check("order placed", !!orderId);
   const [ord] = await as(customer, "select order_number, total_amount, status from public.orders where id = $1", [orderId]);
   check("order total is correct", Number(ord.total_amount) === 2 * 5000 + 3 * 260, `(got ${ord.total_amount})`);
-  check("order number is human readable", /^HT-\d{6}$/.test(ord.order_number), ord.order_number);
+  check("order number is human readable", /^DM-\d{6}$/.test(ord.order_number), ord.order_number);
   const stocks = await sys("select slug, stock from public.products order by slug");
   const stockOf = (slug) => stocks.find((s) => s.slug === slug).stock;
   check("stock decreased", stockOf("nakshi-kantha") === 2 && stockOf("duck-eggs") === 7);
@@ -239,6 +239,27 @@ async function main() {
   await as(vendor, "select public.set_order_item_status($1, 'delivered')", [item1.id]);
   [o] = await as(customer, "select status from public.orders where id = $1", [orderId]);
   check("delivered + cancelled items roll up to delivered", o.status === "delivered");
+
+  console.log("\nReviews");
+  const review = (who, productId, rating) =>
+    as(who, "insert into public.reviews (product_id, customer_id, rating, comment, reviewer_name) values ($1, $2, $3, ' Lovely stitching ', 'Fake Name') returning id, reviewer_name, comment", [productId, who, rating]);
+  await expectError("no review for an item that was cancelled, not delivered", () => review(customer, p3.id, 5), /row-level security/);
+  await expectError("someone who never bought it cannot review", () => review(hacker, p1.id, 5), /row-level security/);
+  await expectError("rating must be 1 to 5", () => review(customer, p1.id, 6));
+  const [rv] = await review(customer, p1.id, 4);
+  check("delivered buyer can review; the shown name comes from their profile", rv.reviewer_name === "Rina A." && rv.comment === "Lovely stitching", `(${rv.reviewer_name})`);
+  await expectError("one review per product per customer", () => review(customer, p1.id, 5), /duplicate key/);
+  await as(customer, "update public.reviews set rating = 5 where id = $1", [rv.id]);
+  const [pr] = await as(null, "select rating_avg, rating_count from public.product_ratings where product_id = $1", [p1.id]);
+  check("product rating updates and anyone can read it", Number(pr.rating_avg) === 5 && pr.rating_count === 1);
+  const anonReviews = await as(null, "select reviewer_name, rating from public.reviews where product_id = $1", [p1.id]);
+  check("anyone can read reviews", anonReviews.length === 1);
+  const hacked = await as(hacker, "update public.reviews set rating = 1 where id = $1 returning id", [rv.id]);
+  check("nobody can edit someone else's review", hacked.length === 0);
+  await expectError("nobody can write ratings directly",
+    () => as(vendor, "update public.product_ratings set rating_avg = 5, rating_count = 99 where product_id = $1", [p1.id]));
+  const [newOrder] = await sys("select order_number from public.orders where id = $1", [orderId]);
+  check("order number keeps its prefix", /^(HT|DM)-\d{6}$/.test(newOrder.order_number));
 
   console.log("\nSuspension");
   await as(admin, "select public.admin_review_store($1, 'suspend', 'Fake reviews')", [store.id]);
@@ -277,6 +298,10 @@ async function main() {
   check("admin edits a vendor's product, keeping its status and link", after.name === "Edited by admin" && Number(after.price) === 999 && after.status === before.status && after.slug !== "admin-kantha");
   const adminLogs = await as(admin, "select action from public.admin_logs where action in ('product.create', 'product.edit')");
   check("admin product changes are in the audit log", adminLogs.length === 2);
+  await sys("insert into public.reviews (product_id, customer_id, rating) values ($1, $2, 3)", [adminPid, customer]);
+  await as(admin, "select public.admin_moderate_product($1, 'delete')", [adminPid]);
+  const leftover = await sys("select * from public.product_ratings where product_id = $1", [adminPid]);
+  check("deleting a reviewed product removes its reviews and rating", leftover.length === 0);
 
   console.log("\nStorage");
   await as(vendor, "insert into storage.objects (bucket_id, name) values ('product-images', $1)", [`${vendor}/a.webp`]);

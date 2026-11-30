@@ -181,7 +181,7 @@ npm run test:db
      Keep the existing link too.
   2. In `src/config/site.ts`, set `resetEmailHasCode: true`. The forgot-password page will then ask for the code first.
 - In Supabase, go to **Authentication > Attack Protection** and turn on leaked-password protection, if your plan offers it.
-- Replace the placeholder name "Haat" in `src/config/site.ts`.
+- The marketplace name ("Deshi Mart") is set in `src/config/site.ts`.
 - Delete the demo stores and accounts if you seeded them: **Authentication > Users > delete**. Their stores and products are deleted with them.
 
 ## Adding online payments later (SSLCommerz, bKash)
