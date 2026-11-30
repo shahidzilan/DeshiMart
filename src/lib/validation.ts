@@ -134,6 +134,13 @@ export const productSchema = z
       .optional()
       .transform((v) => (v ? v : null))
       .refine((v) => v === null || !Number.isNaN(Date.parse(v)), { error: "Enter a valid date" }),
+    gi_certificate: z
+      .string()
+      .trim()
+      .max(60, { error: "Keep it under 60 characters" })
+      .optional()
+      .transform((v) => (v ? v : null))
+      .refine((v) => v === null || v.length >= 2, { error: "That number looks too short" }),
     images: z.array(z.url()).min(1, { error: "Add at least one photo" }).max(6, { error: "Up to 6 photos" }),
     is_active: z.coerce.boolean().default(true),
   })

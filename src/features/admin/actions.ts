@@ -102,6 +102,7 @@ export async function adminSaveProductAction(
         min_quantity: input.min_quantity,
         origin_district: input.origin_district,
         harvest_date: input.category === "fresh_farm" ? input.harvest_date : null,
+        gi_certificate: input.category === "gi_product" ? input.gi_certificate : null,
         images: input.images,
         is_active: input.is_active,
       },
@@ -144,6 +145,77 @@ export async function setProductApprovalSettingAction(enabled: boolean): Promise
     if (error) throw error;
     revalidatePath("/admin/settings");
     return { ok: true, message: enabled ? "New products now need your approval." : "Products from approved stores now go live immediately." };
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+const bannerSchema = z.object({
+  title: z.string().trim().min(2, { error: "Write a title" }).max(80, { error: "Keep the title under 80 characters" }),
+  body: z.string().trim().max(200, { error: "Keep the text under 200 characters" }).default(""),
+  cta_label: z.string().trim().min(2, { error: "Write the button text" }).max(30, { error: "Keep the button text under 30 characters" }),
+  cta_href: z
+    .string()
+    .trim()
+    .regex(/^\/\S*$/, { error: "Use a page on this site, starting with /, for example /category/fresh-farm" })
+    .max(200),
+  image_url: z.string().trim().min(1, { error: "Upload a picture" }),
+  tone: z.enum(["ink", "forest"]),
+  sort_order: z.coerce.number().int().min(0).max(99).default(0),
+});
+
+/** Add (bannerId null) or edit a homepage banner. */
+export async function saveBannerAction(bannerId: string | null, _prev: ActionResult, formData: FormData): Promise<ActionResult> {
+  try {
+    await assertRole("admin");
+    const parsed = bannerSchema.safeParse(Object.fromEntries(formData));
+    if (!parsed.success) return invalid(parsed.error, formData);
+    const b = parsed.data;
+    // new pictures come from the admin-only banner bucket; the three starting banners use library photos
+    if (!isOwnPublicUrl(b.image_url, "category-banners") && !b.image_url.startsWith("https://upload.wikimedia.org/")) {
+      return { ok: false, error: "The picture is invalid. Please upload it again.", fieldErrors: { image_url: "Upload the picture again" } };
+    }
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("admin_save_banner", {
+      p_id: bannerId ? z.uuid().parse(bannerId) : null,
+      p_data: { ...b, is_active: formData.get("is_active") === "on" },
+    });
+    if (error) throw error;
+    revalidatePath("/admin/banners");
+    revalidatePath("/");
+    revalidatePath("/shop");
+    return { ok: true, message: bannerId ? "Banner saved." : "Banner added." };
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+export async function deleteBannerAction(bannerId: string): Promise<ActionResult> {
+  try {
+    await assertRole("admin");
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("admin_delete_banner", { p_id: z.uuid().parse(bannerId) });
+    if (error) throw error;
+    revalidatePath("/admin/banners");
+    revalidatePath("/");
+    revalidatePath("/shop");
+    return { ok: true, message: "Banner deleted." };
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+/** Remove a customer account that has no orders (the database refuses anything else). */
+export async function removeUserAction(userId: string): Promise<ActionResult> {
+  try {
+    const session = await assertRole("admin");
+    if (userId === session.userId) return { ok: false, error: "You can't remove your own account." };
+    const supabase = await createClient();
+    const { error } = await supabase.rpc("admin_remove_user", { p_user: z.uuid().parse(userId) });
+    if (error?.code === "P0001") return { ok: false, error: error.message };
+    if (error) throw error;
+    revalidatePath("/admin/users");
+    return { ok: true, message: "Account removed." };
   } catch (e) {
     return failure(e);
   }

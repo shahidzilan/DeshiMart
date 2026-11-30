@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowRight, Leaf, MapPin, Store, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Leaf, MapPin, Store, Truck } from "lucide-react";
 import { getProduct, getReviews, listProducts } from "@/features/catalog/queries";
 import { ReviewForm } from "@/features/reviews/review-form";
 import { Stars } from "@/components/stars";
@@ -153,6 +153,11 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
               {dark && p.origin_district && (
                 <p className="flex items-center gap-1.5 text-sm text-paper/75">
                   <MapPin className="size-4" aria-hidden /> Origin: {p.origin_district}
+                </p>
+              )}
+              {cat === "gi_product" && p.gi_certificate && (
+                <p className="flex items-center gap-1.5 text-sm text-paper/75">
+                  <BadgeCheck className="size-4" aria-hidden /> GI certificate: {p.gi_certificate}
                 </p>
               )}
               <h1 className="text-4xl leading-tight md:text-5xl">{p.name}</h1>

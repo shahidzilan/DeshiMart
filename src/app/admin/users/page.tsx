@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { cleanSearchTerm } from "@/features/catalog/search";
-import { UserSuspendButton } from "@/features/admin/moderation-buttons";
+import { UserRemoveButton, UserSuspendButton } from "@/features/admin/moderation-buttons";
 import type { Profile } from "@/types/db";
 
 export const metadata: Metadata = { title: "Users" };
@@ -84,7 +84,10 @@ async function UsersTable({ searchParams }: { searchParams: Promise<SP> }) {
                     </TableCell>
                     <TableCell className="text-right">
                       {u.role !== "admin" && u.id !== session.userId ? (
-                        <UserSuspendButton userId={u.id} name={u.full_name || "this user"} suspended={u.is_suspended} />
+                        <div className="flex flex-wrap justify-end gap-1">
+                          <UserSuspendButton userId={u.id} name={u.full_name || "this user"} suspended={u.is_suspended} />
+                          {u.role === "customer" && <UserRemoveButton userId={u.id} name={u.full_name || "this customer"} />}
+                        </div>
                       ) : (
                         <span className="text-xs text-ink-soft">-</span>
                       )}
@@ -106,7 +109,7 @@ async function UsersTable({ searchParams }: { searchParams: Promise<SP> }) {
 export default function AdminUsersPage(props: PageProps<"/admin/users">) {
   return (
     <>
-      <PageTitle title="Users" description="Suspended users can't order or manage a store." />
+      <PageTitle title="Users" description="Suspended users can't order or manage a store. Customers without orders can also be removed for good." />
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <UsersTable searchParams={props.searchParams as Promise<SP>} />
       </Suspense>

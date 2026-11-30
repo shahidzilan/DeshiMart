@@ -8,7 +8,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import { listProducts } from "@/features/catalog/queries";
+import { getBanners, listProducts } from "@/features/catalog/queries";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-grid";
 import { MomentSection } from "@/components/moment-section";
 import { PromoSlider, type PromoSlide } from "@/components/promo-slider";
@@ -24,29 +25,19 @@ export const metadata: Metadata = {
 /* Stand-in photographs (Wikimedia Commons) until sellers supply their own. Credited on /credits. */
 const COMMONS = "https://upload.wikimedia.org/wikipedia/commons/thumb";
 
-const SLIDES: PromoSlide[] = [
-  {
-    title: "Handicraft, GI products and farm food from Bangladesh",
-    text: "Sold by the people who make and grow them. Cash on delivery anywhere in Bangladesh.",
-    cta: { label: "Start shopping", href: "#featured" },
-    image: { src: `${COMMONS}/4/4b/Hands_and_threads.jpg/1920px-Hands_and_threads.jpg`, alt: "Weathered hands drawing taut red threads at a loom" },
-    tone: "ink",
-  },
-  {
-    title: "Fresh from the farm",
-    text: "Mangoes, honey, eggs and vegetables, each listed with the day it was picked.",
-    cta: { label: "Shop fresh farm", href: "/category/fresh-farm" },
-    image: { src: `${COMMONS}/2/2f/A_%27Himsagar%27_mango.jpg/1280px-A_%27Himsagar%27_mango.jpg`, alt: "A ripe Himsagar mango" },
-    tone: "forest",
-  },
-  {
-    title: `Sell on ${siteConfig.name}`,
-    text: "Farmers, artisans and GI producers: open your own store and take orders from across Bangladesh.",
-    cta: { label: "Join as a vendor", href: "/signup?role=vendor" },
-    image: { src: `${COMMONS}/5/50/Sheetal_Pati_Sunamganj.jpg/1280px-Sheetal_Pati_Sunamganj.jpg`, alt: "A woven shital pati mat with bird and boat patterns" },
-    tone: "ink",
-  },
-];
+/* The banner slider shows the banners the admin manages on Admin > Banners. */
+async function Promotions() {
+  const banners = await getBanners();
+  if (banners.length === 0) return null;
+  const slides: PromoSlide[] = banners.map((b) => ({
+    title: b.title,
+    text: b.body,
+    cta: { label: b.cta_label, href: b.cta_href },
+    image: { src: b.image_url, alt: "" },
+    tone: b.tone,
+  }));
+  return <PromoSlider slides={slides} />;
+}
 
 const CATEGORIES: { slug: CategorySlug; href: string; name: string; line: string; photo: { src: string; alt: string } }[] = [
   {
@@ -135,7 +126,9 @@ export default function ShopPage() {
           <h1 id="hero-h" className="sr-only">
             {siteConfig.name}: handicraft, GI products and farm food from Bangladesh
           </h1>
-          <PromoSlider slides={SLIDES} />
+          <Suspense fallback={<Skeleton className="h-[400px] w-full" />}>
+            <Promotions />
+          </Suspense>
         </div>
       </section>
 

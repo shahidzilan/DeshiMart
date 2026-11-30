@@ -47,7 +47,7 @@ export function PromoSlider({ slides }: { slides: PromoSlide[] }) {
     >
       {slides.map((s, i) => (
         <div
-          key={s.title}
+          key={i}
           role="group"
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${slides.length}`}
@@ -56,7 +56,7 @@ export function PromoSlider({ slides }: { slides: PromoSlide[] }) {
         >
           <div className={cn("flex flex-col justify-center gap-4 p-8 text-paper md:p-12", s.tone === "ink" ? "surface-ink bg-ink" : "surface-forest bg-forest")}>
             <h2 className="font-heading text-3xl leading-tight text-balance md:text-5xl">{s.title}</h2>
-            <p className="max-w-md text-lg text-paper/85">{s.text}</p>
+            {s.text && <p className="max-w-md text-lg text-paper/85">{s.text}</p>}
             <div className="mt-2">
               <Button asChild size="lg" variant="inverse">
                 <Link href={s.cta.href}>
@@ -77,7 +77,7 @@ export function PromoSlider({ slides }: { slides: PromoSlide[] }) {
           <div className="flex items-center">
             {slides.map((s, i) => (
               <button
-                key={s.title}
+                key={i}
                 type="button"
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}: ${s.title}`}

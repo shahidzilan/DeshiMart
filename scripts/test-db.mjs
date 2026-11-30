@@ -303,6 +303,36 @@ async function main() {
   const leftover = await sys("select * from public.product_ratings where product_id = $1", [adminPid]);
   check("deleting a reviewed product removes its reviews and rating", leftover.length === 0);
 
+  console.log("\nBanners, removing customers, GI certificate");
+  let banners = await as(null, "select title from public.banners");
+  check("the three starting banners are public", banners.length === 3);
+  const banner = JSON.stringify({ title: "Mango season", body: "", cta_label: "Shop mangoes", cta_href: "/category/fresh-farm", image_url: "https://example.supabase.co/x.jpg", tone: "forest", sort_order: 9, is_active: false });
+  await expectError("only the admin can add banners", () => as(vendor, "select public.admin_save_banner(null, $1::jsonb)", [banner]), /Admin only/);
+  const [{ admin_save_banner: bannerId }] = await as(admin, "select public.admin_save_banner(null, $1::jsonb)", [banner]);
+  banners = await as(null, "select id from public.banners");
+  const adminBanners = await as(admin, "select id from public.banners");
+  check("a switched-off banner is hidden from visitors but not from the admin", banners.length === 3 && adminBanners.length === 4);
+  await expectError("banner links must stay on the site",
+    () => as(admin, "select public.admin_save_banner($1, $2::jsonb)", [bannerId, JSON.stringify({ ...JSON.parse(banner), cta_href: "https://evil.example" })]), /check constraint/);
+  await as(admin, "select public.admin_delete_banner($1)", [bannerId]);
+  const bannerLogs = await as(admin, "select action from public.admin_logs where action like 'banner.%'");
+  check("banner changes are in the audit log", bannerLogs.length === 2);
+
+  await expectError("a customer with orders cannot be removed",
+    () => as(admin, "select public.admin_remove_user($1)", [customer]), /has orders/);
+  await expectError("a seller cannot be removed, only suspended",
+    () => as(admin, "select public.admin_remove_user($1)", [vendor2]), /Only customer accounts/);
+  const temp = await newUser("temp@test.bd", { role: "customer", full_name: "Temp" });
+  await expectError("only the admin can remove accounts", () => as(vendor, "select public.admin_remove_user($1)", [temp]), /Admin only/);
+  await as(admin, "select public.admin_remove_user($1)", [temp]);
+  const gone = await sys("select id from public.profiles where id = $1", [temp]);
+  check("admin removes a customer without orders", gone.length === 0);
+
+  const giProduct = JSON.stringify({ ...JSON.parse(newProduct), name: "Jamdani with certificate", slug: "jamdani-gi", gi_certificate: "GI-0001" });
+  const [{ admin_save_product: giPid }] = await as(admin, "select public.admin_save_product(null, $1, $2::jsonb)", [store.id, giProduct]);
+  const [gi] = await sys("select gi_certificate from public.products where id = $1", [giPid]);
+  check("a product can carry its GI certificate", gi.gi_certificate === "GI-0001");
+
   console.log("\nStorage");
   await as(vendor, "insert into storage.objects (bucket_id, name) values ('product-images', $1)", [`${vendor}/a.webp`]);
   check("vendor can upload into own folder", true);

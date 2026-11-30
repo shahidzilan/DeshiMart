@@ -3,7 +3,17 @@
 import { Ban, Check, Eye, EyeOff, RotateCcw, Trash2, X } from "lucide-react";
 import type { ProductStatus, StoreStatus } from "@/types/db";
 import { ConfirmAction } from "./confirm-action";
-import { moderateProductAction, reviewStoreAction, setUserSuspendedAction } from "./actions";
+import { moderateProductAction, removeUserAction, reviewStoreAction, setUserSuspendedAction } from "./actions";
+
+/** Remove a customer account for good. The database refuses customers with orders (suspend them instead). */
+export function UserRemoveButton({ userId, name }: { userId: string; name: string }) {
+  return (
+    <ConfirmAction size="sm" variant="outline" label={<><Trash2 aria-hidden /> Remove</>}
+      title={`Remove ${name}?`}
+      description="Their account, cart and reviews are deleted and they can no longer log in. This can't be undone. Customers who have placed orders can only be suspended."
+      confirmLabel="Remove account" run={() => removeUserAction(userId)} />
+  );
+}
 
 export function StoreReviewButtons({ storeId, status, name }: { storeId: string; status: StoreStatus; name: string }) {
   return (

@@ -109,6 +109,13 @@ export function ProductForm({
             {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
           </NativeSelect>
         </Field>
+        {category === "gi_product" && (
+          <Field label="GI certificate or registration number (optional)" htmlFor="gi_certificate" error={fe?.gi_certificate}
+            hint="Shown on the product page so buyers can check it.">
+            <Input id="gi_certificate" name="gi_certificate" maxLength={60} defaultValue={product?.gi_certificate ?? ""}
+              {...errorProps("gi_certificate", fe)} />
+          </Field>
+        )}
         {category === "fresh_farm" && (
           <Field label="Harvest date" htmlFor="harvest_date" error={fe?.harvest_date}
             hint='Shown to buyers as "Harvested today", "Harvested 2 days ago".'>

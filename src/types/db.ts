@@ -68,6 +68,7 @@ export type Product = {
   min_quantity: number;
   origin_district: string | null;
   harvest_date: string | null;
+  gi_certificate: string | null;
   images: string[];
   status: ProductStatus;
   rejection_reason: string | null;
@@ -138,6 +139,20 @@ export type Review = {
   reviewer_name: string;
   rating: number;
   comment: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Banner = {
+  id: string;
+  title: string;
+  body: string;
+  cta_label: string;
+  cta_href: string;
+  image_url: string;
+  tone: "ink" | "forest";
+  sort_order: number;
+  is_active: boolean;
   created_at: string;
   updated_at: string;
 };

@@ -49,6 +49,7 @@ Photo: ${p.photo.credit} (stand-in until the seller uploads their own).` : p.des
   min_quantity: p.min ?? 1,
   origin_district: p.origin,
   harvest_date: p.harvest != null ? daysAgo(p.harvest) : null,
+  gi_certificate: null,
   images: [], // preview mode stays offline-friendly; the real seed copies the photos into Supabase Storage
   status: "approved",
   rejection_reason: null,

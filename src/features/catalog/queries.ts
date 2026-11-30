@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { PREVIEW_CATEGORIES, PREVIEW_PRODUCTS, PREVIEW_STORES } from "./preview-data";
 import type { ProductCardData } from "@/components/product-card";
-import type { Category, CategorySlug, Product, Review, Store } from "@/types/db";
+import type { Banner, Category, CategorySlug, Product, Review, Store } from "@/types/db";
 import { cleanSearchTerm } from "./search";
 
 const CARD_SELECT =
@@ -169,6 +169,14 @@ export async function getReviews(productId: string, userId: string | null) {
   const reviews = (data ?? []) as Review[];
   const mine = userId ? (reviews.find((r) => r.customer_id === userId) ?? null) : null;
   return { reviews, mine, canReview: Boolean(received.data) };
+}
+
+/** The homepage banners the admin has switched on, in their order. */
+export async function getBanners(): Promise<Banner[]> {
+  if (await preview()) return [];
+  const supabase = await createClient();
+  const { data } = await supabase.from("banners").select("*").eq("is_active", true).order("sort_order").order("created_at");
+  return (data ?? []) as Banner[];
 }
 
 /** Approved stores, for the "Seller" filter. */

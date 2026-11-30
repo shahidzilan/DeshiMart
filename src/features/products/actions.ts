@@ -43,6 +43,7 @@ export async function saveProductAction(
       min_quantity: input.min_quantity,
       origin_district: input.origin_district,
       harvest_date: input.category === "fresh_farm" ? input.harvest_date : null,
+      gi_certificate: input.category === "gi_product" ? input.gi_certificate : null,
       images: input.images,
       is_active: input.is_active,
     };
