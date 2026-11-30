@@ -6,7 +6,7 @@ A multi-vendor marketplace for Bangladesh: handicrafts, GI products and fresh fa
 
 - **Roles:** customer, vendor (the admin must approve the store) and admin.
 - **Payments:** Cash on Delivery only for now. Payment code sits behind `src/lib/payments/` so SSLCommerz and bKash can be added later.
-- **Brand name:** DeshiMart (one word), set in `src/config/site.ts`. Live at https://deshimart.vercel.app. The client's requirements are a project report for "Deshimart" (reviews and ratings, seller filter, promotional banners, reports, online payment in test mode).
+- **Brand name:** DeshiMart (one word), set in `src/config/site.ts`. Live at https://deshimartbd.vercel.app (deshimart.vercel.app was taken; the old haat-beta.vercel.app still works). The client's requirements are a project report for "Deshimart" (reviews and ratings, seller filter, promotional banners, reports, online payment in test mode).
 
 ## Must-follow
 
