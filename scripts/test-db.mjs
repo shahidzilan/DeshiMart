@@ -306,6 +306,7 @@ async function main() {
   console.log("\nBanners, removing customers, GI certificate");
   let banners = await as(null, "select title from public.banners");
   check("the three starting banners are public", banners.length === 3);
+  check("the brand is one word in the banners", banners.some((b) => b.title === "Sell on DeshiMart") && !banners.some((b) => b.title.includes("Deshi Mart")));
   const banner = JSON.stringify({ title: "Mango season", body: "", cta_label: "Shop mangoes", cta_href: "/category/fresh-farm", image_url: "https://example.supabase.co/x.jpg", tone: "forest", sort_order: 9, is_active: false });
   await expectError("only the admin can add banners", () => as(vendor, "select public.admin_save_banner(null, $1::jsonb)", [banner]), /Admin only/);
   const [{ admin_save_banner: bannerId }] = await as(admin, "select public.admin_save_banner(null, $1::jsonb)", [banner]);

@@ -1241,6 +1241,12 @@ grant execute on function public.admin_save_banner(uuid, jsonb), public.admin_de
   public.admin_remove_user(uuid) to authenticated;
 
 
+-- >>> 20261202000001_one_word_name.sql
+-- The brand is written as one word, "DeshiMart". Fix the starting banner seeded in round 2
+-- (only if the admin has not already changed it).
+update public.banners set title = 'Sell on DeshiMart' where title = 'Sell on Deshi Mart';
+
+
 -- >>> seed.sql
 -- Base data: the three fixed categories and default settings.
 insert into public.categories (slug, name, description, sort_order) values
