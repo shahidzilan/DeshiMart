@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { POSTS } from "@/features/blog/posts";
 
 // Public pages only. Uses the anon key without cookies, so RLS returns public rows only.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/category/handicraft`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/category/gi-product`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/category/fresh-farm`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.6 },
+    ...POSTS.map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: p.date, priority: 0.5 })),
   ];
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

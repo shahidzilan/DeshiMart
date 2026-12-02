@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PHOTOS as BLOG_PHOTOS } from "@/features/blog/posts";
 
 export const metadata: Metadata = {
   title: "Photo credits",
@@ -32,6 +33,35 @@ const PHOTOS = [
     href: "https://commons.wikimedia.org/wiki/File:Honey_comb_frame_2017.jpg",
     licence: BY_SA_4,
   },
+  // the three starting homepage banners (the admin can replace them on Admin > Banners)
+  {
+    what: "Hands at a loom",
+    where: "Home page banner",
+    author: "Alberto Buscató Vázquez",
+    href: "https://commons.wikimedia.org/wiki/File:Hands_and_threads.jpg",
+    licence: BY_SA_4,
+  },
+  {
+    what: "A Himsagar mango",
+    where: "Home page banner",
+    author: "Salil Kumar Mukherjee",
+    href: "https://commons.wikimedia.org/wiki/File:A_%27Himsagar%27_mango.jpg",
+    licence: BY_SA_4,
+  },
+  {
+    what: "A shital pati mat",
+    where: "Home page banner",
+    author: "Faizul Latif Chowdhury",
+    href: "https://commons.wikimedia.org/wiki/File:Sheetal_Pati_Sunamganj.jpg",
+    licence: BY_SA_4,
+  },
+  ...Object.values(BLOG_PHOTOS).map((p) => ({
+    what: p.alt,
+    where: "Blog",
+    author: p.credit,
+    href: p.source,
+    licence: { name: p.licence, href: p.licenceUrl },
+  })),
 ];
 
 export default function CreditsPage() {
@@ -39,7 +69,7 @@ export default function CreditsPage() {
     <div className="wrap py-12 md:py-16">
       <h1 className="text-4xl md:text-5xl">Photo credits</h1>
       <p className="mt-4 max-w-[60ch] text-ink-soft">
-        The photographers behind the pictures on the home page, with the licence each one is shared under.
+        The photographers behind the pictures on the home page and the blog, with the licence each one is shared under.
       </p>
       <ul className="mt-10 border-t border-ink">
         {PHOTOS.map((p) => (
