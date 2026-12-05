@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MailCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Field, FormMessage, SubmitButton, errorProps } from "@/components/form";
 import { initialActionState, type FormValues } from "@/lib/action-result";
@@ -49,11 +49,24 @@ function LoginLink({ next }: { next?: string }) {
   );
 }
 
+/** After a sign-up that needs the email link: the form is replaced, so the result can't be missed. */
+function SignupDone({ message }: { message: string }) {
+  return (
+    <div role="status" ref={(el) => el?.scrollIntoView({ block: "center" })} className="space-y-3 rounded-md border border-forest p-6">
+      <MailCheck className="size-6 text-forest" aria-hidden />
+      <h2 className="text-2xl">Check your email</h2>
+      <p>{message}</p>
+      <p className="text-sm text-ink-soft">No email after a few minutes? Look in your spam folder.</p>
+    </div>
+  );
+}
+
 /** Customers: just an account. */
 export function SignupForm({ next }: { next?: string }) {
   const [state, action] = useActionState(signUpAction, initialActionState);
   const fe = state.ok ? undefined : state.fieldErrors;
   const values = state.ok ? undefined : state.values;
+  if (state.ok && state.message) return <SignupDone message={state.message} />;
 
   return (
     <form action={action} className="space-y-5" noValidate>
@@ -77,6 +90,7 @@ export function VendorSignupForm() {
   const [state, action] = useActionState(vendorSignUpAction, initialActionState);
   const fe = state.ok ? undefined : state.fieldErrors;
   const values = state.ok ? undefined : state.values;
+  if (state.ok && state.message) return <SignupDone message={state.message} />;
 
   return (
     <form action={action} className="space-y-10" noValidate>

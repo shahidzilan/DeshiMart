@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import type { AuthError, User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { homeFor } from "@/lib/supabase/proxy";
 import { formValues, invalid, type ActionResult } from "@/lib/actions";
@@ -12,6 +13,24 @@ function safeNext(next: string | undefined | null): string | null {
   if (!next || !next.startsWith("/") || next.startsWith("//")) return null;
   return next;
 }
+
+const EXISTS = "An account with this email already exists. Try logging in.";
+
+/** Supabase's sign-up errors in plain words. */
+function signUpProblem(error: AuthError): string {
+  if (/already registered|already exists/i.test(error.message)) return EXISTS;
+  if (error.status === 429 || /rate limit/i.test(error.message)) {
+    return "Too many sign-ups were sent in the last hour, so we couldn't send your confirmation email. Please try again in an hour.";
+  }
+  if (/email/i.test(error.message)) {
+    return "We couldn't send the confirmation email to this address. Please check it, or try again later.";
+  }
+  console.error("sign-up failed:", error.status, error.message);
+  return "Something went wrong and your account was not created. Please try again.";
+}
+
+/** With email confirmation on, Supabase answers a repeat sign-up with a stand-in user that has no identities. */
+const alreadyExists = (user: User | null) => Boolean(user && user.identities?.length === 0);
 
 export async function signUpAction(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
   // This form is for customers only; sellers sign up through vendorSignUpAction.
@@ -30,17 +49,13 @@ export async function signUpAction(_prev: ActionResult, formData: FormData): Pro
     },
   });
 
-  if (error) {
-    if (/already registered|already exists/i.test(error.message)) {
-      return { ok: false, error: "An account with this email already exists. Try logging in." };
-    }
-    return { ok: false, error: error.message };
-  }
+  if (error) return { ok: false, error: signUpProblem(error), values: formValues(formData) };
+  if (alreadyExists(data.user)) return { ok: false, error: EXISTS, values: formValues(formData) };
 
   if (!data.session) {
     return {
       ok: true,
-      message: `We sent a confirmation link to ${email}. Open it to finish creating your account.`,
+      message: `Your account is created. We sent a confirmation link to ${email}: open it to finish.`,
     };
   }
 
@@ -68,17 +83,12 @@ export async function vendorSignUpAction(_prev: ActionResult, formData: FormData
     },
   });
 
-  if (error) {
-    const values = formValues(formData);
-    if (/already registered|already exists/i.test(error.message)) {
-      return { ok: false, error: "An account with this email already exists. Try logging in.", values };
-    }
-    return { ok: false, error: error.message, values };
-  }
+  if (error) return { ok: false, error: signUpProblem(error), values: formValues(formData) };
+  if (alreadyExists(data.user)) return { ok: false, error: EXISTS, values: formValues(formData) };
   if (!data.session) {
     return {
       ok: true,
-      message: `We sent a confirmation link to ${email}. Open it, then add your logo and send your application.`,
+      message: `Your seller account is created. We sent a confirmation link to ${email}: open it, then add your logo and send your store for review.`,
     };
   }
   redirect("/vendor/apply");
