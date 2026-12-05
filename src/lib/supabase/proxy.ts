@@ -107,6 +107,8 @@ function decide(path: string, a: Access, request: NextRequest): string | null {
   // "/" is the store for everyone (admins and vendors reach their area from the account menu).
   // Login and sign-up send signed-in people to their own home.
   if (startsWith(path, AUTH_PAGES)) {
+    // "Join as a vendor" while logged in as an admin or customer: the page explains how to switch.
+    if (loggedIn && path === "/signup" && request.nextUrl.searchParams.get("role") === "vendor" && a.role !== "vendor") return null;
     return loggedIn ? homeFor(a.role, a.storeStatus) : null;
   }
 

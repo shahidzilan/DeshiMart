@@ -119,8 +119,9 @@ export async function signInAction(_prev: ActionResult, formData: FormData): Pro
   redirect(role === "customer" && next ? next : homeFor(role, storeStatus));
 }
 
-export async function signOutAction() {
+export async function signOutAction(formData?: FormData) {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  redirect("/");
+  // A fixed choice, not a URL from the form, so this can't be used to send people elsewhere.
+  redirect(formData?.get("then") === "vendor-signup" ? "/signup?role=vendor" : "/");
 }
