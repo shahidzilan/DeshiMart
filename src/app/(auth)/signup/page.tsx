@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BadgeCheck, ClipboardList, Store } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { SignupForm, VendorSignupForm } from "@/features/auth/signup-form";
 import { signOutAction } from "@/features/auth/actions";
 import { getSession } from "@/lib/auth/session";
@@ -19,9 +20,12 @@ const SELLER_STEPS = [
 
 async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: string; next?: string }> }) {
   const { role, next } = await searchParams;
+  const session = await getSession();
+  // Signed-in people go to their own area, except admins and customers who followed "Join as a vendor".
+  if (session?.profile.role === "vendor") redirect("/vendor");
+  if (session && role !== "vendor") redirect(homeFor(session.profile.role, null));
 
   if (role === "vendor") {
-    const session = await getSession();
     if (session) {
       const account = { admin: "the admin account", vendor: "a seller account", customer: "a customer account" }[session.profile.role];
       return (

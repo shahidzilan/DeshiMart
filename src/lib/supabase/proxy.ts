@@ -105,11 +105,11 @@ function decide(path: string, a: Access, request: NextRequest): string | null {
   if (path === "/suspended") return loggedIn ? homeFor(a.role, a.storeStatus) : "/login";
 
   // "/" is the store for everyone (admins and vendors reach their area from the account menu).
-  // Login and sign-up send signed-in people to their own home.
+  // Login sends signed-in people to their own home. Sign-up decides in the page: Next.js prefetches
+  // "/signup" without its ?role=vendor query, so a redirect here got cached for "Join as a vendor"
+  // and sent a logged-in admin to /admin instead of the "log out and continue" notice.
   if (startsWith(path, AUTH_PAGES)) {
-    // "Join as a vendor" while logged in as an admin or customer: the page explains how to switch.
-    if (loggedIn && path === "/signup" && request.nextUrl.searchParams.get("role") === "vendor" && a.role !== "vendor") return null;
-    return loggedIn ? homeFor(a.role, a.storeStatus) : null;
+    return loggedIn && path === "/login" ? homeFor(a.role, a.storeStatus) : null;
   }
 
   if (startsWith(path, CUSTOMER_PAGES)) {
