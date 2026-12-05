@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { requireRole } from "@/lib/auth/session";
+import { StoreReviewButtons } from "@/features/admin/moderation-buttons";
 import { createClient } from "@/lib/supabase/server";
 import type { Store, StoreStatus } from "@/types/db";
 
@@ -49,7 +50,7 @@ async function StoresTable({ searchParams }: { searchParams: Promise<{ tab?: str
                 <TableHead className="hidden md:table-cell">Owner</TableHead>
                 <TableHead className="hidden sm:table-cell">District</TableHead>
                 <TableHead className="hidden lg:table-cell">{tab === "pending" ? "Applied" : "Updated"}</TableHead>
-                <TableHead className="text-right">Status</TableHead>
+                <TableHead className="text-right">{tab === "pending" ? "Review" : "Status"}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -69,7 +70,14 @@ async function StoresTable({ searchParams }: { searchParams: Promise<{ tab?: str
                     {new Date(tab === "pending" ? (s.resubmitted_at ?? s.created_at) : s.updated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                     {tab === "pending" && s.resubmitted_at && " (resubmitted)"}
                   </TableCell>
-                  <TableCell className="text-right"><StatusBadge status={s.status} /></TableCell>
+                  <TableCell className="text-right">
+                    {/* Pending: decide right here; the store's page still has the full application. */}
+                    {s.status === "pending" ? (
+                      <div className="flex justify-end"><StoreReviewButtons storeId={s.id} status={s.status} name={s.name} /></div>
+                    ) : (
+                      <StatusBadge status={s.status} />
+                    )}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

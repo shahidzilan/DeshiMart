@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Store } from "lucide-react";
+import { Store } from "lucide-react";
 import { PageTitle } from "@/components/app-shell";
 import { StatCard } from "@/components/stat-card";
 import { EmptyState } from "@/components/empty-state";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { formatBDT } from "@/lib/format";
 import { LogList } from "@/features/admin/log-list";
+import { StoreReviewButtons } from "@/features/admin/moderation-buttons";
 import type { AdminLog, Store as StoreRow } from "@/types/db";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -63,17 +65,18 @@ async function Overview() {
           ) : (
             <ul className="divide-y divide-line rounded-md border border-ink">
               {pendingStores.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/admin/stores/${s.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-line/50">
-                    <span>
-                      <span className="block font-medium">{s.name}</span>
-                      <span className="block text-sm text-ink-soft">
-                        {s.owner_name} &middot; {s.district} &middot; {s.resubmitted_at ? "resubmitted" : "applied"}{" "}
-                        {new Date(s.resubmitted_at ?? s.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                      </span>
+                <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                  <span className="min-w-0">
+                    <Link href={`/admin/stores/${s.id}`} className="block font-medium hover:underline">{s.name}</Link>
+                    <span className="block text-sm text-ink-soft">
+                      {s.owner_name} &middot; {s.district} &middot; {s.resubmitted_at ? "resubmitted" : "applied"}{" "}
+                      {new Date(s.resubmitted_at ?? s.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                     </span>
-                    <ArrowRight className="size-4 shrink-0" aria-hidden />
-                  </Link>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild variant="outline"><Link href={`/admin/stores/${s.id}`}>View application</Link></Button>
+                    <StoreReviewButtons storeId={s.id} status="pending" name={s.name} />
+                  </div>
                 </li>
               ))}
             </ul>
