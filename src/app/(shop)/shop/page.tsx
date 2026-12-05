@@ -14,7 +14,6 @@ import { ProductGrid, ProductGridSkeleton } from "@/features/catalog/product-gri
 import { MomentSection } from "@/components/moment-section";
 import { PromoSlider, type PromoSlide } from "@/components/promo-slider";
 import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/types/db";
 
 export const metadata: Metadata = {
@@ -85,12 +84,12 @@ async function Products({ category, limit }: { category?: CategorySlug; limit: n
 }
 
 /* A section's head row: the heading and line, with its "Shop all" link on the right. */
-function SectionHead({ id, title, line, href, cta, dark }: { id: string; title: string; line?: string; href?: string; cta?: string; dark?: boolean }) {
+function SectionHead({ id, title, line, href, cta }: { id: string; title: string; line?: string; href?: string; cta?: string }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <div>
         <h2 id={id}>{title}</h2>
-        {line && <p className={cn("mt-3 max-w-[52ch] text-lead", dark ? "text-paper/80" : "text-ink-soft")}>{line}</p>}
+        {line && <p className="mt-3 max-w-[52ch] text-lead text-ink-soft">{line}</p>}
       </div>
       {href && (
         <Link href={href} className="group inline-flex h-11 items-center gap-2 font-medium">
@@ -102,14 +101,14 @@ function SectionHead({ id, title, line, href, cta, dark }: { id: string; title: 
   );
 }
 
-function CategoryRow({ slug, title, line, dark }: { slug: CategorySlug; title: string; line: string; dark?: boolean }) {
+function CategoryRow({ slug, title, line }: { slug: CategorySlug; title: string; line: string }) {
   const c = CATEGORIES.find((x) => x.slug === slug)!;
   return (
-    <section id={c.href.split("/").pop()} className={cn("tile", dark && "surface-ink bg-ink text-paper")} aria-labelledby={`${slug}-h`}>
+    <section id={c.href.split("/").pop()} className="tile" aria-labelledby={`${slug}-h`}>
       <div className="wrap">
-        <SectionHead id={`${slug}-h`} title={title} line={line} href={c.href} cta={`Shop all ${c.name.toLowerCase().replace("gi", "GI")}`} dark={dark} />
+        <SectionHead id={`${slug}-h`} title={title} line={line} href={c.href} cta={`Shop all ${c.name.toLowerCase().replace("gi", "GI")}`} />
         <div className="mt-8">
-          <Suspense fallback={<ProductGridSkeleton count={4} dark={dark} />}>
+          <Suspense fallback={<ProductGridSkeleton count={4} />}>
             <Products category={slug} limit={4} />
           </Suspense>
         </div>
@@ -165,7 +164,7 @@ export default function ShopPage() {
       </section>
 
       <CategoryRow slug="handicraft" title="Handicraft from Bangladeshi artisans" line="Kantha, shital pati, terracotta and jute, each piece finished by hand." />
-      <CategoryRow slug="gi_product" title="GI products from their home districts" line="Geographical Indication goods, each tied by law to the district that made it famous." dark />
+      <CategoryRow slug="gi_product" title="GI products from their home districts" line="Geographical Indication goods, each tied by law to the district that made it famous." />
       <CategoryRow slug="fresh_farm" title="Fruit, honey and eggs from the farm" line="Each listing shows the day it was picked or made." />
 
       {/* The statement moment: the one promise, read word by word as it crosses the screen. */}

@@ -2,7 +2,6 @@ import { PackageSearch } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState } from "@/components/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/types/db";
 import type { CatalogItem } from "./queries";
 
@@ -38,7 +37,6 @@ export function ProductGrid({
         title={emptyTitle}
         description={emptyText}
         action={emptyAction}
-        className={category === "gi_product" ? "border-paper/20" : undefined}
       />
     );
   }
@@ -46,20 +44,20 @@ export function ProductGrid({
   return (
     <div className={gridClassName ?? GRID[category ?? "gi_product"]}>
       {items.map((p) => (
-        <ProductCard key={p.id} product={p} category={category ?? p.category} tone={category ? "auto" : "light"} now={now} />
+        <ProductCard key={p.id} product={p} category={category ?? p.category} now={now} />
       ))}
     </div>
   );
 }
 
-export function ProductGridSkeleton({ count = 8, dark }: { count?: number; dark?: boolean }) {
+export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="space-y-3">
-          <Skeleton className={cn("aspect-square w-full", dark && "bg-paper/10")} />
-          <Skeleton className={cn("h-4 w-3/4", dark && "bg-paper/10")} />
-          <Skeleton className={cn("h-4 w-1/3", dark && "bg-paper/10")} />
+          <Skeleton className="aspect-square w-full" />
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/3" />
         </div>
       ))}
     </div>

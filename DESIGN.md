@@ -76,15 +76,17 @@ Live reference: **`/styleguide`**. Tokens live in `src/app/globals.css`.
 - The page gutter is 16px on mobile (`px-4`), growing to `md:px-8`, with a max width of `max-w-6xl`.
 - Tap targets are at least 40px tall.
 
-## Category personality (still only three colors)
+## Categories share one look
 
-- **Handicraft:** large, textured photography in a gallery-style grid. Images dominate and the text is minimal.
-- **GI Product:** an ink-background section (`surface-ink bg-ink text-paper`) with a small "Origin: [district]" label.
-- **Fresh Farm:** a white, airy layout with forest badges such as "Harvested today" or "Harvested 2 days ago". Its card on `/shop` is a solid forest block.
+All three categories use the same colours: a white page, ink text, the same product card and the same price style. No category gets its own background or accent colour. Only the details on the card change:
+
+- **Handicraft:** taller photos in a gallery-style grid.
+- **GI Product:** a small "Origin: [district]" line on each card.
+- **Fresh Farm:** a forest badge such as "Harvested today" or "Harvested 2 days ago".
 
 ## Where green is used as a surface
 
-Green is used in a few large, solid blocks rather than sprinkled everywhere: the category bar under the header, the footer, the "Join as a Customer" card and the Fresh Farm card on `/shop` (`surface-forest bg-forest text-paper`). Everything else stays white with green for buttons, links and badges.
+Green is used in a few large, solid blocks rather than sprinkled everywhere: the category bar under the header, the footer, and the "Join as a Customer" card (`surface-forest bg-forest text-paper`). Everything else stays white with green for buttons, links and badges.
 
 ## Empty and edge states
 

@@ -36,17 +36,16 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
 async function Header({ slug }: { slug: CategorySlug }) {
   const category = await getCategory(slug);
   if (!category) notFound();
-  const dark = slug === "gi_product";
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
       <div>
         <h1 className="text-5xl leading-[1.05] md:text-7xl">
           <SplitWords text={COPY[slug].title} />
         </h1>
-        <p className={cn("enter mt-5 max-w-xl text-lg", dark ? "text-paper/75" : "text-ink-soft")} style={{ "--i": 4 } as React.CSSProperties}>{category.description}</p>
+        <p className="enter mt-5 max-w-xl text-lg text-ink-soft" style={{ "--i": 4 } as React.CSSProperties}>{category.description}</p>
       </div>
       {category.banner_image_url && (
-        <div className={cn("enter relative aspect-[4/3] overflow-hidden rounded-md border", dark ? "border-paper/15" : "border-line-strong")} style={{ "--i": 3 } as React.CSSProperties}>
+        <div className="enter relative aspect-[4/3] overflow-hidden rounded-md border border-line-strong" style={{ "--i": 3 } as React.CSSProperties}>
           <Image src={category.banner_image_url} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       )}
@@ -70,7 +69,7 @@ async function Results({ slug, searchParams }: { slug: CategorySlug; searchParam
   ]);
   const filtered = Boolean(sp.seller || sp.district || sp.min || sp.max || sp.stock);
   return (
-    <FilterArea districts={[...DISTRICTS]} sellers={sellers} dark={slug === "gi_product"}>
+    <FilterArea districts={[...DISTRICTS]} sellers={sellers}>
       <p className="mb-6 text-sm opacity-75" aria-live="polite">{items.length} product{items.length === 1 ? "" : "s"}</p>
       <ProductGrid
         items={items}
@@ -87,16 +86,15 @@ async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: 
   const { slug: raw } = await params;
   const slug = categoryFromUrl(raw);
   if (!slug) notFound();
-  const dark = slug === "gi_product";
 
   return (
-    <div className={cn(dark && "surface-ink bg-ink text-paper", slug === "fresh_farm" && "pb-8")}>
+    <div className={cn(slug === "fresh_farm" && "pb-8")}>
       <div className="wrap py-12 md:py-16">
-        <Suspense fallback={<Skeleton className={cn("h-48 w-full", dark && "bg-paper/10")} />}>
+        <Suspense fallback={<Skeleton className="h-48 w-full" />}>
           <Header slug={slug} />
         </Suspense>
         <div className="mt-12">
-          <Suspense fallback={<ProductGridSkeleton dark={dark} />}>
+          <Suspense fallback={<ProductGridSkeleton />}>
             <Results slug={slug} searchParams={searchParams} />
           </Suspense>
         </div>

@@ -16,7 +16,6 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { categoryUrlSlug } from "@/config/constants";
 import { formatBDT, harvestLabel, UNIT_LABELS } from "@/lib/format";
-import { cn } from "@/lib/utils";
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -117,7 +116,6 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   if (!p) notFound();
 
   const cat = p.categories.slug;
-  const dark = cat === "gi_product";
   const store = p.stores;
 
   const jsonLd = {
@@ -138,9 +136,9 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className={cn(dark && "surface-ink bg-ink text-paper")}>
+      <div>
         <div className="wrap grid gap-10 py-10 md:grid-cols-2 md:py-14">
-          <ProductGallery images={p.images} name={p.name} dark={dark} slug={p.slug} />
+          <ProductGallery images={p.images} name={p.name} slug={p.slug} />
 
           <div className="enter space-y-6" style={{ "--i": 1 } as React.CSSProperties}>
             <nav aria-label="Breadcrumb" className="text-sm opacity-75">
@@ -150,20 +148,15 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
             </nav>
 
             <div className="space-y-3">
-              {dark && p.origin_district && (
-                <p className="flex items-center gap-1.5 text-sm text-paper/75">
-                  <MapPin className="size-4" aria-hidden /> Origin: {p.origin_district}
-                </p>
-              )}
               {cat === "gi_product" && p.gi_certificate && (
-                <p className="flex items-center gap-1.5 text-sm text-paper/75">
+                <p className="flex items-center gap-1.5 text-sm text-ink-soft">
                   <BadgeCheck className="size-4" aria-hidden /> GI certificate: {p.gi_certificate}
                 </p>
               )}
               <h1 className="text-4xl leading-tight md:text-5xl">{p.name}</h1>
               {p.product_ratings?.rating_count ? (
                 <a href="#reviews" className="inline-flex items-center gap-2 text-sm hover:underline">
-                  <Stars value={Number(p.product_ratings.rating_avg)} count={p.product_ratings.rating_count} className={dark ? "text-paper" : undefined} />
+                  <Stars value={Number(p.product_ratings.rating_avg)} count={p.product_ratings.rating_count} />
                   Read reviews
                 </a>
               ) : null}
@@ -174,7 +167,7 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
                 {cat === "fresh_farm" && p.harvest_date && (
                   <Badge><Leaf aria-hidden /> {harvestLabel(p.harvest_date)}</Badge>
                 )}
-                {!dark && p.origin_district && (
+                {p.origin_district && (
                   <Badge variant="outline"><MapPin aria-hidden /> From {p.origin_district}</Badge>
                 )}
               </div>
@@ -186,7 +179,6 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
               price={p.price}
               stock={p.stock}
               minQuantity={p.min_quantity}
-              dark={dark}
               meta={{
                 slug: p.slug, price: p.price, unit: p.unit, image: p.images[0] ?? null, stock: p.stock,
                 minQuantity: p.min_quantity, storeId: store.id, storeName: store.name, storeSlug: store.slug,
@@ -197,17 +189,16 @@ async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
               <Truck className="size-4" aria-hidden /> Cash on delivery. Shipped by the vendor from {store.district}.
             </p>
 
-            <div className={cn("border-t pt-6", dark ? "border-paper/15" : "border-line-strong")}>
+            <div className="border-t border-line-strong pt-6">
               <h2 className="mb-3 text-2xl md:text-3xl">About this product</h2>
               <div className="space-y-3 leading-relaxed whitespace-pre-line opacity-90">{p.description}</div>
             </div>
 
             <Link
               href={`/store/${store.slug}`}
-              className={cn("flex items-center gap-4 rounded-md border p-4 transition-colors duration-150",
-                dark ? "border-paper/20 hover:border-paper" : "border-line-strong hover:border-ink")}
+              className="flex items-center gap-4 rounded-md border border-line-strong p-4 transition-colors duration-150 hover:border-ink"
             >
-              <span className={cn("relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md border", dark ? "border-paper/20" : "border-line-strong")}>
+              <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line-strong">
                 {store.logo_url ? <Image src={store.logo_url} alt="" fill sizes="56px" className="object-cover" /> : <Store className="size-5" aria-hidden />}
               </span>
               <span className="min-w-0">

@@ -5,13 +5,12 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function ProductGallery({ images, name, dark, slug }: { images: string[]; name: string; dark?: boolean; slug?: string }) {
+export function ProductGallery({ images, name, slug }: { images: string[]; name: string; slug?: string }) {
   const [active, setActive] = useState(0);
-  const border = dark ? "border-paper/15" : "border-line-strong";
 
   if (images.length === 0) {
     return (
-      <div className={cn("relative flex aspect-square items-end rounded-md border p-6", border, dark ? "text-paper/25" : "text-ink/15")}>
+      <div className={"relative flex aspect-square items-end rounded-md border border-line-strong p-6 text-ink/15"}>
         <span aria-hidden className="font-heading text-[12rem] leading-none md:text-[16rem]">{name.charAt(0)}</span>
         <ImageIcon className="absolute top-4 right-4 size-5" aria-hidden />
         <span className="sr-only">No photos yet</span>
@@ -21,7 +20,7 @@ export function ProductGallery({ images, name, dark, slug }: { images: string[];
 
   return (
     <div className="space-y-3">
-      <div className={cn("relative aspect-square overflow-hidden rounded-md border", border)}>
+      <div className="relative aspect-square overflow-hidden rounded-md border border-line-strong">
         {images.map((src, i) => {
           const img = (
           <Image
@@ -56,7 +55,7 @@ export function ProductGallery({ images, name, dark, slug }: { images: string[];
                 aria-current={i === active}
                 className={cn(
                   "relative block size-16 overflow-hidden rounded-sm border-2 transition-colors duration-150 md:size-20",
-                  i === active ? (dark ? "border-paper" : "border-forest") : "border-transparent hover:border-current/40"
+                  i === active ? "border-forest" : "border-transparent hover:border-current/40"
                 )}
               >
                 <Image src={src} alt="" fill sizes="80px" className="object-cover" />

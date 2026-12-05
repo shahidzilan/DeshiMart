@@ -13,7 +13,6 @@ export function AddToCart({
   price,
   stock,
   minQuantity,
-  dark,
   meta,
 }: {
   meta: AddMeta;
@@ -22,7 +21,6 @@ export function AddToCart({
   price: number;
   stock: number;
   minQuantity: number;
-  dark?: boolean;
 }) {
   const { add } = useCart();
   const [qty, setQty] = useState(Math.min(minQuantity, Math.max(stock, 1)));
@@ -51,7 +49,6 @@ export function AddToCart({
       </div>
       <Button
         size="lg"
-        variant={dark ? "inverse" : "default"}
         className="w-full sm:w-auto"
         disabled={pending}
         onClick={() => start(async () => void (await add(productId, qty, name, meta)))}

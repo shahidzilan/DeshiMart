@@ -313,9 +313,9 @@ export default function StyleguidePage() {
             </div>
           </div>
 
-          <div className="surface-ink -mx-4 bg-ink px-4 py-10 text-paper md:mx-0 md:rounded-md md:px-8">
+          <div>
             <h3 className="mb-1 text-2xl">GI Product</h3>
-            <p className="mb-6 text-paper/70">Ink section, white text, origin label.</p>
+            <p className="mb-6 text-ink-soft">Same white page, with an origin line on each card.</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
               {giProducts.map((p) => (
                 <ProductCard key={p.name} product={p} category="gi_product" />
@@ -325,7 +325,7 @@ export default function StyleguidePage() {
 
           <div>
             <h3 className="mb-1 text-2xl">Fresh Farm</h3>
-            <p className="mb-6 text-ink-soft">White, airy, green harvest badges.</p>
+            <p className="mb-6 text-ink-soft">Same white page, with a harvest badge on each card.</p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
               {freshFarm.map((p) => (
                 <ProductCard key={p.name} product={p} category="fresh_farm" now={NOW} />
