@@ -1,8 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { TabSync } from "@/components/tab-sync";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
+import { getSession } from "@/lib/auth/session";
 import "./globals.css";
+
+/** Tells the tab which account it was drawn for. Logging in or out re-renders this, so it stays current. */
+async function SessionWatch() {
+  const session = await getSession();
+  const who = session ? `${session.profile.full_name} (${session.profile.role})` : null;
+  return <TabSync userId={session?.userId ?? null} who={who} />;
+}
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -48,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <Toaster />
+        <Suspense fallback={null}>
+          <SessionWatch />
+        </Suspense>
       </body>
     </html>
   );

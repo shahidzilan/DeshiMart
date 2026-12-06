@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BadgeCheck, ClipboardList, Store } from "lucide-react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SignupForm, VendorSignupForm } from "@/features/auth/signup-form";
-import { signOutAction } from "@/features/auth/actions";
+import { SignedInNotice } from "@/features/auth/signed-in-notice";
 import { getSession } from "@/lib/auth/session";
-import { homeFor } from "@/lib/supabase/proxy";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Create an account" };
@@ -21,35 +18,29 @@ const SELLER_STEPS = [
 async function SignupContent({ searchParams }: { searchParams: Promise<{ role?: string; next?: string }> }) {
   const { role, next } = await searchParams;
   const session = await getSession();
-  // Signed-in people go to their own area, except admins and customers who followed "Join as a vendor".
-  if (session?.profile.role === "vendor") redirect("/vendor");
-  if (session && role !== "vendor") redirect(homeFor(session.profile.role, null));
+  const vendor = role === "vendor";
 
-  if (role === "vendor") {
-    if (session) {
-      const account = { admin: "the admin account", vendor: "a seller account", customer: "a customer account" }[session.profile.role];
-      return (
-        <div className="mx-auto w-full max-w-xl px-4 py-16">
+  if (session) {
+    // A seller following "Join as a vendor" already has a store: take them to it.
+    if (vendor && session.profile.role === "vendor") redirect("/vendor");
+    return (
+      <div className="mx-auto w-full max-w-xl px-4 py-16">
+        {vendor && (
           <span className="mb-5 flex size-12 items-center justify-center rounded-md border border-ink">
             <Store className="size-5" aria-hidden />
           </span>
-          <h1 className="text-4xl md:text-5xl">Open your store</h1>
-          <p className="mt-4 text-lg text-ink-soft">
-            You&apos;re logged in with <span className="font-medium break-all text-ink">{session.email}</span>, which is {account}.
-            A store needs its own seller account, so log out first, then sign up as a vendor.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <form action={signOutAction}>
-              <input type="hidden" name="then" value="vendor-signup" />
-              <Button type="submit" size="lg">Log out and continue</Button>
-            </form>
-            <Button asChild variant="outline" size="lg">
-              <Link href={homeFor(session.profile.role, null)}>Not now</Link>
-            </Button>
-          </div>
-        </div>
-      );
-    }
+        )}
+        <h1 className="mb-4 text-4xl md:text-5xl">{vendor ? "Open your store" : "Create your account"}</h1>
+        <SignedInNotice
+          session={session}
+          then={vendor ? "vendor-signup" : "signup"}
+          task={vendor ? "A store needs its own seller account, so log out first, then sign up as a vendor." : "To create a new account, log out first."}
+        />
+      </div>
+    );
+  }
+
+  if (vendor) {
     return (
       <div className="mx-auto w-full max-w-5xl px-4 py-12 md:px-8 md:py-16">
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">

@@ -133,5 +133,6 @@ export async function signOutAction(formData?: FormData) {
   const supabase = await createClient();
   await supabase.auth.signOut();
   // A fixed choice, not a URL from the form, so this can't be used to send people elsewhere.
-  redirect(formData?.get("then") === "vendor-signup" ? "/signup?role=vendor" : "/");
+  const then = formData?.get("then");
+  redirect(then === "vendor-signup" ? "/signup?role=vendor" : then === "signup" ? "/signup" : then === "login" ? "/login" : "/");
 }
