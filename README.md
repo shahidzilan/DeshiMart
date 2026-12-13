@@ -1,4 +1,4 @@
-# Haat (working name)
+# DeshiMart
 
 A multi-vendor marketplace for Bangladeshi handicrafts, GI products and fresh farm goods. It's built with Next.js 16, Supabase (Postgres, Auth, Storage), Tailwind and shadcn/ui.
 
