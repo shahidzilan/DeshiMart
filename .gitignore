@@ -43,3 +43,8 @@ next-env.d.ts
 
 # taste-skill checker output
 .taste-skill/
+
+# agent skills and HyperFrames video projects (not part of the site; the mp4 renders are ~350 MB)
+.claude/
+skills-lock.json
+videos/
